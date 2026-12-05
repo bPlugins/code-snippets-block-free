@@ -26,7 +26,8 @@ class FSActivate extends FS_Lite
         $this->marketing_allowed = get_option("$this->prefix-marketing-allowed", false);
 
         add_filter("plugin_action_links_$this->base_name", [$this, 'opt_in_button']);
-        add_action('admin_head', [$this, 'admin_head']);
+        // No redirect after activation: the admin reaches the opt-in screen from the
+        // "Opt In" link on the Plugins screen.
         add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
 
         if (!$this->status) {
@@ -36,7 +37,6 @@ class FSActivate extends FS_Lite
         register_activation_hook($this->__FILE__, [&$this, '_activate_plugin_hook']);
 
         add_action('admin_footer', [$this, 'opt_in_modal']);
-        add_action('admin_footer', [$this, 'initialize_opt_in']);
 
         add_action('wp_ajax_bsdk_fetch_info_' . $this->config->id, [$this, 'fetch_info']);
         add_action('wp_ajax_fs_init', [$this, 'fs_init']);
@@ -47,8 +47,28 @@ class FSActivate extends FS_Lite
     }
 
 
+    /**
+     * Screens where the SDK may print or load anything: the Plugins screen and its own
+     * opt-in screen. Nowhere else in the admin.
+     */
+    protected function is_sdk_screen($hook = '')
+    {
+        $opt_in_screen = 'admin_page_' . dirname($this->base_name) . '-opt-in';
+
+        if ($hook === 'plugins.php' || $hook === $opt_in_screen) {
+            return true;
+        }
+
+        $screen = function_exists('get_current_screen') ? \get_current_screen() : null;
+
+        return $screen && ($screen->base === 'plugins' || $screen->id === $opt_in_screen);
+    }
+
     function fs_admin_notice()
     {
+        if (!$this->is_sdk_screen()) {
+            return;
+        }
         $fs_accounts = $this->get_fs_accounts();
         $notice = $fs_accounts['admin_notices'][$this->config->slug]['activation_pending'] ?? [];
         echo "<div class='fs_notice_board' data-nonce='" . esc_attr(wp_create_nonce('fs_lite_nonce')) . "' data-slug='" . esc_attr($this->config->slug) . "' data data-notice='" . esc_attr(wp_json_encode($notice)) . "'></div>";
@@ -125,7 +145,7 @@ class FSActivate extends FS_Lite
         $api = $this->event_hook();
         if ($api) {
             register_uninstall_hook($this->__FILE__, ['FSActivate', '_uninstall_plugin']);
-            $api->plugin_deactivated('?sdk_ver=' . $this->fs_version . '&url=' . site_url(), $this->get_anonymous_id());
+            $api->plugin_deactivated('?sdk_ver=' . self::FS_VERSION . '&url=' . site_url(), $this->get_anonymous_id());
         }
     }
 
@@ -137,12 +157,12 @@ class FSActivate extends FS_Lite
         }
     }
 
-    function _uninstall_plugin()
+    /**
+     * Uninstall callback. WordPress calls it statically (register_uninstall_hook), so it
+     * must be static; it contacts no server, as uninstalling sends no data.
+     */
+    public static function _uninstall_plugin()
     {
-        $api = $this->event_hook();
-        if ($api) {
-            $api->plugin_uninstall('?sdk_ver=' . $this->fs_version . '&url=' . site_url(), $this->get_anonymous_id());
-        }
     }
 
     function event_hook($is_active = false)
@@ -234,30 +254,14 @@ class FSActivate extends FS_Lite
         ];
     }
 
-    function initialize_opt_in()
+    /**
+     * Starts the opt-in form/modal. Added with wp_add_inline_script() to the opt-in
+     * script, so it only runs where that script is enqueued (see enqueue_assets()).
+     */
+    protected function initialize_opt_in_script()
     {
-?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                if (typeof bsdkOptInFormHandler === 'function') {
-                    bsdkOptInFormHandler('<?php echo esc_html($this->prefix) ?>');
-                }
-            });
-        </script>
-        <?php
+        return 'document.addEventListener("DOMContentLoaded",function(){if(typeof bsdkOptInFormHandler==="function"){bsdkOptInFormHandler(' . wp_json_encode($this->prefix) . ');}});';
     }
-
-
-    function admin_head()
-    {
-        $redirect = get_option("$this->prefix-redirect", false);
-        $request_uri = isset($_SERVER['REQUEST_URI']) ? sanitize_url(wp_unslash($_SERVER['REQUEST_URI'])) : '';
-        if (!$redirect && !strpos($request_uri, 'post.php') && !strpos($request_uri, 'post-new.php')) {
-            update_option("$this->prefix-redirect", true); ?><script>
-                window.location.href = '<?php echo esc_attr("admin.php?page=" . dirname($this->base_name)) ?>-opt-in';
-            </script><?php
-                    }
-                }
 
                 function opt_in_button($links)
                 {
@@ -297,11 +301,17 @@ class FSActivate extends FS_Lite
 
                 function enqueue_assets($hook)
                 {
+                    // Only on the Plugins screen, the opt-in screen and the plugin's own screens.
+                    if (!$this->is_sdk_screen($hook)) {
+                        return;
+                    }
+
                     wp_enqueue_script("bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
 
 
                     if ($hook === 'plugins.php' || $hook === "admin_page_" . dirname($this->base_name) . '-opt-in') {
                         wp_enqueue_script("bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+                        wp_add_inline_script("bsdk-opt-in", $this->initialize_opt_in_script());
                         wp_enqueue_style("bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.css', [], $this->version);
                         wp_enqueue_style("bsdk-opt-in-style", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/style-opt-in-form.css', [], $this->version);
                     }

@@ -8,7 +8,7 @@
  * @package CodeSnippetsBlock
  */
 
-namespace CSB;
+namespace CSBCH;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 

@@ -354,23 +354,19 @@
     "file:./index.js",
     "wp-api",
     "wp-util",
-    "codeMirror",
     "highlight",
     "highlightgo",
     "highlightlinenumber"
   ],
   "editorStyle": [
-    "file:./index.css",
-    "codeMirror"
+    "file:./index.css"
   ],
   "style": [
-    "file:./view.css",
-    "codeMirror"
+    "file:./view.css"
   ],
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
-    "codeMirror",
     "highlight",
     "highlightgo",
     "highlightlinenumber",

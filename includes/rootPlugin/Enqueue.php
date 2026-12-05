@@ -1,6 +1,6 @@
 <?php
 
-namespace CSB;
+namespace CSBCH;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -16,12 +16,9 @@ class Enqueue {
 	 * exist before core enqueues the block assets that depend on them.
 	 */
 	function enqueueBlockAssets() {
-		wp_register_style( 'codeMirror', CSBCH_ASSETS_DIR . 'css/codeMirror.min.css', [], CSBCH_PLUGIN_VERSION );
-
 		wp_register_script( 'highlight', CSBCH_ASSETS_DIR . 'js/highlight.min.js', [], CSBCH_HLJS_VERSION, true );
 		wp_register_script( 'highlightgo', CSBCH_ASSETS_DIR . 'js/highlightgo.js', [ 'highlight' ], CSBCH_HLJS_VERSION, true );
 		wp_register_script( 'highlightlinenumber', CSBCH_ASSETS_DIR . 'js/highlightlinenumber.js', [ 'highlight' ], CSBCH_PLUGIN_VERSION, true );
-		wp_register_script( 'codeMirror', CSBCH_ASSETS_DIR . 'js/csb-codemirror.min.js', [], CSBCH_PLUGIN_VERSION, true );
 	}
 
 	function adminEnqueueScripts( $screen ) {

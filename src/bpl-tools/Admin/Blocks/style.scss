@@ -1,0 +1,374 @@
+@use '../__variables' as *;
+
+// ── Toast ──────────────────────────────────────────────────────────────────────
+.bPlDashboardBlocksToast {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	padding: 16px 20px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-size: 14px;
+	font-weight: 500;
+	z-index: 1000;
+	animation: toastSlideInUp .3s ease-out;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+
+	&.loading {
+		background-color: #e3f2fd;
+		color: var(--bpl-dashboard-primary-color, $primaryColor);
+
+		.components-spinner {
+			color: var(--bpl-dashboard-primary-color, $primaryColor);
+			margin: 0;
+		}
+	}
+
+	&.success {
+		background-color: #e8f5e9;
+		color: #2e7d32;
+
+		.checkmark {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 20px;
+			height: 20px;
+			background-color: #2e7d32;
+			color: white;
+			border-radius: 50% !important;
+			font-size: 12px;
+			font-weight: bold;
+		}
+	}
+
+	&.error {
+		background-color: #ffebee;
+		color: #c62828;
+
+		.error-icon {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 20px;
+			height: 20px;
+			background-color: #c62828;
+			color: white;
+			border-radius: 50% !important;
+			font-size: 12px;
+			font-weight: bold;
+		}
+	}
+}
+
+@keyframes toastSlideInUp {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+// ── Block grid ─────────────────────────────────────────────────────────────────
+.dashboardBlocks {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	padding: 0;
+	margin: 0;
+
+	.block {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		background: #fff;
+		border: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb, $secondaryColor), 0.2);
+		padding: 12px 18px;
+		opacity: 1;
+		transition: opacity .3s ease;
+		position: relative;
+
+		.blockTitle {
+			flex-grow: 1;
+			font-size: 16px;
+			font-weight: 500;
+			color: var(--bpl-dashboard-title-color, $titleColor);
+			text-transform: capitalize;
+			margin: 0 !important;
+		}
+
+		&.disabled {
+
+			.icon,
+			.blockTitle,
+			.actionBtn,
+			.toggleSwitch {
+				opacity: 0.5;
+			}
+		}
+
+		.icon {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 40px;
+			height: 40px;
+			flex-shrink: 0;
+			background: rgba(var(--bpl-dashboard-primary-color-rgb, 97, 85, 245), .1);
+
+			svg {
+				fill: var(--bpl-dashboard-primary-color, $primaryColor) !important;
+				width: 20px;
+				height: 20px;
+			}
+		}
+
+		.name {
+			display: flex;
+			flex-direction: column;
+			font-size: 16px;
+			font-weight: 500;
+			text-transform: capitalize;
+			flex-grow: 1;
+			color: var(--bpl-dashboard-secondary-color, $secondaryColor);
+			margin-right: auto;
+
+			>a {
+				font-size: 12px;
+				margin-top: 5px;
+				color: var(--bpl-dashboard-primary-color, $primaryColor);
+				text-decoration: none;
+				cursor: pointer;
+
+				&:hover {
+					text-decoration: underline;
+				}
+			}
+		}
+
+		.actionBtn {
+			width: 30px;
+			height: 30px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			cursor: pointer;
+			transition: background .3s ease;
+
+			svg {
+				width: 16px;
+				height: 16px;
+				fill: #fff;
+			}
+		}
+
+		// Toggle must keep its pill + knob shape — !important beats the global * override
+		.toggleSwitch {
+			position: relative;
+			display: inline-block;
+			width: 34px;
+			height: 20px;
+
+			input {
+				width: 0;
+				height: 0;
+				opacity: 0;
+			}
+
+			.slider {
+				background-color: #ccc;
+				position: absolute;
+				inset: 0;
+				transition: .4s;
+				// border-radius: 20px !important;
+				cursor: pointer;
+
+				&:before {
+					content: '';
+					background-color: $whiteColor;
+					position: absolute;
+					width: 14px;
+					height: 14px;
+					top: 50%;
+					left: 3px;
+					transform: translateY(-50%);
+					transition: .4s;
+					// border-radius: 50% !important;
+				}
+			}
+
+			input:checked+.slider {
+				background-color: var(--bpl-dashboard-primary-color, $primaryColor);
+
+				&:before {
+					transform: translateX(14px) translateY(-50%);
+				}
+			}
+
+			input:disabled+.slider {
+				opacity: 0.5;
+			}
+		}
+
+		.blockBadge {
+			font-size: 12px;
+			position: absolute;
+			color: $whiteColor;
+			background: var(--bpl-dashboard-primary-color, $primaryColor);
+			top: 0;
+			left: 20px;
+			transform: translateY(-50%);
+			padding: 0 11px;
+			z-index: 999;
+			font-weight: 500;
+		}
+
+		.blockProBadge {
+			color: $whiteColor;
+			background: #f2a80b;
+			left: auto;
+			right: 20px;
+		}
+
+		.blockRequiredBadge {
+			color: $whiteColor;
+			background: #d32f2f;
+			left: auto;
+			right: 70px;
+			transform: translateY(-50%);
+		}
+	}
+}
+
+// ── Full-page Blocks manager ───────────────────────────────────────────────────
+.bPlDashboardBlocks {
+	width: 100%;
+	max-width: 1440px;
+	background: $whiteColor;
+	border: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb, $secondaryColor), 0.2);
+	margin: 0 auto !important;
+	position: relative;
+
+	.blocksTop {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 20px 30px;
+		border-bottom: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb, $secondaryColor), 0.2);
+
+		h2 {
+			font-size: 24px;
+			font-weight: 600;
+			color: var(--bpl-dashboard-title-color, $titleColor);
+			margin: 0 50px 0 0;
+			white-space: nowrap;
+		}
+
+		.blocksSearch {
+			width: 280px;
+			position: relative;
+
+			input {
+				width: 100%;
+				height: 38px;
+				padding: 0 38px;
+				background: #f7f8fb;
+				color: $titleColor;
+				transition: background .15s, border-color .15s;
+				border: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb, $secondaryColor), 0.35);
+
+				&:focus {
+					outline: none;
+					background: $whiteColor;
+					border-color: rgba(var(--bpl-dashboard-primary-color-rgb, $primaryColor), .45);
+					box-shadow: 0 0 0 3px rgba(var(--bpl-dashboard-primary-color-rgb, $primaryColor), .12);
+				}
+
+				&::placeholder {
+					color: #94a3b8;
+				}
+			}
+
+			>svg,
+			span {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+			}
+
+			>svg {
+				fill: var(--bpl-dashboard-primary-color, $primaryColor);
+				width: 20px;
+				height: 20px;
+				left: 8px;
+			}
+
+			span {
+				width: 38px;
+				height: 38px;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				right: 0;
+				cursor: pointer;
+
+				svg {
+					width: 20px;
+					height: 20px;
+				}
+			}
+		}
+
+		.bPlButton {
+			padding: 10px 21px;
+		}
+
+		.activeAllBtn {
+			background: var(--bpl-dashboard-primary-color, $primaryColor);
+			margin: 0 10px 0 auto;
+
+			&::before {
+				background: var(--bpl-dashboard-secondary-color, $secondaryColor);
+			}
+		}
+
+		.deActiveAllBtn {
+			background: var(--bpl-dashboard-secondary-color, $secondaryColor);
+
+			&::before {
+				background: var(--bpl-dashboard-primary-color, $primaryColor);
+			}
+		}
+	}
+
+	.blocksContent {
+		padding: 30px;
+
+		.blocksGroup {
+			padding-bottom: 20px;
+			border-bottom: 2px solid #f0f0f0;
+			margin-bottom: 32px;
+
+			.groupTitle {
+				font-size: 18px;
+				font-weight: 600;
+				text-transform: capitalize;
+				color: var(--bpl-dashboard-title-color, $titleColor);
+				padding: 0;
+				margin: 0 0 10px;
+			}
+		}
+	}
+
+	.noBlocksFound {
+		text-align: center;
+		color: red;
+		padding: 30px;
+		margin: 0;
+	}
+}

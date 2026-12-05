@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Code Snippets Block free
+ * Plugin Name: Code Snippets Block
  * Description: The Code Snippets block plugin lets you easily copy, style, and view beautifully highlighted code.
  * Version: 1.1.9
  * Author: bPlugins

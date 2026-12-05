@@ -1,5 +1,5 @@
 <?php
-namespace CSB;
+namespace CSBCH;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -18,6 +18,12 @@ class Shortcode {
 		if ( ! $post || 'bch_block' !== $post->post_type ) {
 			/* translators: %s: snippet ID */
 			return '<p>' . esc_html( sprintf( __( 'Error: Code Snippets Block with ID %s not found.', 'code-snippets-block' ), $atts['id'] ) ) . '</p>';
+		}
+
+		// Only published snippets are printed for everyone. Drafts, private or trashed snippets
+		// are shown only to users who may read them (e.g. while previewing).
+		if ( 'publish' !== $post->post_status && ! current_user_can( 'read_post', $post->ID ) ) {
+			return '';
 		}
 
 		$blocks   = parse_blocks( $post->post_content );

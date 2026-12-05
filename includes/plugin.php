@@ -17,13 +17,13 @@ if ( ! class_exists( 'CSBPlugin' ) ) {
 			require_once CSBCH_DIR_PATH . 'includes/rootPlugin/BlockCategory.php';
 			require_once CSBCH_DIR_PATH . 'includes/rootPlugin/Duplicate.php';
 
-			new CSB\Init();
-			new CSB\Enqueue();
-			new CSB\AdminMenu();
-			new CSB\Shortcode();
-			new CSB\CustomColumn();
-			new CSB\BlockCategory();
-			new CSB\Duplicate();
+			new CSBCH\Init();
+			new CSBCH\Enqueue();
+			new CSBCH\AdminMenu();
+			new CSBCH\Shortcode();
+			new CSBCH\CustomColumn();
+			new CSBCH\BlockCategory();
+			new CSBCH\Duplicate();
 
 			add_action( 'admin_init', [ $this, 'clean_legacy_cron' ] );
 		}

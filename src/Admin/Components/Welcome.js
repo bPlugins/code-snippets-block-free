@@ -3,7 +3,8 @@ import { withSelect } from '@wordpress/data';
 
 import Button from '../../bpl-tools/Components/Button/Button';
 import Changelog from '../../bpl-tools/Admin/Welcome/Changelog';
-import { BlockCard } from './BlocksPage';
+import ProAds from '../../bpl-tools/Admin/Welcome/ProAds';
+import BlocksCard from '../../bpl-tools/Admin/Blocks/Card';
 import GettingStartedTabs from './GettingStartedTabs';
 import supportThumbnail from '../../bpl-tools/Admin/assets/image/support.png';
 import { closeIcon, playIcon } from '../../bpl-tools/utils/icons';
@@ -42,6 +43,36 @@ const PlusIcon = () => (
 		<line x1="5" y1="12" x2="19" y2="12" />
 	</svg>
 );
+const CrownIcon = () => (
+	<svg
+		viewBox="0 0 24 24"
+		width={ 14 }
+		height={ 15 }
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={ 1.8 }
+		strokeLinecap="round"
+		strokeLinejoin="round"
+	>
+		<path d="M3 17l3-9 4 5 2-7 2 7 4-5 3 9" />
+		<line x1="3" y1="21" x2="21" y2="21" />
+	</svg>
+);
+const ArrowRightIcon = () => (
+	<svg
+		viewBox="0 0 24 24"
+		width={ 13 }
+		height={ 13 }
+		fill="none"
+		stroke="currentColor"
+		strokeWidth={ 2.5 }
+		strokeLinecap="round"
+		strokeLinejoin="round"
+	>
+		<line x1="5" y1="12" x2="19" y2="12" />
+		<polyline points="12 5 19 12 12 19" />
+	</svg>
+);
 const GridIcon = () => (
 	<svg
 		viewBox="0 0 24 24"
@@ -59,6 +90,7 @@ const GridIcon = () => (
 		<rect x="14" y="14" width="7" height="7" rx="1" />
 	</svg>
 );
+
 const FACEBOOK_ICON = (
 	<svg
 		xmlns="http://www.w3.org/2000/svg"
@@ -122,8 +154,8 @@ const Welcome = ( props ) => {
 		name,
 		version,
 		slug,
+		isPremium,
 		media,
-		allBlocks = [],
 		pages,
 		startButton,
 		primaryCtaLabel = 'Get Started',
@@ -172,6 +204,15 @@ const Welcome = ( props ) => {
 									aria-hidden="true"
 								/>
 								Plugin active
+							</span>
+
+							<span
+								className={ `bp3dWelcomePlan ${
+									isPremium ? 'isPro' : 'isFree'
+								}` }
+							>
+								{ isPremium && <CrownIcon /> }
+								{ isPremium ? 'Pro Plan' : 'Free Plan' }
 							</span>
 
 							{ version && (
@@ -256,28 +297,30 @@ const Welcome = ( props ) => {
 								<GridIcon />
 								View Demos
 							</Button>
+
+							{ ! isPremium && (
+								<a
+									className="bp3dWelcomeBtnGhost"
+									href="#pricing"
+								>
+									<CrownIcon />
+									Upgrade to Pro
+									<ArrowRightIcon />
+								</a>
+							) }
 						</div>
 					</div>
 				</div>
 			</div>
 
 			<div className="bp3dExtraRow">
-				<div className="bPlDashboardBlocksCard bPlDashboardCard">
-					<div className="blocksCardHeader">
-						<h3>Blocks</h3>
-						<a href="#/blocks">View All</a>
-					</div>
-					<div className="csbBlockGrid">
-						{ allBlocks.slice( 0, 6 ).map( ( block ) => (
-							<BlockCard key={ block.name } block={ block } />
-						) ) }
-					</div>
-				</div>
+				<BlocksCard { ...props } seeAllLink="#/blocks" />
 				{ children }
 			</div>
 
 			<div className="bp3dContentRow">
 				<Changelog { ...props } />
+				{ ! isPremium && <ProAds { ...props } /> }
 			</div>
 
 			<div className="bp3dHelpRow">

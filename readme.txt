@@ -323,7 +323,7 @@ The JavaScript and CSS in the /build folder are compiled from the human-readable
 * /src/Admin – the "Demo & Help" dashboard
 * /src/shortcode – the shortcode copy helper in the Code Snippets list
 * /src/Components – shared header components
-* /src/bpl-tools – the bPlugins UI control library used by the block settings (GPL-2.0-or-later)
+* /src/bpl-tools – the bPlugins UI control library used by the block settings and the dashboard pages (Header, Blocks, Demos, Pricing, Feature Comparison, Our Plugins) (GPL-2.0-or-later)
 
 To build: install Node.js 18 or newer, then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (webpack); see package.json and webpack.config.js.
 
@@ -331,30 +331,44 @@ Third-party libraries (unmodified):
 
 * highlight.js 11.12.0 – assets/js/highlight.min.js, assets/js/highlightgo.js and the npm package bundled in /build – https://github.com/highlightjs/highlight.js (BSD-3-Clause)
 * highlightjs-line-numbers.js 2.9.1 – assets/js/highlightlinenumber.js – https://github.com/wcoder/highlightjs-line-numbers.js (MIT)
-* CodeMirror 5 – assets/js/csb-codemirror.min.js, assets/css/codeMirror.min.css – https://github.com/codemirror/codemirror5 (MIT)
 * React Router, react-select, immer – bundled from npm (MIT)
+* Freemius Checkout JS – /src/bpl-tools/Admin/lib/fs.js, the pop-up checkout of the Pricing tab (distributed minified by Freemius) – https://github.com/Freemius/freemius-checkout-js (MIT)
 
 == External services ==
 
 **Google Fonts** – only when you choose a font family in a block's Typography setting, the block loads that font from fonts.googleapis.com on the pages that show the block. The visitor's browser then requests the font from Google, which receives the visitor's IP address and browser details. No font is requested if you keep the default font. Terms: https://developers.google.com/terms – Privacy: https://policies.google.com/privacy
 
-**Usage data (opt-in only)** – after activation the plugin asks the site administrator whether to share usage data. Nothing is sent unless the administrator opts in. If they do, the site URL, WordPress, PHP and plugin versions, the site language, and the administrator's name and email are sent to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com) when the plugin is activated, deactivated or uninstalled, to help us support the plugin. The administrator can opt out at any time from the "Opt Out" link on the Plugins screen. bPlugins: Terms https://bplugins.com/terms-and-conditions/ – Privacy https://bplugins.com/privacy-policy/ · Freemius: Terms https://freemius.com/terms/ – Privacy https://freemius.com/privacy/
+**Usage data (opt-in only)** – the Plugins screen shows an "Opt In" link for this plugin. Nothing is sent unless the site administrator clicks it and agrees; the plugin never redirects to or forces the opt-in screen. If they do, the site URL, WordPress, PHP and plugin versions, the site language, and the administrator's name and email are sent to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com) when the administrator opts in and when the plugin is later activated or deactivated, to help us support the plugin. The administrator can opt out at any time from the "Opt Out" link on the Plugins screen. bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy https://bplugins.com/privacy-policy/ · Freemius: Terms https://freemius.com/terms/ – Privacy https://freemius.com/privacy/
 
-The demo links in the "Demo & Help" dashboard open bblockswp.com in a new browser tab only when you click them; nothing is loaded from that site inside your admin.
+The "Demo & Help" dashboard (Code Snippets → Demo & Help) contacts the services below only when an administrator opens the page or clicks the button named. Nothing is requested on the front end, on other admin screens, or on activation.
+
+**bPlugins product API (api.bplugins.com)** – when you open the "Pricing" or "Feature Comparison" tab, the dashboard requests the current prices and feature list of Code Snippets Block Pro from https://api.bplugins.com/wp-json/bpl/v1/products/24583. Only the product ID is sent, together with the usual details of any web request (your IP address and browser). Run by bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy https://bplugins.com/privacy-policy/
+
+**Freemius checkout (checkout.freemius.com)** – when you click a "Buy" button on the Pricing tab, the Freemius checkout opens in a pop-up so you can buy the separate Pro plugin. It receives the product and plan IDs and whatever you type into the checkout form. Nothing is sent if you do not click "Buy". Terms https://freemius.com/terms/ – Privacy https://freemius.com/privacy/
+
+**Live demos (bblockswp.com)** – the theme previews on the "Demos" tab are images included in this plugin. The other demos are live pages on bblockswp.com, the bPlugins demo site: when you click such a demo card, that page is shown in a preview window (or a new tab with "Open in new tab"), and bblockswp.com receives your IP address and browser details. Run by bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy https://bplugins.com/privacy-policy/
+
+**WordPress.org plugin directory (api.wordpress.org)** – when you open "Our Plugins" from the dashboard header, the list of bPlugins plugins (name, icon, description, version) is read from the public WordPress.org Plugins API, and their icons are shown from ps.w.org (WordPress.org). Only the author name "bplugins" is sent. Terms https://wordpress.org/about/domains/ – Privacy https://wordpress.org/about/privacy/
 
 == Changelog ==
 
 = 1.1.9 - 5 December, 2026 =
 * Update: This plugin now contains only its free features. Themes, header styles, settings and blocks that belong to the separate Pro plugin were removed, together with every license check.
 * Update: Blocks saved with a theme or header style from the Pro plugin keep working and show the default free style.
-* Update: The "Demo & Help" dashboard shows the blocks and demo links only; demos open on bblockswp.com.
+* Update: The "Demo & Help" dashboard keeps its Welcome, Blocks, Demos, Pricing and Feature Comparison pages. There is no license screen; blocks of the separate Pro plugin are only listed, with a link to their demo. Theme preview images now ship with the plugin, and every remote request the dashboard makes is listed under "External services".
 * Removed: Code Analytics, the sale page and the promo banner. Previously stored analytics totals are kept in the database.
 * Update: highlight.js 11.12.0 and highlightjs-line-numbers.js 2.9.1.
 * Update: Full source code is included in /src (see "Source Code & Build").
 * Fix: The plugin header declares "Requires PHP: 7.4".
+* Update: The dashboard uses the system font (no Google Fonts request in the admin) and no longer hides WordPress admin notices.
+* Update: The usage-data opt-in no longer redirects after activation; its scripts and notice load only on the Plugins screen.
+* Fix: Uninstalling the plugin after opting in to usage data no longer causes a PHP error.
+* Security: The [csb_code] shortcode shows only published snippets to visitors.
+* Removed: Outdated translation files (translations are served by WordPress.org).
+* Removed: An unused bundled copy of CodeMirror (WordPress core already includes it); less JavaScript and CSS on pages with the block.
 
 = 1.1.8 - 2 December, 2026 =
-* Added: Black Friday deal page in the Code Snippets menu (hidden on sites with an active Pro licence).
+* Added: Black Friday deal page in the Code Snippets menu.
 * Update: Black Friday banner and plugins page link now open the deal page and run until December 7, 2026.
 
 = 1.1.7 - 17 November, 2026 =
