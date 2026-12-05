@@ -1,0 +1,11 @@
+node_modules
+closure
+todo.txt
+readme.md
+.eslintrc.js
+.eslintignore
+.gitignore
+.distignore
+*.zip
+.DS_Store
+video-c

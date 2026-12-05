@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Code Block — syntax-highlighted snippet card with one-click copy">
+  <title>Code Block — highlighted code snippet with copy button</title>
+  <defs>
+    <linearGradient id="csb-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22b3f0"/>
+      <stop offset="1" stop-color="#5b54f5"/>
+    </linearGradient>
+    <linearGradient id="csb-sweep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#8fe6ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="csb-glow" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="csb-clip"><rect x="0" y="0" width="256" height="256" rx="56"/></clipPath>
+    <clipPath id="csb-panel"><rect x="44" y="92" width="168" height="104" rx="4"/></clipPath>
+  </defs>
+
+  <style>
+    :root { --csb: 3.6s; }
+    .csb-scan { animation: csb-scan var(--csb) linear infinite; }
+    .csb-chip { transform-box: fill-box; transform-origin: center; animation: csb-chip var(--csb) ease-in-out infinite; }
+    .csb-copy { animation: csb-copy var(--csb) ease-in-out infinite; }
+    .csb-check { animation: csb-check var(--csb) ease-in-out infinite; }
+    @keyframes csb-scan {
+      0% { transform: translateY(-2px); opacity: 0; }
+      8% { opacity: 1; }
+      60% { transform: translateY(94px); opacity: 1; }
+      70%,100% { transform: translateY(94px); opacity: 0; }
+    }
+    @keyframes csb-chip {
+      0%,58% { transform: scale(1); }
+      66% { transform: scale(0.86); }
+      74% { transform: scale(1.06); }
+      82%,100% { transform: scale(1); }
+    }
+    @keyframes csb-copy { 0%,64%{ opacity:1 } 70%,96%{ opacity:0 } 100%{ opacity:1 } }
+    @keyframes csb-check { 0%,64%{ opacity:0 } 72%,96%{ opacity:1 } 100%{ opacity:0 } }
+    @media (prefers-reduced-motion: reduce) {
+      .csb-scan,.csb-chip,.csb-copy,.csb-check { animation: none; }
+      .csb-scan { opacity: 0; }
+      .csb-check { opacity: 0; }
+      .csb-copy { opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#csb-clip)">
+    <rect width="256" height="256" fill="url(#csb-tile)"/>
+    <circle cx="70" cy="60" r="120" fill="url(#csb-glow)"/>
+    <circle cx="58" cy="48" r="52" fill="#ffffff" opacity="0.08"/>
+
+    <!-- snippet card -->
+    <rect x="40" y="52" width="176" height="152" rx="20" fill="#0f1b33" opacity="0.35"/>
+    <rect x="36" y="48" width="176" height="152" rx="20" fill="#101a30"/>
+    <rect x="36" y="48" width="176" height="152" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+
+    <!-- header dots -->
+    <circle cx="54" cy="68" r="4" fill="#ff6b6b"/>
+    <circle cx="68" cy="68" r="4" fill="#ffd166"/>
+    <circle cx="82" cy="68" r="4" fill="#4dd07a"/>
+
+    <!-- copy chip -->
+    <g class="csb-chip">
+      <rect x="164" y="59" width="40" height="20" rx="10" fill="#22b3f0"/>
+      <g class="csb-copy" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="172" y="65" width="8" height="9" rx="1.6"/>
+        <path d="M176 65 v-2.4 a1.6 1.6 0 0 1 1.6 -1.6 h6 a1.6 1.6 0 0 1 1.6 1.6 v6 a1.6 1.6 0 0 1 -1.6 1.6 h-1.4"/>
+      </g>
+      <path class="csb-check" d="M174 69.5 l3 3 l6 -6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- code lines -->
+    <g clip-path="url(#csb-panel)">
+      <g>
+        <rect x="52" y="98"  width="22" height="7" rx="3.5" fill="#c792ea"/>
+        <rect x="80" y="98"  width="42" height="7" rx="3.5" fill="#e6edf7"/>
+        <rect x="128" y="98" width="18" height="7" rx="3.5" fill="#4dd0ff"/>
+
+        <rect x="64" y="115" width="30" height="7" rx="3.5" fill="#4dd0ff"/>
+        <rect x="100" y="115" width="54" height="7" rx="3.5" fill="#9ff08a"/>
+
+        <rect x="64" y="132" width="46" height="7" rx="3.5" fill="#9ff08a"/>
+        <rect x="116" y="132" width="20" height="7" rx="3.5" fill="#e6edf7"/>
+
+        <rect x="52" y="149" width="26" height="7" rx="3.5" fill="#c792ea"/>
+        <rect x="84" y="149" width="34" height="7" rx="3.5" fill="#e6edf7"/>
+        <rect x="124" y="149" width="24" height="7" rx="3.5" fill="#4dd0ff"/>
+
+        <rect x="52" y="166" width="18" height="7" rx="3.5" fill="#e6edf7"/>
+        <rect x="76" y="166" width="40" height="7" rx="3.5" fill="#9ff08a"/>
+
+        <rect x="52" y="183" width="30" height="7" rx="3.5" fill="#c792ea"/>
+      </g>
+      <!-- scan highlight -->
+      <rect class="csb-scan" x="44" y="94" width="168" height="15" rx="4" fill="url(#csb-sweep)"/>
+    </g>
+  </g>
+</svg>

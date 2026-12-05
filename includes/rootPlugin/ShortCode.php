@@ -1,0 +1,41 @@
+<?php
+namespace CSB;
+
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+class Shortcode {
+	function __construct() {
+		add_shortcode( 'csb_code', [ $this, 'onAddShortcode' ] );
+	}
+
+	function onAddShortcode( $atts ) {
+		if ( empty( $atts ) || ! isset( $atts['id'] ) ) {
+			return '<p>' . esc_html__( 'Please provide a valid ID.', 'code-snippets-block' ) . '</p>';
+		}
+
+		$post = get_post( absint( $atts['id'] ) );
+
+		if ( ! $post || 'bch_block' !== $post->post_type ) {
+			/* translators: %s: snippet ID */
+			return '<p>' . esc_html( sprintf( __( 'Error: Code Snippets Block with ID %s not found.', 'code-snippets-block' ), $atts['id'] ) ) . '</p>';
+		}
+
+		$blocks   = parse_blocks( $post->post_content );
+		$output   = '';
+		$registry = \WP_Block_Type_Registry::get_instance();
+
+		foreach ( $blocks as $block ) {
+			$name = isset( $block['blockName'] ) ? (string) $block['blockName'] : '';
+
+			// Skip our blocks that this site does not provide (e.g. content created with another
+			// edition of the plugin), so the shortcode never prints leftover block markup.
+			if ( 0 === strpos( $name, 'bch/' ) && ! $registry->is_registered( $name ) ) {
+				continue;
+			}
+
+			$output .= render_block( $block );
+		}
+
+		return $output;
+	}
+}

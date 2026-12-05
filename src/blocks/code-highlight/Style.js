@@ -1,0 +1,220 @@
+import { mobileBreakpoint, tabBreakpoint } from '../../bpl-tools/utils/data';
+import { getBoxValue } from '../../bpl-tools/utils/functions';
+import {
+	getBackgroundCSS,
+	getBorderCSS,
+	getBoxCSS,
+	getColorsCSS,
+	getMultiShadowCSS,
+	getTypoCSS,
+} from '../../bpl-tools/utils/getCSS';
+
+const Style = ( { attributes, id } ) => {
+	const {
+		codeTypo,
+		lineNumbers,
+		headerBg = {},
+		height,
+		width,
+		wordWrap,
+		padding,
+		background,
+		layout,
+		border,
+		clipBoardColors,
+		headerTextColor,
+		copyTypo = {},
+		copyIconSize = {},
+		headingTitleTypo,
+		copyBtnPadding = {},
+		headerPadding = {},
+		shadow,
+		copyBtnPosition = {},
+		codeBg = {},
+		outputTypo = {},
+		outputPadding = {},
+		outputBorder = {},
+		outputColors,
+	} = attributes;
+
+	const mainSl = `#${ id }`;
+	const directorySl = `${ mainSl } .bhcCodeHighlight`;
+	const headerBgSl = `${ mainSl } .code-header`;
+	const headerTitle = `${ headerBgSl } .bchHeaderText`;
+	const codeBgSl = `${ mainSl } .hljs`;
+	const copyBtn = `${ directorySl } .bchClickToCopy`;
+	const copyIconBtn = `${ directorySl } .bchClickToCopy svg`;
+	const outputTitleSl = `${ mainSl } .csb-output-title`;
+	const outputSl = `${ mainSl } .output-content`;
+
+	return (
+		<style
+			dangerouslySetInnerHTML={ {
+				__html: `
+
+		${ getTypoCSS( '', headingTitleTypo ).googleFontLink } 
+		${ getTypoCSS( '', copyTypo ).googleFontLink } 
+		${ getTypoCSS( '', outputTypo ).googleFontLink } 
+
+
+		${ getTypoCSS( headerTitle, headingTitleTypo ).styles }  
+		${ getTypoCSS( copyBtn, copyTypo ).styles }  
+		${ getTypoCSS( outputTitleSl, outputTypo ).styles }  
+
+		${ headerBgSl }{
+		  ${ getBackgroundCSS( headerBg ) }
+		  
+		}
+		
+		${ headerBgSl } .bchHeaderText{
+		  color: ${ headerTextColor.color };
+		}
+		${ copyBtn }{
+		   padding: ${ getBoxCSS( copyBtnPadding?.desktop ) };
+		   top: ${ getBoxCSS( copyBtnPosition?.desktop.top ) };
+		   left: ${ getBoxCSS( copyBtnPosition?.desktop.left ) };
+		   bottom: ${ getBoxCSS( copyBtnPosition?.desktop.bottom ) };
+		   right: ${ getBoxCSS( copyBtnPosition?.desktop.right ) };
+		}
+		${ headerBgSl }{
+		   padding: ${ getBoxCSS( headerPadding?.desktop ) };
+		   display: block;
+		}
+		${ codeBgSl }{
+		 ${ getBackgroundCSS( codeBg ) }
+		}
+		${ outputSl }{
+		  ${ getBorderCSS( outputBorder ) }
+		  padding: ${ getBoxCSS( outputPadding?.desktop ) };
+		  ${ getColorsCSS( outputColors ) };	  
+		}
+		${ tabBreakpoint }{ 
+		    ${ copyBtn }{ 
+			   padding: ${ getBoxCSS( copyBtnPadding?.tablet ) };
+			   top: ${ getBoxCSS( copyBtnPosition?.tablet.top ) };
+		       left: ${ getBoxCSS( copyBtnPosition?.tablet.left ) };
+		       bottom: ${ getBoxCSS( copyBtnPosition?.tablet.bottom ) };
+		       right: ${ getBoxCSS( copyBtnPosition?.tablet.right ) };
+			} 
+			${ headerBgSl }{
+		      padding: ${ getBoxCSS( headerPadding?.tablet ) };
+		   }
+		   ${ outputSl }{
+		      padding: ${ getBoxCSS( outputPadding?.tablet ) };	  
+		    }
+		}
+
+		${ mobileBreakpoint }{ 
+		    ${ copyBtn }{ 
+			   padding: ${ getBoxCSS( copyBtnPadding?.mobile ) };
+			   top: ${ getBoxCSS( copyBtnPosition?.mobile.top ) };
+		       left: ${ getBoxCSS( copyBtnPosition?.mobile.left ) };
+		       bottom: ${ getBoxCSS( copyBtnPosition?.mobile.bottom ) };
+		       right: ${ getBoxCSS( copyBtnPosition?.mobile.right ) };
+			}
+			${ headerBgSl }{
+		       padding: ${ getBoxCSS( headerPadding?.mobile ) };
+		    } 
+			${ outputSl }{
+		      padding: ${ getBoxCSS( outputPadding?.mobile ) };	  
+		    }
+		}
+		
+		${ copyIconBtn }{
+		   width: ${ copyIconSize?.desktop }px;
+		   height: ${ copyIconSize?.desktop }px;
+		}
+		${ tabBreakpoint }{ 
+		   ${ copyIconBtn }{
+		     width: ${ copyIconSize?.tablet }px;
+		     height: ${ copyIconSize?.tablet }px;
+		   }
+		}
+
+		${ mobileBreakpoint }{ 
+		   ${ copyIconBtn }{
+		      width: ${ copyIconSize?.mobile }px;
+		      height: ${ copyIconSize?.mobile }px;
+		   }
+		}
+		${ directorySl } {
+			padding: ${ getBoxValue( padding ) };
+			${ getBackgroundCSS( background ) }
+			width:${ width?.desktop };
+			height: ${ height?.desktop === '0px' ? 'auto' : height?.desktop };
+			box-shadow: ${ getMultiShadowCSS( shadow ) };
+			${ getBorderCSS( border ) };
+			${ ( () => {
+				if ( layout?.align === 'left' ) {
+					return `margin-right:auto;`;
+				}
+				if ( layout?.align === 'right' ) {
+					return `margin-left:auto;`;
+				}
+				return `margin: 0 auto;`;
+			} )() };
+			overflow:hidden;
+		}
+
+		@media (max-width: 768px) {
+			${ directorySl } {
+				width:${ width?.tablet || width?.desktop };
+				height: ${
+					( height?.tablet === '0px' ? 'auto' : height?.tablet ) ||
+					( height?.desktop === '0px' ? 'auto' : height?.desktop )
+				};
+			}
+		}
+
+		@media (max-width: 576px) {
+			${ directorySl } {
+				width:${ width?.mobile || width?.tablet || width?.desktop };
+				height: ${
+					( height?.mobile === '0px' ? 'auto' : height?.mobile ) ||
+					( height?.tablet === '0px' ? 'auto' : height?.tablet ) ||
+					( height?.desktop === '0px' ? 'auto' : height?.desktop )
+				};
+			}
+		}
+		
+
+		${ directorySl } .theme pre code {
+  			white-space: ${ wordWrap && 'pre-wrap' };
+		}
+
+		${ directorySl } .theme, ${ directorySl } .theme span {
+			font-size:${ codeTypo?.desktop }px;
+		}
+
+		@media (max-width: 768px) {
+			${ directorySl } .theme, ${ directorySl } .theme span {
+				font-size:${ codeTypo?.tablet || codeTypo?.desktop }px;
+			}
+		}
+
+		@media (max-width: 576px) {
+			${ directorySl } .theme, ${ directorySl } .theme span {
+				font-size:${ codeTypo?.mobile || codeTypo?.tablet || codeTypo?.desktop }px;
+			}
+		}
+
+		${ directorySl } .theme .hljs-ln-numbers {
+			border-right: ${ lineNumbers ? '1px' : 'none' } solid #CCC;
+			padding-right: ${ lineNumbers ? '5px' : '0px' };
+		}
+
+		${ directorySl } .theme .hljs-ln-n {
+			display:${ lineNumbers ? 'block' : 'none' };
+		}
+
+		${ directorySl } .bchClickToCopy {
+			${ getColorsCSS( clipBoardColors ) };
+		   fill: ${ clipBoardColors.color } !important;
+		}
+		 
+	`,
+			} }
+		/>
+	);
+};
+export default Style;
