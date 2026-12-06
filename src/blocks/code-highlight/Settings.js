@@ -13,7 +13,10 @@ import {
 } from '@wordpress/components';
 import Select from 'react-select';
 // Settings Components
-import { tabController, updateData } from '../../bpl-tools/utils/functions';
+import {
+	tabController,
+	updateData,
+} from '../../../../bpl-tools/utils/functions';
 import {
 	align,
 	buttonList,
@@ -25,19 +28,19 @@ import {
 } from './utils/options';
 // Shared inspector styles (.bPlPanelBody, .bPlTabPanel, .bPlLabel …). The barrel used to load this; it is
 // now tree-shaken (webpack.config.js), so the stylesheet is imported directly.
-import '../../bpl-tools/Components/style.scss';
-import Background from '../../bpl-tools/Components/Background/Background';
-import BButtonGroup from '../../bpl-tools/Components/BButtonGroup/BButtonGroup';
-import BoxControl from '../../bpl-tools/Components/BoxControl/BoxControl';
-import ColorsControl from '../../bpl-tools/Components/ColorsControl/ColorsControl';
-import Device from '../../bpl-tools/Components/Device/Device';
-import Label from '../../bpl-tools/Components/Label/Label';
-import Typography from '../../bpl-tools/Components/Typography/Typography';
-import ShadowControl from '../../bpl-tools/Components/ShadowControl/ShadowControl';
-import { pxUnit, vhUnit } from '../../bpl-tools/utils/options';
+import '../../../../bpl-tools/Components/style.scss';
+import Background from '../../../../bpl-tools/Components/Background/Background';
+import BButtonGroup from '../../../../bpl-tools/Components/BButtonGroup/BButtonGroup';
+import BoxControl from '../../../../bpl-tools/Components/BoxControl/BoxControl';
+import ColorsControl from '../../../../bpl-tools/Components/ColorsControl/ColorsControl';
+import Device from '../../../../bpl-tools/Components/Device/Device';
+import Label from '../../../../bpl-tools/Components/Label/Label';
+import Typography from '../../../../bpl-tools/Components/Typography/Typography';
+import ShadowControl from '../../../../bpl-tools/Components/ShadowControl/ShadowControl';
+import { pxUnit, vhUnit } from '../../../../bpl-tools/utils/options';
 import { useEffect } from 'react';
 import { themeChanges } from './utils/functions';
-import BorderControl from '../../bpl-tools/Components/Deprecated/BorderControl/BorderControl';
+import BorderControl from '../../../../bpl-tools/Components/Deprecated/BorderControl/BorderControl';
 import ThemeSwitcher from './utils/panel/ThemeSwitcher';
 
 const Settings = ( { attributes, setAttributes, device } ) => {

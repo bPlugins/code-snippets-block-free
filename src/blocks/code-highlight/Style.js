@@ -1,5 +1,8 @@
-import { mobileBreakpoint, tabBreakpoint } from '../../bpl-tools/utils/data';
-import { getBoxValue } from '../../bpl-tools/utils/functions';
+import {
+	mobileBreakpoint,
+	tabBreakpoint,
+} from '../../../../bpl-tools/utils/data';
+import { getBoxValue } from '../../../../bpl-tools/utils/functions';
 import {
 	getBackgroundCSS,
 	getBorderCSS,
@@ -7,7 +10,7 @@ import {
 	getColorsCSS,
 	getMultiShadowCSS,
 	getTypoCSS,
-} from '../../bpl-tools/utils/getCSS';
+} from '../../../../bpl-tools/utils/getCSS';
 
 const Style = ( { attributes, id } ) => {
 	const {

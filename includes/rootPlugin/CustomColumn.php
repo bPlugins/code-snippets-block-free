@@ -17,7 +17,7 @@ class CustomColumn {
 	}
 
 	function manageCustomColumns( $column_name, $post_id ) {
-		if ( $column_name == 'shortcode' ) {
+		if ( 'shortcode' === $column_name ) {
 			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_id ) . '">
 					<input value="[csb_code id=' . esc_attr( $post_id ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_id ) . '\')" readonly>
 					<span class="tooltip">Copy To Clipboard</span>

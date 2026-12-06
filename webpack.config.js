@@ -63,7 +63,7 @@ module.exports = {
 			},
 		],
 	},
-	plugins: [ ...plugins, new ESLintPlugin( { exclude: [ 'node_modules', 'src/bpl-tools' ] } ) ],
+	plugins: [ ...plugins, new ESLintPlugin( { exclude: [ 'node_modules' ] } ) ],
 	optimization: {
 		minimizer: [ minifyJs ],
 	},

@@ -1,4 +1,1083 @@
-html{scroll-behavior:smooth}.dashicons{font-family:dashicons!important}.wp-block-bch-code-highlight *{box-sizing:border-box}.wp-block-bch-code-highlight{position:relative}.wp-block-bch-code-highlight span{text-transform:none}.wp-block-bch-code-highlight .bhcCodeHighlight .theme{height:100%;position:relative}.wp-block-bch-code-highlight .bhcCodeHighlight .theme pre{height:100%;margin:0}.wp-block-bch-code-highlight .bhcCodeHighlight .theme pre code{height:100%}.wp-block-bch-code-highlight .bhcCodeHighlight .theme pre .hljs{padding:10px}.wp-block-bch-code-highlight .bhcCodeHighlight .theme .hljs-ln-numbers{-webkit-touch-callout:none;color:#ccc;text-align:center;-webkit-user-select:none;-moz-user-select:none;user-select:none;vertical-align:top}.wp-block-bch-code-highlight .bhcCodeHighlight .theme .hljs-ln-code{padding-left:10px}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default pre code.hljs{display:block;overflow-x:auto}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs{background:#f3f3f3;color:#444}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-comment{color:#697070}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-punctuation,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-tag{color:rgba(68,68,68,.667)}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-tag .hljs-attr,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-tag .hljs-name{color:#444}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-attribute,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-doctag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-meta .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-name,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-tag{font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-meta{color:#1f7199}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-meta .hljs-string{color:#38a}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-deletion,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-number,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-quote,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-class,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-id,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-string,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-template-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-type{color:#800}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-section,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-title{color:#800;font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-link,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-operator,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-regexp,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-attr,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-pseudo,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-symbol,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-template-variable,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-variable{color:#ab5656}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-literal{color:#695}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-addition,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-built_in,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-bullet,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-code{color:#397300}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-emphasis{font-style:italic}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-strong{font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark pre code.hljs{display:block;overflow-x:auto}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark code.hljs{padding:3px 5px}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs{background:#303030;color:#ddd}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-link,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-literal,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-section,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-selector-tag{color:#fff}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-addition,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-attribute,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-built_in,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-bullet,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-name,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-string,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-symbol,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-template-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-template-variable,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-type,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-variable{color:#d88}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-comment,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-deletion,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-quote{color:#979797}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-doctag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-literal,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-name,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-section,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-selector-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-strong,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-type{font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-emphasis{font-style:italic}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow code.hljs{display:block;overflow-x:auto;padding:3px 5px}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs{background:#fff;color:#4d4d4c}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs ::-moz-selection,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs::-moz-selection{background-color:#d6d6d6;color:#4d4d4c}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs ::selection,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs::selection{background-color:#d6d6d6;color:#4d4d4c}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-comment{color:#8e908c}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-tag{color:#969896}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-operator,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-punctuation,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-subst{color:#4d4d4c}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-operator{opacity:.7}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-bullet,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-deletion,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-name,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-selector-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-template-variable,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-variable{color:#c82829}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-attr,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-link,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-literal,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-number,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-symbol,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-variable.constant_{color:#f5871f}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-class .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-title.class_{color:#eab700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-strong{color:#eab700;font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-addition,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-code,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-string,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-title.class_.inherited__{color:#718c00}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-built_in,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-doctag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-keyword.hljs-atrule,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-quote,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-regexp{color:#3e999f}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-attribute,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-function .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-section,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-title.function_,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .ruby .hljs-property{color:#4271ae}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .diff .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-template-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-type{color:#8959a8}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-emphasis{color:#8959a8;font-style:italic}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta .hljs-string{color:#a3685a}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta-keyword{font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight pre code.hljs{display:block;overflow-x:auto}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs{background:#fdf6e3;color:#586e75}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs ::-moz-selection,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs::-moz-selection{background-color:#93a1a1;color:#586e75}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs ::selection,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs::selection{background-color:#93a1a1;color:#586e75}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-comment{color:#839496}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-tag{color:#657b83}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-operator,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-punctuation,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-subst{color:#586e75}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-operator{opacity:.7}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-bullet,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-deletion,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-name,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-selector-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-template-variable,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-variable{color:#dc322f}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-attr,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-link,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-literal,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-number,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-symbol,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-variable.constant_{color:#cb4b16}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-class .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-title.class_{color:#b58900}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-strong{color:#b58900;font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-addition,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-code,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-string,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-title.class_.inherited__{color:#859900}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-built_in,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-doctag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-keyword.hljs-atrule,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-quote,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-regexp{color:#2aa198}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-attribute,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-function .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-section,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-title.function_,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .ruby .hljs-property{color:#268bd2}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .diff .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-template-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-type{color:#6c71c4}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-emphasis{color:#6c71c4;font-style:italic}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta .hljs-string{color:#d33682}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta-keyword{font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight pre code.hljs{display:block;overflow-x:auto}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs{background:#1e1e1e;color:#a7a7a7}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs ::-moz-selection,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs::-moz-selection{background-color:#464b50;color:#a7a7a7}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs ::selection,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs::selection{background-color:#464b50;color:#a7a7a7}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-comment{color:#5f5a60}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-tag{color:#838184}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-operator,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-punctuation,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-subst{color:#a7a7a7}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-operator{opacity:.7}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-bullet,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-deletion,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-name,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-selector-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-template-variable,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-variable{color:#cf6a4c}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-attr,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-link,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-literal,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-number,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-symbol,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-variable.constant_{color:#cda869}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-class .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-title.class_{color:#f9ee98}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-strong{color:#f9ee98;font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-addition,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-code,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-string,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-title.class_.inherited__{color:#8f9d6a}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-built_in,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-doctag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-keyword.hljs-atrule,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-quote,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-regexp{color:#afc4db}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-attribute,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-function .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-section,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-title.function_,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .ruby .hljs-property{color:#7587a6}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .diff .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-template-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-type{color:#9b859d}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-emphasis{color:#9b859d;font-style:italic}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta .hljs-string{color:#9b703f}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta-keyword{font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple pre code.hljs{display:block;overflow-x:auto}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs{background:#292c36;color:#d8d8d8}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs ::-moz-selection,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs::-moz-selection{background-color:#474160;color:#d8d8d8}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs ::selection,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs::selection{background-color:#474160;color:#d8d8d8}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-comment{color:#65568a}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-tag{color:#b8b8b8}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-operator,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-punctuation,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-subst{color:#d8d8d8}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-operator{opacity:.7}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-bullet,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-deletion,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-name,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-selector-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-template-variable,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-variable{color:#f84547}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-attr,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-link,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-literal,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-number,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-symbol,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-variable.constant_{color:#d28e5d}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-class .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-title.class_{color:#efa16b}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-strong{color:#efa16b;font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-addition,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-code,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-string,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-title.class_.inherited__{color:#95c76f}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-built_in,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-doctag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-keyword.hljs-atrule,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-quote,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-regexp{color:#64878f}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-attribute,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-function .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-section,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-title.function_,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .ruby .hljs-property{color:#8485ce}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .diff .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-template-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-type{color:#b74989}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-emphasis{color:#b74989;font-style:italic}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta .hljs-string{color:#986841}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta .hljs-keyword,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta-keyword{font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs{color:#abb2bf}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-comment,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-quote{color:#5c6370;font-style:italic}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-doctag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-formula,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-keyword{color:#c678dd}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-deletion,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-name,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-section,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-tag,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-subst{color:#e06c75}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-literal{color:#56b6c2}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-addition,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-attribute,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-meta .hljs-string,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-regexp,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-string{color:#98c379}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-attr,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-number,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-attr,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-class,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-pseudo,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-template-variable,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-type,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-variable{color:#d19a66}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-bullet,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-link,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-meta,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-id,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-symbol,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-title{color:#61aeee}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-built_in,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-class .hljs-title,.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-title.class_{color:#e6c07b}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-emphasis{font-style:italic}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-strong{font-weight:700}.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-link{text-decoration:underline}.wp-block-bch-code-highlight .bhcCodeHighlight .theme .bchClickToCopy{align-items:center;background:rgba(0,0,0,.271);border:none;border-radius:5px;color:#000;cursor:pointer;display:flex;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:400;justify-content:center;padding:2px 5px;position:absolute;right:15px;top:5px}.wp-block-bch-code-highlight .bhcCodeHighlight .theme .bchIcon{transform:translateY(3px)}.wp-block-bch-code-highlight .headerOne .code-header{margin-bottom:-1px;text-align:left;width:100%}.wp-block-bch-code-highlight .headerOne .wp-block-kevinbatdorf-code-block-pro *{box-sizing:border-box!important}@media print{.wp-block-bch-code-highlight .headerOne .wp-block-kevinbatdorf-code-block-pro:not(#x)>span{display:none!important}}.wp-block-bch-code-highlight .csb-output-title{margin:14px 0}
-pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{background:#fff;color:#24292e}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#d73a49}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#6f42c1}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#005cc5}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#032f62}.hljs-built_in,.hljs-symbol{color:#e36209}.hljs-code,.hljs-comment,.hljs-formula{color:#6a737d}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#22863a}.hljs-subst{color:#24292e}.hljs-section{color:#005cc5;font-weight:700}.hljs-bullet{color:#735c0f}.hljs-emphasis{color:#24292e;font-style:italic}.hljs-strong{color:#24292e;font-weight:700}.hljs-addition{background-color:#f0fff4;color:#22863a}.hljs-deletion{background-color:#ffeef0;color:#b31d28}
-pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{background:#282c34;color:#abb2bf}.hljs-comment,.hljs-quote{color:#5c6370;font-style:italic}.hljs-doctag,.hljs-formula,.hljs-keyword{color:#c678dd}.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#e06c75}.hljs-literal{color:#56b6c2}.hljs-addition,.hljs-attribute,.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#98c379}.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#d19a66}.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#61aeee}.hljs-built_in,.hljs-class .hljs-title,.hljs-title.class_{color:#e6c07b}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}.hljs-link{text-decoration:underline}
-pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{background:#23241f}.hljs,.hljs-subst,.hljs-tag{color:#f8f8f2}.hljs-emphasis,.hljs-strong{color:#a8a8a2}.hljs-bullet,.hljs-link,.hljs-literal,.hljs-number,.hljs-quote,.hljs-regexp{color:#ae81ff}.hljs-code,.hljs-section,.hljs-selector-class,.hljs-title{color:#a6e22e}.hljs-strong{font-weight:700}.hljs-emphasis{font-style:italic}.hljs-attr,.hljs-keyword,.hljs-name,.hljs-selector-tag{color:#f92672}.hljs-attribute,.hljs-symbol{color:#66d9ef}.hljs-class .hljs-title,.hljs-params,.hljs-title.class_{color:#f8f8f2}.hljs-addition,.hljs-built_in,.hljs-selector-attr,.hljs-selector-id,.hljs-selector-pseudo,.hljs-string,.hljs-template-variable,.hljs-type,.hljs-variable{color:#e6db74}.hljs-comment,.hljs-deletion,.hljs-meta{color:#75715e}
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/@wordpress/scripts/node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/code-highlight/style.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.wp-block-bch-code-highlight .dashicons {
+  font-family: dashicons !important;
+}
+
+.wp-block-bch-code-highlight * {
+  box-sizing: border-box;
+}
+.wp-block-bch-code-highlight {
+  position: relative;
+}
+.wp-block-bch-code-highlight span {
+  text-transform: initial;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme {
+  position: relative;
+  height: 100%;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme pre {
+  height: 100%;
+  margin: 0;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme pre code {
+  height: 100%;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme pre .hljs {
+  padding: 10px;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme {
+  /* for block of numbers */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme .hljs-ln-numbers {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  text-align: center;
+  color: #ccc;
+  vertical-align: top;
+  /* your custom style here */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme {
+  /* for block of code */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme .hljs-ln-code {
+  padding-left: 10px;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default pre code.hljs {
+  display: block;
+  overflow-x: auto;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default {
+  /* end baseline CSS */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs {
+  background: #F3F3F3;
+  color: #444;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default {
+  /* Base color: saturation 0; */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-subst {
+  /* default */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default {
+  /* purposely ignored */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-comment {
+  color: #697070;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-punctuation {
+  color: rgba(68, 68, 68, 0.6666666667);
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-tag .hljs-name,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-tag .hljs-attr {
+  color: #444;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-attribute,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-meta .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-doctag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-name {
+  font-weight: bold;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default {
+  /* Meta color: hue: 200 */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-meta {
+  color: #1f7199;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-meta .hljs-string {
+  color: #38a;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default {
+  /* User color: hue: 0 */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-type,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-string,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-number,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-id,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-class,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-quote,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-template-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-deletion {
+  color: #880000;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-section {
+  color: #880000;
+  font-weight: bold;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-regexp,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-symbol,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-template-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-link,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-attr,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-operator,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-selector-pseudo {
+  color: #ab5656;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default {
+  /* Language color: hue: 90; */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-literal {
+  color: #695;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-built_in,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-bullet,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-code,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-addition {
+  color: #397300;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default {
+  /* Misc effects */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-emphasis {
+  font-style: italic;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.default .hljs-strong {
+  font-weight: bold;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark pre code.hljs {
+  display: block;
+  overflow-x: auto;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark code.hljs {
+  padding: 3px 5px;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs {
+  color: #ddd;
+  background: #303030;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-link,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-literal,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-section,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-selector-tag {
+  color: #fff;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-addition,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-attribute,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-built_in,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-bullet,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-name,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-string,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-symbol,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-template-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-template-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-type,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-variable {
+  color: #d88;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-comment,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-deletion,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-quote {
+  color: #979797;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-doctag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-literal,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-name,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-section,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-selector-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-strong,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-type {
+  font-weight: 700;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.dark .hljs-emphasis {
+  font-style: italic;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow code.hljs {
+  display: block;
+  overflow-x: auto;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow code.hljs {
+  padding: 3px 5px;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs {
+  color: #4d4d4c;
+  background: #fff;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs ::-moz-selection, .wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs::-moz-selection {
+  background-color: #d6d6d6;
+  color: #4d4d4c;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs ::selection,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs::selection {
+  background-color: #d6d6d6;
+  color: #4d4d4c;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-comment {
+  color: #8e908c;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-tag {
+  color: #969896;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-operator,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-punctuation,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-subst {
+  color: #4d4d4c;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-operator {
+  opacity: 0.7;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-bullet,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-deletion,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-name,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-selector-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-template-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-variable {
+  color: #c82829;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-attr,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-link,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-literal,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-number,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-symbol,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-variable.constant_ {
+  color: #f5871f;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-class .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-title.class_ {
+  color: #eab700;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-strong {
+  font-weight: 700;
+  color: #eab700;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-addition,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-code,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-string,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-title.class_.inherited__ {
+  color: #718c00;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-built_in,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-doctag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-keyword.hljs-atrule,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-quote,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-regexp {
+  color: #3e999f;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-attribute,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-function .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-section,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-title.function_,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .ruby .hljs-property {
+  color: #4271ae;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .diff .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-template-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-type {
+  color: #8959a8;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-emphasis {
+  color: #8959a8;
+  font-style: italic;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta .hljs-string {
+  color: #a3685a;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.tomorrow .hljs-meta-keyword {
+  font-weight: 700;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight pre code.hljs {
+  display: block;
+  overflow-x: auto;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs {
+  color: #586e75;
+  background: #fdf6e3;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs::-moz-selection, .wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs ::-moz-selection {
+  background-color: #93a1a1;
+  color: #586e75;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs::selection,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs ::selection {
+  background-color: #93a1a1;
+  color: #586e75;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* purposely do not highlight these things */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base03 - #839496 -  Comments, Invisibles, Line Highlighting */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-comment {
+  color: #839496;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base04 - #657b83 -  Dark Foreground (Used for status bars) */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-tag {
+  color: #657b83;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base05 - #586e75 -  Default Foreground, Caret, Delimiters, Operators */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-subst,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-punctuation,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-operator {
+  color: #586e75;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-operator {
+  opacity: 0.7;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base08 - Variables, XML Tags, Markup Link Text, Markup Lists, Diff Deleted */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-bullet,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-template-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-selector-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-name,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-deletion {
+  color: #dc322f;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base09 - Integers, Boolean, Constants, XML Attributes, Markup Link Url */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-symbol,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-number,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-link,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-attr,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-variable.constant_,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-literal {
+  color: #cb4b16;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base0A - Classes, Markup Bold, Search Text Background */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-class .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-title.class_ {
+  color: #b58900;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-strong {
+  font-weight: bold;
+  color: #b58900;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base0B - Strings, Inherited Class, Markup Code, Diff Inserted */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-code,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-addition,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-title.class_.inherited__,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-string {
+  color: #859900;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base0C - Support, Regular Expressions, Escape Characters, Markup Quotes */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-built_in,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-doctag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-quote,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-keyword.hljs-atrule,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-regexp {
+  color: #2aa198;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base0D - Functions, Methods, Attribute IDs, Headings */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-function .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-attribute,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .ruby .hljs-property,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-title.function_,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-section {
+  color: #268bd2;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base0E - Keywords, Storage, Selector, Markup Italic, Diff Changed */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-type,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-template-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .diff .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-keyword {
+  color: #6c71c4;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-emphasis {
+  color: #6c71c4;
+  font-style: italic;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight {
+  /* base0F - Deprecated, Opening/Closing Embedded Language Tags, e.g. <?php ?> */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta .hljs-string {
+  color: #d33682;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.solarizedLight .hljs-meta-keyword {
+  font-weight: bold;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight pre code.hljs {
+  display: block;
+  overflow-x: auto;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs {
+  color: #a7a7a7;
+  background: #1e1e1e;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs::-moz-selection, .wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs ::-moz-selection {
+  background-color: #464b50;
+  color: #a7a7a7;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs::selection,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs ::selection {
+  background-color: #464b50;
+  color: #a7a7a7;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* purposely do not highlight these things */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base03 - #5f5a60 -  Comments, Invisibles, Line Highlighting */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-comment {
+  color: #5f5a60;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base04 - #838184 -  Dark Foreground (Used for status bars) */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-tag {
+  color: #838184;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base05 - #a7a7a7 -  Default Foreground, Caret, Delimiters, Operators */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-subst,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-punctuation,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-operator {
+  color: #a7a7a7;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-operator {
+  opacity: 0.7;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base08 - Variables, XML Tags, Markup Link Text, Markup Lists, Diff Deleted */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-bullet,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-template-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-selector-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-name,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-deletion {
+  color: #cf6a4c;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base09 - Integers, Boolean, Constants, XML Attributes, Markup Link Url */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-symbol,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-number,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-link,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-attr,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-variable.constant_,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-literal {
+  color: #cda869;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base0A - Classes, Markup Bold, Search Text Background */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-class .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-title.class_ {
+  color: #f9ee98;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-strong {
+  font-weight: bold;
+  color: #f9ee98;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base0B - Strings, Inherited Class, Markup Code, Diff Inserted */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-code,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-addition,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-title.class_.inherited__,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-string {
+  color: #8f9d6a;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base0C - Support, Regular Expressions, Escape Characters, Markup Quotes */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-built_in,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-doctag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-quote,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-keyword.hljs-atrule,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-regexp {
+  color: #afc4db;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base0D - Functions, Methods, Attribute IDs, Headings */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-function .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-attribute,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .ruby .hljs-property,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-title.function_,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-section {
+  color: #7587a6;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base0E - Keywords, Storage, Selector, Markup Italic, Diff Changed */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-type,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-template-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .diff .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-keyword {
+  color: #9b859d;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-emphasis {
+  color: #9b859d;
+  font-style: italic;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight {
+  /* base0F - Deprecated, Opening/Closing Embedded Language Tags, e.g. <?php ?> */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta .hljs-string {
+  color: #9b703f;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.twilight .hljs-meta-keyword {
+  font-weight: bold;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple pre code.hljs {
+  display: block;
+  overflow-x: auto;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs {
+  color: #d8d8d8;
+  background: #292c36;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs::-moz-selection, .wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs ::-moz-selection {
+  background-color: #474160;
+  color: #d8d8d8;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs::selection,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs ::selection {
+  background-color: #474160;
+  color: #d8d8d8;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* purposely do not highlight these things */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base03 - #65568a -  Comments, Invisibles, Line Highlighting */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-comment {
+  color: #65568a;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base04 - #b8b8b8 -  Dark Foreground (Used for status bars) */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-tag {
+  color: #b8b8b8;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base05 - #d8d8d8 -  Default Foreground, Caret, Delimiters, Operators */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-subst,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-punctuation,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-operator {
+  color: #d8d8d8;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-operator {
+  opacity: 0.7;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base08 - Variables, XML Tags, Markup Link Text, Markup Lists, Diff Deleted */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-bullet,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-template-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-selector-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-name,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-deletion {
+  color: #f84547;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base09 - Integers, Boolean, Constants, XML Attributes, Markup Link Url */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-symbol,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-number,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-link,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-attr,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-variable.constant_,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-literal {
+  color: #d28e5d;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base0A - Classes, Markup Bold, Search Text Background */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-class .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-title.class_ {
+  color: #efa16b;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-strong {
+  font-weight: bold;
+  color: #efa16b;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base0B - Strings, Inherited Class, Markup Code, Diff Inserted */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-code,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-addition,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-title.class_.inherited__,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-string {
+  color: #95c76f;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base0C - Support, Regular Expressions, Escape Characters, Markup Quotes */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-built_in,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-doctag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-quote,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-keyword.hljs-atrule,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-regexp {
+  color: #64878f;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base0D - Functions, Methods, Attribute IDs, Headings */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-function .hljs-title,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-attribute,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .ruby .hljs-property,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-title.function_,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-section {
+  color: #8485ce;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base0E - Keywords, Storage, Selector, Markup Italic, Diff Changed */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-type,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-template-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .diff .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-keyword {
+  color: #b74989;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-emphasis {
+  color: #b74989;
+  font-style: italic;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple {
+  /* base0F - Deprecated, Opening/Closing Embedded Language Tags, e.g. <?php ?> */
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta .hljs-string {
+  color: #986841;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.porple .hljs-meta-keyword {
+  font-weight: bold;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs {
+  color: #abb2bf;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-comment,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-quote {
+  color: #5c6370;
+  font-style: italic;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-doctag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-keyword,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-formula {
+  color: #c678dd;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-section,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-name,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-tag,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-deletion,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-subst {
+  color: #e06c75;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-literal {
+  color: #56b6c2;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-string,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-regexp,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-addition,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-attribute,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-meta .hljs-string {
+  color: #98c379;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-attr,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-template-variable,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-type,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-class,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-attr,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-pseudo,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-number {
+  color: #d19a66;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-symbol,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-bullet,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-link,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-meta,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-selector-id,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-title {
+  color: #61aeee;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-built_in,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-title.class_,
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-class .hljs-title {
+  color: #e6c07b;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-emphasis {
+  font-style: italic;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-strong {
+  font-weight: bold;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme.atom-one-dark .hljs-link {
+  text-decoration: underline;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme .bchClickToCopy {
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.2705882353);
+  cursor: pointer;
+  border: none;
+  font-family: Arial, Helvetica, sans-serif;
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+.wp-block-bch-code-highlight .bhcCodeHighlight .theme .bchIcon {
+  transform: translateY(3px);
+}
+.wp-block-bch-code-highlight .headerOne .code-header {
+  margin-bottom: -1px;
+  width: 100%;
+  text-align: left;
+}
+.wp-block-bch-code-highlight .headerOne .wp-block-kevinbatdorf-code-block-pro * {
+  box-sizing: border-box !important;
+}
+@media print {
+  .wp-block-bch-code-highlight .headerOne .wp-block-kevinbatdorf-code-block-pro:not(#x) > span {
+    display: none !important;
+  }
+}
+.wp-block-bch-code-highlight .csb-output-title {
+  margin: 14px 0px;
+}
+/*!*********************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[2].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[2].use[2]!./node_modules/highlight.js/styles/github.css ***!
+  \*********************************************************************************************************************************************************************************************************************************/
+pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub
+  Description: Light theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-light
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #24292e;
+  background: #ffffff
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #d73a49
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #6f42c1
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #005cc5
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #032f62
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #e36209
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #6a737d
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #22863a
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #24292e
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #005cc5;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #735c0f
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #24292e;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #24292e;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #22863a;
+  background-color: #f0fff4
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #b31d28;
+  background-color: #ffeef0
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}
+/*!****************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[2].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[2].use[2]!./node_modules/highlight.js/styles/atom-one-dark.css ***!
+  \****************************************************************************************************************************************************************************************************************************************/
+pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*
+
+Atom One Dark by Daniel Gamage
+Original One Dark Syntax theme from https://github.com/atom/one-dark-syntax
+
+base:    #282c34
+mono-1:  #abb2bf
+mono-2:  #818896
+mono-3:  #5c6370
+hue-1:   #56b6c2
+hue-2:   #61aeee
+hue-3:   #c678dd
+hue-4:   #98c379
+hue-5:   #e06c75
+hue-5-2: #be5046
+hue-6:   #d19a66
+hue-6-2: #e6c07b
+
+*/
+.hljs {
+  color: #abb2bf;
+  background: #282c34
+}
+.hljs-comment,
+.hljs-quote {
+  color: #5c6370;
+  font-style: italic
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula {
+  color: #c678dd
+}
+.hljs-section,
+.hljs-name,
+.hljs-selector-tag,
+.hljs-deletion,
+.hljs-subst {
+  color: #e06c75
+}
+.hljs-literal {
+  color: #56b6c2
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string {
+  color: #98c379
+}
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-number {
+  color: #d19a66
+}
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id,
+.hljs-title {
+  color: #61aeee
+}
+.hljs-built_in,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: #e6c07b
+}
+.hljs-emphasis {
+  font-style: italic
+}
+.hljs-strong {
+  font-weight: bold
+}
+.hljs-link {
+  text-decoration: underline
+}
+/*!******************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[2].use[1]!./node_modules/@wordpress/scripts/node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[2].use[2]!./node_modules/highlight.js/styles/monokai-sublime.css ***!
+  \******************************************************************************************************************************************************************************************************************************************/
+pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*
+
+Monokai Sublime style. Derived from Monokai by noformnocontent http://nn.mit-license.org/
+
+*/
+.hljs {
+  background: #23241f;
+  color: #f8f8f2
+}
+.hljs-tag,
+.hljs-subst {
+  color: #f8f8f2
+}
+.hljs-strong,
+.hljs-emphasis {
+  color: #a8a8a2
+}
+.hljs-bullet,
+.hljs-quote,
+.hljs-number,
+.hljs-regexp,
+.hljs-literal,
+.hljs-link {
+  color: #ae81ff
+}
+.hljs-code,
+.hljs-title,
+.hljs-section,
+.hljs-selector-class {
+  color: #a6e22e
+}
+.hljs-strong {
+  font-weight: bold
+}
+.hljs-emphasis {
+  font-style: italic
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-name,
+.hljs-attr {
+  color: #f92672
+}
+.hljs-symbol,
+.hljs-attribute {
+  color: #66d9ef
+}
+.hljs-params,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: #f8f8f2
+}
+.hljs-string,
+.hljs-type,
+.hljs-built_in,
+.hljs-selector-id,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-addition,
+.hljs-variable,
+.hljs-template-variable {
+  color: #e6db74
+}
+.hljs-comment,
+.hljs-deletion,
+.hljs-meta {
+  color: #75715e
+}
+
+/*# sourceMappingURL=view.css.map*/

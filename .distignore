@@ -9,3 +9,6 @@ readme.md
 *.zip
 .DS_Store
 video-c
+.git
+*.map
+src/shortcode/csbClipBoard.js

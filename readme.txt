@@ -1,5 +1,5 @@
 === Code Block – share beautiful code snippets readers can copy ===
-Contributors: bplugins, abuhayat, freemius, prosanta10
+Contributors: bplugins, abuhayat, prosanta10
 Tags: code snippets, code block, syntax highlighting, code highlight, gutenberg block
 Tested up to: 7.1
 Stable tag: 1.1.9
@@ -323,28 +323,30 @@ The JavaScript and CSS in the /build folder are compiled from the human-readable
 * /src/Admin – the "Demo & Help" dashboard
 * /src/shortcode – the shortcode copy helper in the Code Snippets list
 * /src/Components – shared header components
-* /src/bpl-tools – the bPlugins UI control library used by the block settings and the dashboard pages (Header, Blocks, Demos, Pricing, Feature Comparison, Our Plugins) (GPL-2.0-or-later)
+* bpl-tools – the bPlugins UI control library used by the block settings and the dashboard pages (Header, Blocks, Demos, Pricing, Feature Comparison, Our Plugins). It is kept in its own public repository and bundled into /build at build time. Source (the exact version used in this release): https://github.com/bPlugins/bpl-tools/tree/120eae1c8149ef1db4dac976a7539153de283fc0 (GPL-2.0-or-later)
 
-To build: install Node.js 18 or newer, then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (webpack); see package.json and webpack.config.js.
+To build: install Node.js 18 or newer. Clone bpl-tools next to this plugin folder (both inside wp-content/plugins) and check out the commit above: `git clone https://github.com/bPlugins/bpl-tools.git && cd bpl-tools && git checkout 120eae1c8149ef1db4dac976a7539153de283fc0 && npm install`. Then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (webpack); see package.json and webpack.config.js.
 
 Third-party libraries (unmodified):
 
 * highlight.js 11.12.0 – assets/js/highlight.min.js, assets/js/highlightgo.js and the npm package bundled in /build – https://github.com/highlightjs/highlight.js (BSD-3-Clause)
 * highlightjs-line-numbers.js 2.9.1 – assets/js/highlightlinenumber.js – https://github.com/wcoder/highlightjs-line-numbers.js (MIT)
 * React Router, react-select, immer – bundled from npm (MIT)
-* Freemius Checkout JS – /src/bpl-tools/Admin/lib/fs.js, the pop-up checkout of the Pricing tab (distributed minified by Freemius) – https://github.com/Freemius/freemius-checkout-js (MIT)
+* Freemius Checkout JS – bpl-tools/Admin/lib/fs.js, the pop-up checkout of the Pricing and Feature Comparison tabs (distributed minified by Freemius) – https://github.com/Freemius/freemius-checkout-js (MIT)
 
 == External services ==
 
-**Google Fonts** – only when you choose a font family in a block's Typography setting, the block loads that font from fonts.googleapis.com on the pages that show the block. The visitor's browser then requests the font from Google, which receives the visitor's IP address and browser details. No font is requested if you keep the default font. Terms: https://developers.google.com/terms – Privacy: https://policies.google.com/privacy
+This plugin connects to the external services listed below. For each one: what it is used for, what data is sent, when, and links to its terms and privacy policy. No service is contacted on activation, and none needs an account.
 
-**Usage data (opt-in only)** – the Plugins screen shows an "Opt In" link for this plugin. Nothing is sent unless the site administrator clicks it and agrees; the plugin never redirects to or forces the opt-in screen. If they do, the site URL, WordPress, PHP and plugin versions, the site language, and the administrator's name and email are sent to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com) when the administrator opts in and when the plugin is later activated or deactivated, to help us support the plugin. The administrator can opt out at any time from the "Opt Out" link on the Plugins screen. bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy https://bplugins.com/privacy-policy/ · Freemius: Terms https://freemius.com/terms/ – Privacy https://freemius.com/privacy/
+**Google Fonts** – only when you choose a font family in a block's Typography setting, the block loads that font from fonts.googleapis.com in the block editor and on the pages that show the block. The visitor's browser then requests the font from Google, which receives the font name, the visitor's IP address and browser details. No font is requested if you keep the default font. Terms: https://developers.google.com/terms – Privacy: https://policies.google.com/privacy
 
 The "Demo & Help" dashboard (Code Snippets → Demo & Help) contacts the services below only when an administrator opens the page or clicks the button named. Nothing is requested on the front end, on other admin screens, or on activation.
 
 **bPlugins product API (api.bplugins.com)** – when you open the "Pricing" or "Feature Comparison" tab, the dashboard requests the current prices and feature list of Code Snippets Block Pro from https://api.bplugins.com/wp-json/bpl/v1/products/24583. Only the product ID is sent, together with the usual details of any web request (your IP address and browser). Run by bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy https://bplugins.com/privacy-policy/
 
-**Freemius checkout (checkout.freemius.com)** – when you click a "Buy" button on the Pricing tab, the Freemius checkout opens in a pop-up so you can buy the separate Pro plugin. It receives the product and plan IDs and whatever you type into the checkout form. Nothing is sent if you do not click "Buy". Terms https://freemius.com/terms/ – Privacy https://freemius.com/privacy/
+**Freemius checkout (checkout.freemius.com)** – when you click a "Buy" or "Get Pro" button on the Pricing or Feature Comparison tab, the Freemius checkout opens in a pop-up so you can buy the separate Pro plugin. It receives the product and plan IDs and whatever you type into the checkout form. Nothing is sent if you do not click the button. Terms https://freemius.com/terms/ – Privacy https://freemius.com/privacy/
+
+**Google Fonts in the dashboard (fonts.googleapis.com)** – when you open the "Demo & Help" dashboard, its stylesheet loads the Lato and Roboto fonts from Google Fonts. Google receives your IP address and browser details. Terms: https://developers.google.com/terms – Privacy: https://policies.google.com/privacy
 
 **Live demos (bblockswp.com)** – the theme previews on the "Demos" tab are images included in this plugin. The other demos are live pages on bblockswp.com, the bPlugins demo site: when you click such a demo card, that page is shown in a preview window (or a new tab with "Open in new tab"), and bblockswp.com receives your IP address and browser details. Run by bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy https://bplugins.com/privacy-policy/
 
@@ -358,11 +360,9 @@ The "Demo & Help" dashboard (Code Snippets → Demo & Help) contacts the service
 * Update: The "Demo & Help" dashboard keeps its Welcome, Blocks, Demos, Pricing and Feature Comparison pages. There is no license screen; blocks of the separate Pro plugin are only listed, with a link to their demo. Theme preview images now ship with the plugin, and every remote request the dashboard makes is listed under "External services".
 * Removed: Code Analytics, the sale page and the promo banner. Previously stored analytics totals are kept in the database.
 * Update: highlight.js 11.12.0 and highlightjs-line-numbers.js 2.9.1.
-* Update: Full source code is included in /src (see "Source Code & Build").
+* Update: Full source code is included in /src, and the bpl-tools library is linked at the exact version used (see "Source Code & Build").
 * Fix: The plugin header declares "Requires PHP: 7.4".
-* Update: The dashboard uses the system font (no Google Fonts request in the admin) and no longer hides WordPress admin notices.
-* Update: The usage-data opt-in no longer redirects after activation; its scripts and notice load only on the Plugins screen.
-* Fix: Uninstalling the plugin after opting in to usage data no longer causes a PHP error.
+* Removed: The usage-data opt-in SDK (freemius-lite). The plugin sends no usage data and shows no opt-in notice.
 * Security: The [csb_code] shortcode shows only published snippets to visitors.
 * Removed: Outdated translation files (translations are served by WordPress.org).
 * Removed: An unused bundled copy of CodeMirror (WordPress core already includes it); less JavaScript and CSS on pages with the block.

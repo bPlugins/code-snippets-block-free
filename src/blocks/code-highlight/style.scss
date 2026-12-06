@@ -1,12 +1,7 @@
 $primaryColor: #4527a4;
 
-// Common CSS
-html {
-	scroll-behavior: smooth;
-}
-
-// Dashicon
-.dashicons {
+// Dashicon (scoped to this block, so the rest of the page is not restyled)
+.wp-block-bch-code-highlight .dashicons {
 	font-family: dashicons !important;
 }
 

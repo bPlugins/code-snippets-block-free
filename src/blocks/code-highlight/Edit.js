@@ -2,7 +2,7 @@ import { useEffect, useRef } from '@wordpress/element';
 import { RichText, useBlockProps } from '@wordpress/block-editor';
 
 // Settings Components
-import { tabController } from '../../bpl-tools/utils/functions';
+import { tabController } from '../../../../bpl-tools/utils/functions';
 import { withSelect } from '@wordpress/data';
 import Settings from './Settings';
 import Style from './Style';

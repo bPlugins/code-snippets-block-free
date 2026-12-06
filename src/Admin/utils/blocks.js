@@ -22,7 +22,8 @@ import {
  * The blocks this plugin ships, shown on the dashboard Blocks page.
  *
  * - `bch/code-highlight` is the free, required base block (always on).
- * - `bch/code-tabs` is a Pro-only block (registered behind csbIsPremium()).
+ * - The other entries are blocks of the separate Pro plugin. They are not part of this
+ *   plugin; the dashboard only lists them with a link to their demo.
  *
  * `name` MUST match the registered block name (see each block's block.json).
  */

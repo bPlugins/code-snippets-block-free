@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { withSelect } from '@wordpress/data';
 
-import Button from '../../bpl-tools/Components/Button/Button';
-import Changelog from '../../bpl-tools/Admin/Welcome/Changelog';
-import ProAds from '../../bpl-tools/Admin/Welcome/ProAds';
-import BlocksCard from '../../bpl-tools/Admin/Blocks/Card';
+import Button from '../../../../bpl-tools/Components/Button/Button';
+import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
+import ProAds from '../../../../bpl-tools/Admin/Welcome/ProAds';
+import BlocksCard from '../../../../bpl-tools/Admin/Blocks/Card';
 import GettingStartedTabs from './GettingStartedTabs';
-import supportThumbnail from '../../bpl-tools/Admin/assets/image/support.png';
-import { closeIcon, playIcon } from '../../bpl-tools/utils/icons';
+import supportThumbnail from '../../../../bpl-tools/Admin/assets/image/support.png';
+import { closeIcon, playIcon } from '../../../../bpl-tools/utils/icons';
 
 const getYoutubeEmbedSrc = ( url ) => {
 	const regRegular =

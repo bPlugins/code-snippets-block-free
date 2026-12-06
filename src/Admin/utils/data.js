@@ -198,6 +198,7 @@ export const dashboardInfo = ( info ) => {
 					'Update: The plugin now contains only its free features; Pro-only themes, settings and blocks were removed. Existing blocks keep working and fall back to a free theme.',
 					'Update: Demo screenshots ship with the plugin; nothing is loaded from a remote server until you open a live demo or the Pricing page.',
 					'Removed: Code Analytics, the license screen and the sale banner.',
+					'Removed: The usage-data opt-in. The plugin sends no usage data.',
 					'Fixed: Plugin header declares Requires PHP 7.4.',
 				],
 			},

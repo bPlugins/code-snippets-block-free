@@ -5,11 +5,11 @@ import {
 	Navigate,
 } from 'react-router-dom';
 
-import Demos from '../../bpl-tools/Admin/Demos';
-import Pricing from '../../bpl-tools/Admin/Pricing';
-import FeatureCompare from '../../bpl-tools/Admin/FeatureCompare';
-import OurPlugins from '../../bpl-tools/Admin/OurPlugins';
-import Blocks from '../../bpl-tools/Admin/Blocks';
+import Demos from '../../../../bpl-tools/Admin/Demos';
+import Pricing from '../../../../bpl-tools/Admin/Pricing';
+import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
+import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
+import Blocks from '../../../../bpl-tools/Admin/Blocks';
 
 import Layout from './Layout';
 import Welcome from './Welcome';
