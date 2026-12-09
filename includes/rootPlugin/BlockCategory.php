@@ -4,24 +4,26 @@ namespace CSBCH;
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 class BlockCategory {
+	const SLUG = 'csb-code';
+
 	public function __construct() {
 		add_filter( 'block_categories_all', [ $this, 'register_category' ], 9 );
 	}
 
 	/**
-	 * Register the "Code" block category that all of this plugin's blocks use.
+	 * Register this plugin's own block category, "Code Snippets".
 	 */
 	public function register_category( $categories ) {
 		foreach ( $categories as $category ) {
-			if ( isset( $category['slug'] ) && 'code' === $category['slug'] ) {
+			if ( isset( $category['slug'] ) && self::SLUG === $category['slug'] ) {
 				return $categories;
 			}
 		}
 
 		return array_merge(
 			[ [
-				'slug'  => 'code',
-				'title' => __( 'Code', 'code-snippets-block' ),
+				'slug'  => self::SLUG,
+				'title' => __( 'Code Snippets', 'code-snippets-block' ),
 				'icon'  => null,
 			] ],
 			$categories

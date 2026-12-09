@@ -3,6 +3,10 @@ import './style.scss';
 import Style from './Style';
 import MainArea from './MainArea';
 import { RichText } from '@wordpress/block-editor';
+import { setGoogleFonts } from '../../../../bpl-tools/utils/googleFonts';
+
+// Same setting as in the editor (includes/rootPlugin/Settings.php).
+setGoogleFonts( true === window.csbchGoogleFonts?.enabled );
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	const codeHighLightEles = document.querySelectorAll(

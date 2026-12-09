@@ -39,6 +39,76 @@ const minifyJs = new TerserPlugin( {
 	extractComments: false,
 } );
 
+/**
+ * Adds tools/postcss-scope-bpl-editor.js after wp-scripts' own PostCSS plugins,
+ * so bpl-tools' editor CSS cannot restyle WordPress's editor on every post.
+ */
+const scopeBplEditorCss = require( './tools/postcss-scope-bpl-editor' );
+
+const withScopedCss = ( rules ) =>
+	rules.map( ( rule ) =>
+		! Array.isArray( rule.use )
+			? rule
+			: {
+					...rule,
+					use: rule.use.map( ( use ) =>
+						use?.loader?.includes( 'postcss-loader' ) &&
+						Array.isArray( use.options?.postcssOptions?.plugins )
+							? {
+									...use,
+									options: {
+										...use.options,
+										postcssOptions: {
+											...use.options.postcssOptions,
+											plugins: [
+												...use.options.postcssOptions
+													.plugins,
+												scopeBplEditorCss(),
+											],
+										},
+									},
+							  }
+							: use
+					),
+			  }
+	);
+
+/**
+ * Adds a direct-access guard to every generated *.asset.php file. wp-scripts
+ * writes them as "<?php return array(...);". WordPress includes them, where
+ * ABSPATH is always defined, so nothing changes when they are used; a direct
+ * request to the file now just exits.
+ */
+class AssetPhpGuardPlugin {
+	apply( compiler ) {
+		const { Compilation, sources } = compiler.webpack;
+		const GUARD = "<?php if ( ! defined( 'ABSPATH' ) ) { exit; }";
+
+		compiler.hooks.thisCompilation.tap( 'AssetPhpGuardPlugin', ( compilation ) => {
+			compilation.hooks.processAssets.tap(
+				{
+					name: 'AssetPhpGuardPlugin',
+					stage: Compilation.PROCESS_ASSETS_STAGE_REPORT,
+				},
+				( assets ) => {
+					Object.keys( assets )
+						.filter( ( file ) => file.endsWith( '.asset.php' ) )
+						.forEach( ( file ) => {
+							const code = assets[ file ].source().toString();
+							if ( code.includes( "defined( 'ABSPATH' )" ) || ! code.startsWith( '<?php' ) ) {
+								return;
+							}
+							compilation.updateAsset(
+								file,
+								new sources.RawSource( GUARD + code.slice( 5 ) )
+							);
+						} );
+				}
+			);
+		} );
+	}
+}
+
 module.exports = {
 	...defaultConfig,
 	entry: {
@@ -49,7 +119,7 @@ module.exports = {
 	module: {
 		...defaultConfig.module,
 		rules: [
-			...defaultConfig.module.rules,
+			...withScopedCss( defaultConfig.module.rules ),
 			{
 				// bpl-tools has no "sideEffects" in its package.json, so webpack keeps
 				// every re-export of Components/index.js, even unused ones. That pulled
@@ -63,7 +133,11 @@ module.exports = {
 			},
 		],
 	},
-	plugins: [ ...plugins, new ESLintPlugin( { exclude: [ 'node_modules' ] } ) ],
+	plugins: [
+		...plugins,
+		new ESLintPlugin( { exclude: [ 'node_modules' ] } ),
+		new AssetPhpGuardPlugin(),
+	],
 	optimization: {
 		minimizer: [ minifyJs ],
 	},

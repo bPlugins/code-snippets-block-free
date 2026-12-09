@@ -16,6 +16,7 @@ if ( ! class_exists( 'CSBPlugin' ) ) {
 			require_once CSBCH_DIR_PATH . 'includes/rootPlugin/CustomColumn.php';
 			require_once CSBCH_DIR_PATH . 'includes/rootPlugin/BlockCategory.php';
 			require_once CSBCH_DIR_PATH . 'includes/rootPlugin/Duplicate.php';
+			require_once CSBCH_DIR_PATH . 'includes/rootPlugin/Settings.php';
 
 			new CSBCH\Init();
 			new CSBCH\Enqueue();
@@ -24,6 +25,7 @@ if ( ! class_exists( 'CSBPlugin' ) ) {
 			new CSBCH\CustomColumn();
 			new CSBCH\BlockCategory();
 			new CSBCH\Duplicate();
+			new CSBCH\Settings();
 
 			add_action( 'admin_init', [ $this, 'clean_legacy_cron' ] );
 		}

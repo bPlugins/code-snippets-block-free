@@ -1,0 +1,657 @@
+# Copyright (C) 2026 bPlugins
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: Code Block – share beautiful code snippets readers can copy 1.1.9\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/code-snippets-block\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T10:42:18+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: code-snippets-block\n"
+
+#. Plugin Name of the plugin
+#: code-snippets-block.php
+msgid "Code Block – share beautiful code snippets readers can copy"
+msgstr ""
+
+#. Description of the plugin
+#: code-snippets-block.php
+msgid "The Code Snippets block plugin lets you easily copy, style, and view beautifully highlighted code."
+msgstr ""
+
+#. Author of the plugin
+#: code-snippets-block.php
+msgid "bPlugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: code-snippets-block.php
+msgid "https://bplugins.com"
+msgstr ""
+
+#: includes/rootPlugin/AdminMenu.php:14
+#: includes/rootPlugin/AdminMenu.php:15
+msgid "Demo & Help"
+msgstr ""
+
+#: includes/rootPlugin/BlockCategory.php:26
+#: includes/rootPlugin/Init.php:17
+msgid "Code Snippets"
+msgstr ""
+
+#: includes/rootPlugin/CustomColumn.php:14
+msgid "ShortCode"
+msgstr ""
+
+#: includes/rootPlugin/CustomColumn.php:15
+msgid "Date"
+msgstr ""
+
+#: includes/rootPlugin/CustomColumn.php:23
+msgid "Copy To Clipboard"
+msgstr ""
+
+#. translators: %s: snippet title
+#: includes/rootPlugin/Duplicate.php:43
+#, php-format
+msgid "Duplicate “%s”"
+msgstr ""
+
+#. translators: %s: snippet title
+#: includes/rootPlugin/Duplicate.php:43
+msgid "Duplicate"
+msgstr ""
+
+#: includes/rootPlugin/Duplicate.php:77
+msgid "This code snippet could not be found."
+msgstr ""
+
+#: includes/rootPlugin/Duplicate.php:82
+msgid "You are not allowed to duplicate this code snippet."
+msgstr ""
+
+#. translators: %s: original snippet title
+#: includes/rootPlugin/Duplicate.php:90
+#, php-format
+msgid "%s (Copy)"
+msgstr ""
+
+#: includes/rootPlugin/Duplicate.php:170
+msgid "Code snippet duplicated as a draft."
+msgstr ""
+
+#: includes/rootPlugin/Duplicate.php:172
+msgid "Edit the copy"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:19
+msgid "Add New"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:20
+msgid "Add New Code Snippets"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:21
+msgid "Edit Code Snippets"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:22
+msgid "There is no Code Snippets please add one"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:23
+msgid "Code Snippets Published"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:24
+msgid "Code Snippets Updated"
+msgstr ""
+
+#: includes/rootPlugin/Settings.php:101
+msgid "You are not allowed to change this setting."
+msgstr ""
+
+#: includes/rootPlugin/ShortCode.php:13
+msgid "Please provide a valid ID."
+msgstr ""
+
+#. translators: %s: snippet ID
+#: includes/rootPlugin/ShortCode.php:20
+#, php-format
+msgid "Error: Code Snippets Block with ID %s not found."
+msgstr ""
+
+#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+#: build/admin-dashboard.js:123
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name.
+#: build/admin-dashboard.js:124
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos. <search /> is replaced with the search term.
+#: build/admin-dashboard.js:125
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos.
+#: build/admin-dashboard.js:126
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:126
+msgid "Live Demos"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin-dashboard.js:127
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin-dashboard.js:127
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin-dashboard.js:127
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin-dashboard.js:128
+#: build/admin-dashboard.js:187
+msgid "Clear search"
+msgstr ""
+
+#: build/admin-dashboard.js:128
+msgid "All"
+msgstr ""
+
+#: build/admin-dashboard.js:129
+msgid "No demos found"
+msgstr ""
+
+#: build/admin-dashboard.js:129
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin-dashboard.js:130
+msgid "Open demo"
+msgstr ""
+
+#: build/admin-dashboard.js:137
+#: build/admin-dashboard.js:158
+msgid "Monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:137
+#: build/admin-dashboard.js:158
+msgid "Yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:138
+#: build/admin-dashboard.js:159
+msgid "Lifetime"
+msgstr ""
+
+#: build/admin-dashboard.js:138
+msgid "Loading the latest pricing…"
+msgstr ""
+
+#. translators: %d: Annual savings percentage.
+#: build/admin-dashboard.js:141
+#: build/admin-dashboard.js:167
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/admin-dashboard.js:141
+msgid "Pricing"
+msgstr ""
+
+#: build/admin-dashboard.js:141
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin-dashboard.js:141
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin-dashboard.js:142
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:142
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin-dashboard.js:142
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin-dashboard.js:142
+msgid "14 days money back"
+msgstr ""
+
+#: build/admin-dashboard.js:142
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin-dashboard.js:143
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin-dashboard.js:143
+msgid "Plugins updates"
+msgstr ""
+
+#: build/admin-dashboard.js:143
+msgid "On every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:143
+msgid "Priority support"
+msgstr ""
+
+#: build/admin-dashboard.js:143
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin-dashboard.js:143
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin-dashboard.js:143
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin-dashboard.js:144
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin-dashboard.js:144
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin-dashboard.js:144
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin-dashboard.js:144
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin-dashboard.js:144
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/admin-dashboard.js:145
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/admin-dashboard.js:145
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin-dashboard.js:145
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:147
+msgid "/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:147
+msgid "/yr"
+msgstr ""
+
+#: build/admin-dashboard.js:147
+msgid "Single Site"
+msgstr ""
+
+#. translators: %d: Number of sites.
+#: build/admin-dashboard.js:149
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:149
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin-dashboard.js:149
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin-dashboard.js:149
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin-dashboard.js:149
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin-dashboard.js:149
+msgid "Most Popular"
+msgstr ""
+
+#. translators: %s: Price per site.
+#: build/admin-dashboard.js:152
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin-dashboard.js:152
+msgid "Use on every site you build."
+msgstr ""
+
+#. translators: %s: Monthly equivalent price.
+#: build/admin-dashboard.js:153
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:153
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin-dashboard.js:153
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/admin-dashboard.js:154
+msgid "No plans available right now."
+msgstr ""
+
+#: build/admin-dashboard.js:156
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin-dashboard.js:158
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:159
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:159
+msgid "one-time"
+msgstr ""
+
+#: build/admin-dashboard.js:159
+msgid "Loading feature comparison…"
+msgstr ""
+
+#: build/admin-dashboard.js:161
+msgid "Compare"
+msgstr ""
+
+#: build/admin-dashboard.js:162
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin-dashboard.js:162
+msgid "Ready to unlock everything?"
+msgstr ""
+
+#: build/admin-dashboard.js:162
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:162
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin-dashboard.js:163
+msgid "See exactly what unlocks when you upgrade."
+msgstr ""
+
+#. translators: %d: Number of Pro-only features.
+#: build/admin-dashboard.js:165
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:167
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin-dashboard.js:167
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin-dashboard.js:169
+msgid "forever"
+msgstr ""
+
+#: build/admin-dashboard.js:169
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin-dashboard.js:169
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin-dashboard.js:169
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin-dashboard.js:170
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin-dashboard.js:170
+msgid "Clear filter"
+msgstr ""
+
+#: build/admin-dashboard.js:171
+msgid "Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:171
+msgid "Free"
+msgstr ""
+
+#: build/admin-dashboard.js:171
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:171
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin-dashboard.js:172
+msgid "Pro only"
+msgstr ""
+
+#: build/admin-dashboard.js:173
+msgid "Included"
+msgstr ""
+
+#: build/admin-dashboard.js:173
+msgid "Not included"
+msgstr ""
+
+#. translators: %s: Plugin rating, e.g. 4.5.
+#: build/admin-dashboard.js:176
+#, js-format
+msgid "%s out of 5"
+msgstr ""
+
+#: build/admin-dashboard.js:176
+msgid "Activated"
+msgstr ""
+
+#: build/admin-dashboard.js:177
+msgid "Activate"
+msgstr ""
+
+#: build/admin-dashboard.js:177
+msgid "Activating…"
+msgstr ""
+
+#: build/admin-dashboard.js:177
+msgid "Installing…"
+msgstr ""
+
+#: build/admin-dashboard.js:177
+msgid "Failed"
+msgstr ""
+
+#: build/admin-dashboard.js:177
+msgid "Install & Activate"
+msgstr ""
+
+#: build/admin-dashboard.js:179
+msgid "Active"
+msgstr ""
+
+#: build/admin-dashboard.js:185
+msgid "Fetching plugins from the WordPress directory…"
+msgstr ""
+
+#: build/admin-dashboard.js:185
+msgid "Made by bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:185
+msgid "Discover more plugins from our team"
+msgstr ""
+
+#: build/admin-dashboard.js:186
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Install any of them with a single click."
+msgstr ""
+
+#: build/admin-dashboard.js:187
+msgid "Search plugins…"
+msgstr ""
+
+#: build/admin-dashboard.js:187
+msgid "Sort by"
+msgstr ""
+
+#: build/admin-dashboard.js:188
+msgid "Popular"
+msgstr ""
+
+#: build/admin-dashboard.js:188
+msgid "Top Rated"
+msgstr ""
+
+#: build/admin-dashboard.js:188
+msgid "A–Z"
+msgstr ""
+
+#. translators: %d: Number of plugins. <search /> is replaced with the search term.
+#: build/admin-dashboard.js:190
+#, js-format
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of plugins.
+#: build/admin-dashboard.js:191
+#, js-format
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:192
+msgid "No plugins match"
+msgstr ""
+
+#: build/admin-dashboard.js:192
+msgid "Try a different keyword."
+msgstr ""
+
+#: build/admin-dashboard.js:194
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:194
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin-dashboard.js:195
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:195
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:197
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin-dashboard.js:200
+#, js-format
+msgid "Go %s Pro & Unlock More!"
+msgstr ""
+
+#: build/admin-dashboard.js:200
+msgid "View Pricing Plan"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin-dashboard.js:201
+#, js-format
+msgid "%s Pro features"
+msgstr ""
+
+#: build/admin-dashboard.js:332
+#, js-format
+msgid "What %s Pro Adds"
+msgstr ""
+
+#: build/blocks/code-highlight/block.json
+msgctxt "block title"
+msgid "Code Snippets"
+msgstr ""
+
+#: build/blocks/code-highlight/block.json
+msgctxt "block description"
+msgid "Syntax-highlighted code with a one-click copy button, themes and line numbers."
+msgstr ""
+
+#: build/blocks/code-highlight/block.json
+msgctxt "block keyword"
+msgid "code"
+msgstr ""
+
+#: build/blocks/code-highlight/block.json
+msgctxt "block keyword"
+msgid "snippet"
+msgstr ""
+
+#: build/blocks/code-highlight/block.json
+msgctxt "block keyword"
+msgid "syntax highlighter"
+msgstr ""

@@ -42,7 +42,7 @@ export default [
 		icon: codeTabsIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-multi-tab-code-switcher/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/terminal',
@@ -50,7 +50,7 @@ export default [
 		icon: terminalIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-terminal-command-line/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/remote-embed',
@@ -58,7 +58,7 @@ export default [
 		icon: remoteEmbedIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-remote-code-embed/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/code-steps',
@@ -66,7 +66,7 @@ export default [
 		icon: codeStepsIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-code-walkthrough-steps/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/code-diff',
@@ -74,7 +74,7 @@ export default [
 		icon: codeDiffIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-code-diff-comparison/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/playground',
@@ -82,7 +82,7 @@ export default [
 		icon: playgroundIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-live-code-playground/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/diagram',
@@ -90,7 +90,7 @@ export default [
 		icon: diagramIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-diagram-as-code/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/snapshot',
@@ -98,7 +98,7 @@ export default [
 		icon: snapshotIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-code-snapshot/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/api-tryit',
@@ -106,7 +106,7 @@ export default [
 		icon: apiTryitIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-api-try-it-console/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/annotations',
@@ -114,7 +114,7 @@ export default [
 		icon: annotationsIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-annotated-code/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/explain',
@@ -122,7 +122,7 @@ export default [
 		icon: explainIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-ai-code-explainer/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/python',
@@ -130,7 +130,7 @@ export default [
 		icon: pythonIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-run-python/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/screencast',
@@ -138,7 +138,7 @@ export default [
 		icon: screencastIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-code-screencast/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/json-viewer',
@@ -146,7 +146,7 @@ export default [
 		icon: jsonViewerIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-json-explorer/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/regex',
@@ -154,7 +154,7 @@ export default [
 		icon: regexIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-regex-tester/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 	{
 		name: 'bch/spotlight',
@@ -162,6 +162,6 @@ export default [
 		icon: spotlightIcon,
 		demo: `https://bblockswp.com/demo/code-snippets-block-spotlight-code/`,
 		status: 'published',
-		isPremium: true,
+		pro: true,
 	},
 ];

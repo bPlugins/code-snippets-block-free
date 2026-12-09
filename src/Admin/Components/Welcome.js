@@ -1,31 +1,25 @@
-import { useState } from 'react';
 import { withSelect } from '@wordpress/data';
 
 import Button from '../../../../bpl-tools/Components/Button/Button';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
 import ProAds from '../../../../bpl-tools/Admin/Welcome/ProAds';
-import BlocksCard from '../../../../bpl-tools/Admin/Blocks/Card';
+import { BlocksCard } from './BlockList';
 import GettingStartedTabs from './GettingStartedTabs';
 import supportThumbnail from '../../../../bpl-tools/Admin/assets/image/support.png';
-import { closeIcon, playIcon } from '../../../../bpl-tools/utils/icons';
+import { playIcon } from '../../../../bpl-tools/utils/icons';
 
-const getYoutubeEmbedSrc = ( url ) => {
-	const regRegular =
-		/^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-	const regShort = /youtu\.be\/([^#&?]+)/;
-	let videoId = '';
-	const match = url.match( regRegular );
-	if ( match && match[ 2 ]?.length === 11 ) {
-		videoId = match[ 2 ];
-	} else {
-		const shortMatch = url.match( regShort );
-		if ( shortMatch && shortMatch[ 1 ]?.length === 11 ) {
-			videoId = shortMatch[ 1 ];
-		}
-	}
-	return videoId
-		? `https://www.youtube.com/embed/${ videoId }?autoplay=1&rel=0&modestbranding=1`
-		: url;
+/**
+ * A video opens on YouTube in a new tab, so nothing is requested from YouTube
+ * until the user follows the link. No video is set at the moment.
+ *
+ * @param {string} url Any YouTube URL (watch, youtu.be, embed or shorts).
+ * @return {string} The watch page, or the URL as given.
+ */
+const getVideoLink = ( url ) => {
+	const match = String( url ).match(
+		/(?:youtu\.be\/|v\/|embed\/|shorts\/|watch\?v=|&v=)([\w-]{11})/
+	);
+	return match ? `https://www.youtube.com/watch?v=${ match[ 1 ] }` : url;
 };
 
 const PlusIcon = () => (
@@ -154,7 +148,6 @@ const Welcome = ( props ) => {
 		name,
 		version,
 		slug,
-		isPremium,
 		media,
 		pages,
 		startButton,
@@ -169,9 +162,7 @@ const Welcome = ( props ) => {
 		currentUser,
 	} = props;
 
-	const { thumbnail, video, isYoutube } = media || {};
-
-	const [ showVideo, setShowVideo ] = useState( false );
+	const { thumbnail, video } = media || {};
 
 	const firstName = currentUser?.name
 		? currentUser.name.split( /\s+/ )[ 0 ]
@@ -206,13 +197,8 @@ const Welcome = ( props ) => {
 								Plugin active
 							</span>
 
-							<span
-								className={ `bp3dWelcomePlan ${
-									isPremium ? 'isPro' : 'isFree'
-								}` }
-							>
-								{ isPremium && <CrownIcon /> }
-								{ isPremium ? 'Pro Plan' : 'Free Plan' }
+							<span className="bp3dWelcomePlan isFree">
+								Free Plan
 							</span>
 
 							{ version && (
@@ -240,13 +226,15 @@ const Welcome = ( props ) => {
 								<img src={ thumbnail } alt={ name } />
 
 								{ video && (
-									<button
+									<a
 										className="playButton"
-										onClick={ () => setShowVideo( true ) }
-										aria-label="Play product walkthrough"
+										href={ getVideoLink( video ) }
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label="Watch the product walkthrough on YouTube (opens in a new tab)"
 									>
 										{ playIcon }
-									</button>
+									</a>
 								) }
 
 								{ video && (
@@ -298,16 +286,11 @@ const Welcome = ( props ) => {
 								View Demos
 							</Button>
 
-							{ ! isPremium && (
-								<a
-									className="bp3dWelcomeBtnGhost"
-									href="#pricing"
-								>
-									<CrownIcon />
-									Upgrade to Pro
-									<ArrowRightIcon />
-								</a>
-							) }
+							<a className="bp3dWelcomeBtnGhost" href="#/pricing">
+								<CrownIcon />
+								Upgrade to Pro
+								<ArrowRightIcon />
+							</a>
 						</div>
 					</div>
 				</div>
@@ -320,7 +303,7 @@ const Welcome = ( props ) => {
 
 			<div className="bp3dContentRow">
 				<Changelog { ...props } />
-				{ ! isPremium && <ProAds { ...props } /> }
+				<ProAds { ...props } />
 			</div>
 
 			<div className="bp3dHelpRow">
@@ -357,53 +340,6 @@ const Welcome = ( props ) => {
 						)
 				) }
 			</div>
-
-			{ showVideo && video && (
-				<div className="bPlVideoModal">
-					<div className="bPlVideoModalContent">
-						<button
-							className="closeModal"
-							onClick={ () => setShowVideo( false ) }
-							aria-label="Close video"
-						>
-							{ closeIcon }
-						</button>
-
-						{ isYoutube ? (
-							<iframe
-								key={ video }
-								src={ getYoutubeEmbedSrc( video ) }
-								title="Product walkthrough"
-								frameBorder={ 0 }
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-								allowFullScreen
-							/>
-						) : (
-							<video
-								key={ video }
-								src={ video }
-								autoPlay
-								controls
-								playsInline
-							/>
-						) }
-					</div>
-
-					<div
-						className="bPlVideoModalOverlay"
-						role="button"
-						tabIndex={ 0 }
-						aria-label="Close video"
-						onClick={ () => setShowVideo( false ) }
-						onKeyDown={ ( e ) => {
-							if ( e.key === 'Enter' || e.key === ' ' ) {
-								e.preventDefault();
-								setShowVideo( false );
-							}
-						} }
-					/>
-				</div>
-			) }
 		</div>
 	);
 };

@@ -1,3 +1,4 @@
+/*! highlightjs-line-numbers.js v2.9.1 | (C) Yauheni Pakala | MIT License | https://github.com/wcoder/highlightjs-line-numbers.js */
 // jshint multistr:true
 
 (function (w, d) {

@@ -11,8 +11,8 @@ class CustomColumn {
 
 	function manageColumns( $columns ) {
 		unset( $columns['date'] );
-		$columns['shortcode'] = 'ShortCode';
-		$columns['date']      = 'Date';
+		$columns['shortcode'] = __( 'ShortCode', 'code-snippets-block' );
+		$columns['date']      = __( 'Date', 'code-snippets-block' );
 		return $columns;
 	}
 
@@ -20,7 +20,7 @@ class CustomColumn {
 		if ( 'shortcode' === $column_name ) {
 			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_id ) . '">
 					<input value="[csb_code id=' . esc_attr( $post_id ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_id ) . '\')" readonly>
-					<span class="tooltip">Copy To Clipboard</span>
+					<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'code-snippets-block' ) . '</span>
 				  </div>';
 		}
 	}

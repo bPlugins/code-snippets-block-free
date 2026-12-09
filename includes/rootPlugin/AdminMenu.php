@@ -11,8 +11,8 @@ class AdminMenu {
 	public function adminMenu() {
 		add_submenu_page(
 			'edit.php?post_type=bch_block',
-			'Demo & Help',
-			'Demo & Help',
+			__( 'Demo & Help', 'code-snippets-block' ),
+			__( 'Demo & Help', 'code-snippets-block' ),
 			'manage_options',
 			'bch_Dashboard',
 			[ $this, 'renderDashboardPage' ]
@@ -25,6 +25,7 @@ class AdminMenu {
 			'version'  => CSBCH_PLUGIN_VERSION,
 			'adminUrl' => admin_url(),
 			'assetUrl' => CSBCH_DIR_URL . 'assets/',
+			'settings' => Settings::dashboard_data(),
 		] ) ); ?>'></div>
 		<?php
 	}

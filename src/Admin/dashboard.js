@@ -1,8 +1,25 @@
 import { createRoot } from 'react-dom/client';
+import { __ } from '@wordpress/i18n';
+import { addFilter } from '@wordpress/hooks';
 
 import './dashboard.scss';
 import App from './Components/App';
 import { dashboardInfo } from './utils/data';
+
+// The Pro card heading comes from bpl-tools ("Go %s Pro & Unlock More!").
+// Swap only that one string, through the standard i18n filter, for plainer
+// wording. Every other string, and bpl-tools itself, stay as they are.
+addFilter(
+	'i18n.gettext_code-snippets-block',
+	'code-snippets-block/pro-card-heading',
+	( translation, text ) => {
+		if ( 'Go %s Pro & Unlock More!' === text ) {
+			/* translators: %s: Plugin name. */
+			return __( 'What %s Pro Adds', 'code-snippets-block' );
+		}
+		return translation;
+	}
+);
 
 // Reads the JSON printed on the container, renders into it, then removes the attribute
 document.addEventListener( 'DOMContentLoaded', () => {

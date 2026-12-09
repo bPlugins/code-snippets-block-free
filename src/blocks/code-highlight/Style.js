@@ -11,6 +11,7 @@ import {
 	getMultiShadowCSS,
 	getTypoCSS,
 } from '../../../../bpl-tools/utils/getCSS';
+import { cleanCSS, cssValue } from './utils/functions';
 
 const Style = ( { attributes, id } ) => {
 	const {
@@ -53,7 +54,7 @@ const Style = ( { attributes, id } ) => {
 	return (
 		<style
 			dangerouslySetInnerHTML={ {
-				__html: `
+				__html: cleanCSS( `
 
 		${ getTypoCSS( '', headingTitleTypo ).googleFontLink } 
 		${ getTypoCSS( '', copyTypo ).googleFontLink } 
@@ -70,7 +71,7 @@ const Style = ( { attributes, id } ) => {
 		}
 		
 		${ headerBgSl } .bchHeaderText{
-		  color: ${ headerTextColor.color };
+		  color: ${ cssValue( headerTextColor?.color ) };
 		}
 		${ copyBtn }{
 		   padding: ${ getBoxCSS( copyBtnPadding?.desktop ) };
@@ -124,27 +125,27 @@ const Style = ( { attributes, id } ) => {
 		}
 		
 		${ copyIconBtn }{
-		   width: ${ copyIconSize?.desktop }px;
-		   height: ${ copyIconSize?.desktop }px;
+		   width: ${ cssValue( copyIconSize?.desktop ) }px;
+		   height: ${ cssValue( copyIconSize?.desktop ) }px;
 		}
 		${ tabBreakpoint }{ 
 		   ${ copyIconBtn }{
-		     width: ${ copyIconSize?.tablet }px;
-		     height: ${ copyIconSize?.tablet }px;
+		     width: ${ cssValue( copyIconSize?.tablet ) }px;
+		     height: ${ cssValue( copyIconSize?.tablet ) }px;
 		   }
 		}
 
 		${ mobileBreakpoint }{ 
 		   ${ copyIconBtn }{
-		      width: ${ copyIconSize?.mobile }px;
-		      height: ${ copyIconSize?.mobile }px;
+		      width: ${ cssValue( copyIconSize?.mobile ) }px;
+		      height: ${ cssValue( copyIconSize?.mobile ) }px;
 		   }
 		}
 		${ directorySl } {
 			padding: ${ getBoxValue( padding ) };
 			${ getBackgroundCSS( background ) }
-			width:${ width?.desktop };
-			height: ${ height?.desktop === '0px' ? 'auto' : height?.desktop };
+			width:${ cssValue( width?.desktop ) };
+			height: ${ cssValue( height?.desktop === '0px' ? 'auto' : height?.desktop ) };
 			box-shadow: ${ getMultiShadowCSS( shadow ) };
 			${ getBorderCSS( border ) };
 			${ ( () => {
@@ -161,22 +162,24 @@ const Style = ( { attributes, id } ) => {
 
 		@media (max-width: 768px) {
 			${ directorySl } {
-				width:${ width?.tablet || width?.desktop };
-				height: ${
+				width:${ cssValue( width?.tablet || width?.desktop ) };
+				height: ${ cssValue(
 					( height?.tablet === '0px' ? 'auto' : height?.tablet ) ||
-					( height?.desktop === '0px' ? 'auto' : height?.desktop )
-				};
+						( height?.desktop === '0px' ? 'auto' : height?.desktop )
+				) };
 			}
 		}
 
 		@media (max-width: 576px) {
 			${ directorySl } {
-				width:${ width?.mobile || width?.tablet || width?.desktop };
-				height: ${
+				width:${ cssValue( width?.mobile || width?.tablet || width?.desktop ) };
+				height: ${ cssValue(
 					( height?.mobile === '0px' ? 'auto' : height?.mobile ) ||
-					( height?.tablet === '0px' ? 'auto' : height?.tablet ) ||
-					( height?.desktop === '0px' ? 'auto' : height?.desktop )
-				};
+						( height?.tablet === '0px'
+							? 'auto'
+							: height?.tablet ) ||
+						( height?.desktop === '0px' ? 'auto' : height?.desktop )
+				) };
 			}
 		}
 		
@@ -186,18 +189,20 @@ const Style = ( { attributes, id } ) => {
 		}
 
 		${ directorySl } .theme, ${ directorySl } .theme span {
-			font-size:${ codeTypo?.desktop }px;
+			font-size:${ cssValue( codeTypo?.desktop ) }px;
 		}
 
 		@media (max-width: 768px) {
 			${ directorySl } .theme, ${ directorySl } .theme span {
-				font-size:${ codeTypo?.tablet || codeTypo?.desktop }px;
+				font-size:${ cssValue( codeTypo?.tablet || codeTypo?.desktop ) }px;
 			}
 		}
 
 		@media (max-width: 576px) {
 			${ directorySl } .theme, ${ directorySl } .theme span {
-				font-size:${ codeTypo?.mobile || codeTypo?.tablet || codeTypo?.desktop }px;
+				font-size:${ cssValue(
+					codeTypo?.mobile || codeTypo?.tablet || codeTypo?.desktop
+				) }px;
 			}
 		}
 
@@ -212,10 +217,10 @@ const Style = ( { attributes, id } ) => {
 
 		${ directorySl } .bchClickToCopy {
 			${ getColorsCSS( clipBoardColors ) };
-		   fill: ${ clipBoardColors.color } !important;
+		   fill: ${ cssValue( clipBoardColors?.color ) } !important;
 		}
 		 
-	`,
+	` ),
 			} }
 		/>
 	);

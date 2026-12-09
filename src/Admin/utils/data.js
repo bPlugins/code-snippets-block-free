@@ -40,11 +40,7 @@ import {
 const slug = 'code-snippets-block';
 
 export const dashboardInfo = ( info ) => {
-	const { version, adminUrl } = info;
-
-	// This is the free plugin: there is no license, so isPremium is always false.
-	// It only decides whether the dashboard shows links to the separate Pro plugin.
-	const isPremium = false;
+	const { version, adminUrl, settings = {} } = info;
 
 	return {
 		allBlocks: blocks,
@@ -56,7 +52,7 @@ export const dashboardInfo = ( info ) => {
 			'The Code Snippets block makes it easy to copy code and restyle it with different themes — presenting code in a clean, beautiful, readable way.',
 		slug,
 		version,
-		isPremium,
+		settings,
 		displayOurPlugins: true,
 		tagline:
 			'Show beautifully highlighted, copy-ready code across your posts and pages — no configuration required.',
@@ -113,7 +109,7 @@ export const dashboardInfo = ( info ) => {
 					{
 						num: 2,
 						title: 'Insert the Block',
-						body: 'Click <strong>+</strong> (Add block), search for <code>Code</code>, and insert it.',
+						body: 'Click <strong>+</strong> (Add block), search for <code>Code Snippets</code>, and insert it.',
 					},
 					{
 						num: 3,
@@ -188,15 +184,16 @@ export const dashboardInfo = ( info ) => {
 		freemius: {
 			product_id: 24583,
 			plan_id: 40827,
-			public_key: 'pk_31a8b989ce6605bfb035d176e63b2',
 		},
 		changelogs: [
 			{
-				version: '1.1.9 – 5 December, 2026',
+				version: '1.1.9 – 9 December, 2026',
 				type: 'update',
 				list: [
 					'Update: The plugin now contains only its free features; Pro-only themes, settings and blocks were removed. Existing blocks keep working and fall back to a free theme.',
-					'Update: Demo screenshots ship with the plugin; nothing is loaded from a remote server until you open a live demo or the Pricing page.',
+					'Update: Demo screenshots ship with the plugin. The Blocks page lists the blocks of the separate Pro plugin with a link, without switches.',
+					'New: Settings page with a "Load Google Fonts" setting. It is off on new sites; sites that already use the Code block keep their fonts.',
+					'Update: Buy buttons open the checkout in a new tab; no checkout script is loaded.',
 					'Removed: Code Analytics, the license screen and the sale banner.',
 					'Removed: The usage-data opt-in. The plugin sends no usage data.',
 					'Fixed: Plugin header declares Requires PHP 7.4.',
@@ -294,8 +291,6 @@ export const dashboardInfo = ( info ) => {
 			'Includes 6 Exclusive Premium Themes.',
 			'Adjust Header Padding and Background Color to Match Your Website.',
 			'Easily customize the code block background color to match your theme.',
-			'Shortcode Support to Display Snippets Anywhere.',
-			'Output Display: show a formatted output section under the code block.',
 			'Added 16 Pro Blocks for smarter, interactive coding experiences.',
 			'Code Analytics: see which snippets readers view and copy, with copy rate, languages, devices and problem snippets.',
 			'Analytics CSV export and GA4 / Google Tag Manager copy events.',
@@ -555,7 +550,6 @@ export const demoInfo = {
 };
 
 export const pricingInfo = {
-	logo,
 	pluginId: 24583,
 	planId: 40827,
 	licenses: [ 1, 3, null ],

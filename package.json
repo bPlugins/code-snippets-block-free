@@ -1,24 +1,21 @@
 {
-	"name": "code-highlight",
-	"version": "0.1.0",
-	"description": "Example block scaffolded with Create Block tool.",
-	"author": "The WordPress Contributors",
-	"license": "GPL-2.0-or-later",
-	"main": "build/index.js",
+	"name": "code-snippets-block",
+	"version": "1.1.9",
+	"description": "Code Snippets Block: a syntax-highlighted code block with a copy button for the WordPress block editor.",
+	"author": "bPlugins",
+	"license": "GPL-3.0-or-later",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",
 		"lint": "eslint src",
 		"lint:css": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js",
 		"format": "wp-scripts format",
+		"clean:cache": "rm -rf node_modules/.cache/babel-loader",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/code-highlight.pot --exclude=\"src\" && cp ./languages/code-highlight.pot ./languages/code-highlight-en_US.po",
-		"i18n-json": "wp i18n make-json languages/ --no-purge",
-		"i18n-mo": "wp i18n make-mo languages/",
-		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
-		"plugin-zip": "wp-scripts plugin-zip",
-		"bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
+		"i18n-pot": "wp i18n make-pot . languages/code-snippets-block.pot --exclude=\"src,node_modules,tools\"",
+		"i18n": "npm run i18n-pot",
+		"bundle": "npm run lint && npm run clean:cache && npm run build && npm run i18n"
 	},
 	"dependencies": {
 		"highlight.js": "^11.12.0",

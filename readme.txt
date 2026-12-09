@@ -7,240 +7,86 @@ Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Create syntax-highlighted, copy-ready code snippets in Gutenberg with responsive layouts, themes, and shortcode support.
   
 == Description ==
 
-**Turn plain code into beautifully highlighted, copy-ready snippets your readers will love – right inside the Gutenberg editor.**
+**Turn plain code into highlighted, copy-ready snippets your readers will love – right inside the block editor.**
 
 [**Code Snippets Block**](https://bplugins.com/products/code-snippets-block/) | [**Pricing**](https://bplugins.com/products/code-snippets-block/pricing/) | [**Support**](https://bplugins.com/support/) | [**Live Demos**](https://bblockswp.com/demo/code-snippets-block-all-demo/)
 
-Code Block helps you present programming code with syntax highlighting, visual themes, and copy-to-clipboard controls. Use it to explain code, publish technical tutorials, share API examples, and build documentation for your WordPress website.
+Code Snippets Block shows programming code with syntax highlighting, visual themes and a copy-to-clipboard button. Use it for technical tutorials, API examples, documentation, knowledge bases and developer portfolios, without writing custom code.
 
-### What Is Code Snippets Block?
-
-**Code Snippets Block** is a lightweight WordPress code block plugin for displaying programming code with syntax highlighting, copy-to-clipboard functionality, responsive layouts, and multiple visual themes.
-
-Add clean and readable code examples to WordPress posts, pages, documentation, tutorials, developer portfolios, knowledge bases, and technical websites without writing custom code.
-
-The plugin works directly with the **WordPress Gutenberg Block Editor** and supports popular programming languages including PHP, JavaScript, Python, HTML, CSS, JSON, and SQL.
-
-### Why Use Code Block?
-
-Code examples are easier to read and reuse when they are properly formatted.
-
-Code Block can help you:
-
-- Display syntax-highlighted programming code.
-- Add a copy button to code examples.
-- Publish code tutorials in WordPress.
-- Create developer documentation.
-- Display API requests and responses.
-- Present JSON data.
-- Compare different versions of code.
-- Create interactive HTML, CSS, and JavaScript examples.
-- Explain programming concepts with AI.
-- Create technical knowledge bases.
-- Showcase code on developer portfolio websites.
-
+It works in the WordPress block editor and highlights all major languages, including PHP, JavaScript, Python, HTML, CSS, JSON and SQL.
 
 ### Free Features
 
-- **One-Click Copy Button:** Readers copy the entire snippet to their clipboard in a single click, with customizable text/icon.
+- **One-Click Copy Button:** Readers copy the whole snippet in one click. The button shows text or an icon, and you can style it.
 - **6 Syntax Themes:** Solid, Dark, Tomorrow, Solarized Light, Twilight and Porple, plus two header styles.
-- **Syntax Highlighting:** Improve readability for all major languages – PHP, JavaScript, Python, HTML, CSS, and more.
-- **Responsive Code Views:** Snippets wrap and resize smoothly on mobile, tablet, and desktop.
-- **Shortcode Support:** Embed code snippets anywhere on your site.
-- **Dedicated Block Category:** All blocks are grouped under a "Code" category in the Gutenberg inserter for easy access.
-- **Optimized & Lightweight:** Assets load only when a block is on the page, with minimal impact on page speed.
+- **Syntax Highlighting:** PHP, JavaScript, Python, HTML, CSS, JSON, SQL and many more languages.
+- **Line Numbers and Word Wrap:** Turn each on or off per block.
+- **Output Section:** Show the result of the code under the snippet.
+- **Styling:** Colors, background, font sizes, padding, border, shadow, width, height and alignment from the block sidebar.
+- **Responsive:** Snippets wrap and resize on mobile, tablet and desktop.
+- **Shortcode:** Save a snippet once under Code Snippets and show it anywhere with `[csb_code id="123"]`, including Elementor and theme templates.
+- **Duplicate:** Copy a saved snippet, with all its settings, as a new draft.
+- **Own Block Category:** The block is listed under "Code Snippets" in the block inserter.
+- **Lightweight:** Scripts and styles load only on pages that show the block.
 
 ### Pro Version
 
 [**Code Snippets Block Pro**](https://bplugins.com/products/code-snippets-block/) is a separate plugin. It is not included in this free plugin, which contains no locked features. Pro adds 16 interactive developer blocks and more styling options:
 
-- **Run Python (WASM):** A live Python interpreter powered by Pyodide (WebAssembly) that runs in the reader's browser – no server-side execution, lazy-loaded for speed.
+- **Run Python (WASM):** A live Python interpreter powered by Pyodide (WebAssembly) that runs in the reader's browser.
 - **Code Screencast (Self-Typing):** Animated, character-by-character typing walkthroughs.
-- **JSON Explorer:** Interactive, collapsible, searchable JSON tree views with match-highlighting and copy-path tools.
-- **Regex Tester:** A live regular-expression sandbox with highlighted match output.
-- **Spotlight Code:** Walk readers through specific lines by dimming or blurring the rest, with captioned steps.
-- **Code Snapshot:** Turn snippets into mockup graphics with window chrome, gradients, and shadows – download as PNG or copy image.
-- **API Try-It Console:** A functional HTTP/REST client block for live requests with timing, status, and formatted responses.
-- **Annotated Code:** Clickable badges on specific lines that reveal detailed explanations.
-- **AI Code Explainer:** Generate plain-English explanations using OpenAI or Anthropic inside the editor.
-- **Diagram as Code:** Write Mermaid text and render flowcharts, sequence diagrams, class diagrams, Gantt charts, and pie charts.
-- **Live Code Playground:** An HTML/CSS/JS sandbox in a secure iframe with instant visual previews.
-- **Code Diff / Comparison:** Highlight added/removed lines in Unified or Split view.
-- **Multi-Tab Code Switcher:** Organize snippets under tabs (e.g. npm vs yarn, or JavaScript vs PHP).
-- **Terminal / Command Line:** A styled shell emulator with typing animations and one-click copy of commands.
-- **Remote Code Embed:** Fetch code from GitHub Gists, raw files, or CodePen pens, styled in your own theme.
-- **Advanced Code Block Styling:** Custom colors, font sizes, paddings, borders, shadows, alignment, and line numbering.
-- **Code Analytics (new in 1.1.6):** See which snippets readers view and copy – copy rate, copies by language, devices and "problem snippets" – with CSV export and optional GA4 / GTM copy events. Cookie-free, daily totals only.
-
-
-### Syntax Highlighting
-
-Display programming code with syntax highlighting to make code easier to read and understand.
-
-Supports popular languages including:
-
-- PHP
-- JavaScript
-- Python
-- HTML
-- CSS
-- JSON
-- SQL
-- And more
-
-## Terminal and Command Line (Pro)
-
-Display command-line examples in a terminal-style interface with copy controls and optional typing animations.
-
-## Remote Code Embed (Pro)
-
-Display code from supported external sources such as GitHub Gists, raw files, or CodePen. Use remote code embeds when you want to maintain or reference code from an external source.
-
-### One-Click Copy Code
-
-Add a copy button so visitors can copy an entire code snippet to their clipboard with one click. The copy button text and icon can be customized from the block settings.
-
-
-### Diagram as Code (Pro)
-Write Mermaid syntax and display diagrams such as:
-
-- Flowcharts
-- Sequence diagrams
-- Class diagrams
-- Gantt charts
-- Pie charts
-
-### Live Code Playground (Pro)
-Create interactive HTML, CSS, and JavaScript examples inside a secure iframe with live previews.
-
-### Programming Tutorials
-
-Publish step-by-step tutorials with readable and copyable code examples.
-
-## Code Diff and Comparison (Pro)
-
-Compare two versions of code using a unified or split comparison view.
-
-Useful for:
-
-- Before and after examples
-- Code reviews
-- Version comparisons
-- Tutorial explanations
-- Documentation
-
-## Multi-Tab Code Examples (Pro)
-Organize multiple code examples inside tabs.
-
-For example:
-
-- JavaScript / PHP
-- npm / yarn
-- HTML / CSS
-- Before / After
-- REST API examples
-
-### Code Styling
-Customize code presentation from the block sidebar:
-
-- Colors
-- Font sizes
-- Padding
-- Borders
-- Shadows
-- Alignment
-- Line numbers
+- **JSON Explorer:** Collapsible, searchable JSON tree views with copy-path tools.
+- **Regex Tester:** A live regular-expression sandbox with highlighted matches.
+- **Spotlight Code:** Walk readers through specific lines by dimming or blurring the rest.
+- **Code Snapshot:** Turn snippets into images with window chrome, gradients and shadows.
+- **API Try-It Console:** An HTTP/REST client block for live requests with formatted responses.
+- **Annotated Code:** Clickable badges on lines that reveal explanations.
+- **AI Code Explainer:** Generate plain-English explanations using OpenAI or Anthropic in the editor.
+- **Diagram as Code:** Render Mermaid flowcharts, sequence, class, Gantt and pie diagrams.
+- **Live Code Playground:** An HTML/CSS/JS sandbox in a secure iframe with live preview.
+- **Code Diff / Comparison:** Added and removed lines in unified or split view.
+- **Multi-Tab Code Switcher:** Group snippets under tabs (npm / yarn, JavaScript / PHP).
+- **Terminal / Command Line:** A styled shell with typing animation and copy-commands-only.
+- **Remote Code Embed:** Show code from GitHub Gists, raw files or CodePen in your own theme.
+- **Code Walkthrough / Steps:** Explain code step by step.
+- **More styling:** 6 more themes, 2 more header styles, copy button position and header padding.
+- **Code Analytics:** See which snippets readers view and copy, with CSV export and optional GA4 / GTM copy events.
 
 ### Use Cases
 
-- **Programming Tutorials:** Make your snippets easy to read and copy.
-- **Developer Documentation:** Keep code examples clean and consistent.
-- **Developer Portfolios:** Showcase your clean code with pride.
-- **Technical Knowledge Bases:** Present reference code in a professional format.
-- **Educational Coding Resources:** Help students follow along and copy examples.
-- **API Documentation** : Display request examples, JSON responses, commands, and other API-related code.
-
-### Who Is Code Snippets Block For?
-
-Code Snippets Block is designed for:
-
-- WordPress developers
-- Web developers
-- Programming bloggers
-- Technical writers
-- Documentation teams
-- Online educators
-- Coding tutorial creators
-- Developer portfolio owners
-- Software agencies
-- Technical knowledge-base websites
-
-
-## Happy User of Code Block? ## 
-
-- Join our [Facebook Community Group](https://www.facebook.com/share/g/18kgVFabgK/)
-- Learn from our tutorials on [YouTube Channel](https://www.youtube.com/@bplugins)
-- Or rate [Code Block](https://wordpress.org/support/plugin/code-snippets-block/reviews/#new-post) on WordPress
-
-
-## How to Create a Code Tutorial in WordPress
-
-For a tutorial, you can combine regular Gutenberg content with Code Block.
-
-A typical tutorial can include:
-
-1. An explanation of the problem.
-2. A code example.
-3. A copy button for the example.
-4. An explanation of how the code works.
-5. An interactive example when needed.
-6. A final result or expected output.
-
-This structure works well for programming tutorials, documentation, and educational content.
-
+- **Programming tutorials:** Readable snippets readers can copy.
+- **Developer documentation:** Consistent code examples across pages.
+- **API documentation:** Requests, JSON responses and commands.
+- **Developer portfolios:** Show your code cleanly.
+- **Knowledge bases and courses:** Reference code students can follow.
 
 ### How to Use
 
-1. Install and activate the **Code Snippets Block** plugin.
-2. In the Gutenberg editor, add the **Code Snippets** block.
-3. Paste your code and pick a syntax theme.
-4. Adjust settings from the right-side settings sidebar.
-5. Publish – your highlighted, copy-ready snippet is live!
+1. Install and activate **Code Snippets Block**.
+2. In the block editor, add the **Code Snippets** block.
+3. Paste your code and pick a language and a theme.
+4. Adjust the settings in the block sidebar.
+5. Publish.
 
-### How to Add Code with Shortcode
+### How to Add Code with a Shortcode
 
-Code Snippets Block also supports shortcode-based embedding.
-
-1. Create your code snippet.
-2. Copy the generated shortcode.
-3. Paste the shortcode into a shortcode-supported area.
-4. Save or publish the page.
-
-This allows you to display code snippets in different areas of your WordPress website.
+1. Go to **Code Snippets > Add New** and build your snippet.
+2. Copy its shortcode from the Code Snippets list.
+3. Paste the shortcode into any post, page, widget or page builder.
 
 Liked this plugin? Want a new feature? [Send us some feedback](mailto:support@bplugins.com 'Send feedback').
 
-### ⭐ Check out the Parent Plugin of this plugin-
+- Join our [Facebook Community Group](https://www.facebook.com/share/g/18kgVFabgK/)
+- Watch tutorials on our [YouTube Channel](https://www.youtube.com/@bplugins)
+- Rate [Code Snippets Block](https://wordpress.org/support/plugin/code-snippets-block/reviews/#new-post) on WordPress.org
 
-🔥 **[b Blocks](https://bblockswp.com/)** – Best gutenberg blocks collections for WordPress.
-
-### ⭐ Check out our other WordPress Plugins-
-
-🔥 **[Html5 Audio Player](https://audioplayerwp.com/)** – Best audio player plugin for WordPress.
-
-🔥 **[Html5 Video Player](https://wpvideoplayer.com/)** – Best video player plugin for WordPress.
-
-🔥 **[PDF Poster](http://pdfposter.com/)** – A fully-featured PDF Viewer Plugin for WordPress.
-
-🔥 **[StreamCast](https://wordpress.org/plugins/streamcast)** – A fully-featured Radio Player Plugin for WordPress.
-
-🔥 **[3D Viewer](https://3d-viewer.bplugins.com/)** – Display interactive 3D models on the webs.
+This plugin is part of [B Blocks](https://bblockswp.com/), a collection of blocks for WordPress. More plugins by bPlugins: [bplugins.com](https://bplugins.com/).
 
 == Installation ==
 
@@ -249,7 +95,7 @@ Liked this plugin? Want a new feature? [Send us some feedback](mailto:support@bp
 1. Go to **Plugins → Add New**.
 2. Search for **"Code Snippets Block"**.
 3. Click **Install Now**, then **Activate**.
-4. Add the **Code Snippets** block to any post or page in the Gutenberg editor.
+4. Add the **Code Snippets** block to any post or page in the block editor.
 
 **Manual installation:**
 
@@ -262,7 +108,7 @@ Liked this plugin? Want a new feature? [Send us some feedback](mailto:support@bp
 
 = Is Code Snippets Block free? =
 
-Yes, Code Snippets Block is a free Gutenberg block plugin. A Pro version with 16 additional developer blocks is also available.
+Yes. Code Snippets Block is free and fully functional. A separate Pro plugin with 16 more developer blocks is also available.
 
 = Does it work with any WordPress theme? =
 
@@ -276,17 +122,17 @@ The block highlights all major languages, including PHP, JavaScript, Python, HTM
 
 Yes. Every snippet includes a one-click copy-to-clipboard button, and you can customize its text or icon.
 
-### Can I create Mermaid diagrams?
+= Can I create Mermaid diagrams? =
 
-Yes. The Pro version includes Diagram as Code for rendering Mermaid-based diagrams such as flowcharts, sequence diagrams, class diagrams, Gantt charts, and pie charts.
+Yes. The separate Pro plugin includes Diagram as Code for rendering Mermaid-based diagrams such as flowcharts, sequence diagrams, class diagrams, Gantt charts, and pie charts.
 
-### Can I compare two versions of code?
+= Can I compare two versions of code? =
 
 Yes, with the Code Diff / Comparison block of the separate Pro plugin, which provides unified and split comparison views.
 
 = Can I change the look of the code block? =
 
-Yes. Choose from multiple built-in color themes and change block settings from the Gutenberg editor's right sidebar.
+Yes. Choose one of 6 themes and change colors, fonts, spacing and more in the block sidebar.
 
 = Will this plugin slow down my site? =
 
@@ -298,7 +144,7 @@ You can use the block an unlimited number of times.
 
 = Where can I get support? =
 
-You can post your questions on the [support forum here](https://wordpress.org/plugins/code-snippets-block/).
+You can post your questions on the [support forum](https://wordpress.org/support/plugin/code-snippets-block/).
 
 == Screenshots ==
 
@@ -323,41 +169,78 @@ The JavaScript and CSS in the /build folder are compiled from the human-readable
 * /src/Admin – the "Demo & Help" dashboard
 * /src/shortcode – the shortcode copy helper in the Code Snippets list
 * /src/Components – shared header components
-* bpl-tools – the bPlugins UI control library used by the block settings and the dashboard pages (Header, Blocks, Demos, Pricing, Feature Comparison, Our Plugins). It is kept in its own public repository and bundled into /build at build time. Source (the exact version used in this release): https://github.com/bPlugins/bpl-tools/tree/120eae1c8149ef1db4dac976a7539153de283fc0 (GPL-2.0-or-later)
+* /tools – a build step that keeps the editor styles of the shared components from changing the WordPress editor outside this block
+* **Shared components that src imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1) (GPL-2.0-or-later). This is the bPlugins library of block controls and dashboard pages (Header, Demos, Pricing, Feature Comparison, Our Plugins). It is kept in its own public repository and bundled into /build at build time.
 
-To build: install Node.js 18 or newer. Clone bpl-tools next to this plugin folder (both inside wp-content/plugins) and check out the commit above: `git clone https://github.com/bPlugins/bpl-tools.git && cd bpl-tools && git checkout 120eae1c8149ef1db4dac976a7539153de283fc0 && npm install`. Then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (webpack); see package.json and webpack.config.js.
+To build:
+
+1. Install Node.js 18 or newer.
+2. Clone bpl-tools next to this plugin folder (both inside wp-content/plugins) at the version above: `git clone --branch v2.0.1 https://github.com/bPlugins/bpl-tools.git`
+3. In this plugin's folder run `npm install`, then `npm run clean:cache` and `npm run build`.
+
+The build uses @wordpress/scripts (webpack); see package.json, webpack.config.js and babel.config.js.
 
 Third-party libraries (unmodified):
 
 * highlight.js 11.12.0 – assets/js/highlight.min.js, assets/js/highlightgo.js and the npm package bundled in /build – https://github.com/highlightjs/highlight.js (BSD-3-Clause)
 * highlightjs-line-numbers.js 2.9.1 – assets/js/highlightlinenumber.js – https://github.com/wcoder/highlightjs-line-numbers.js (MIT)
 * React Router, react-select, immer – bundled from npm (MIT)
-* Freemius Checkout JS – bpl-tools/Admin/lib/fs.js, the pop-up checkout of the Pricing and Feature Comparison tabs (distributed minified by Freemius) – https://github.com/Freemius/freemius-checkout-js (MIT)
 
 == External services ==
 
-This plugin connects to the external services listed below. For each one: what it is used for, what data is sent, when, and links to its terms and privacy policy. No service is contacted on activation, and none needs an account.
+This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active. No service needs an account.
 
-**Google Fonts** – only when you choose a font family in a block's Typography setting, the block loads that font from fonts.googleapis.com in the block editor and on the pages that show the block. The visitor's browser then requests the font from Google, which receives the font name, the visitor's IP address and browser details. No font is requested if you keep the default font. Terms: https://developers.google.com/terms – Privacy: https://policies.google.com/privacy
+= Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
+Loads a font chosen in a Code block's Typography settings (header title, copy button, output title). On new sites this is off: fonts load from Google only after an administrator turns on **Load Google Fonts** in **Code Snippets > Demo & Help > Settings**. On sites that already had Code blocks before version 1.1.9 it starts on, because those blocks loaded their fonts from Google before; it can be turned off on the same page. While it is off, nothing is requested from Google.
 
-The "Demo & Help" dashboard (Code Snippets → Demo & Help) contacts the services below only when an administrator opens the page or clicks the button named. Nothing is requested on the front end, on other admin screens, or on activation.
+* **When:** Only while Load Google Fonts is on, when a page that shows a Code block with a chosen font is opened, in the block editor and on your site.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address and browser details.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
 
-**bPlugins product API (api.bplugins.com)** – when you open the "Pricing" or "Feature Comparison" tab, the dashboard requests the current prices and feature list of Code Snippets Block Pro from https://api.bplugins.com/wp-json/bpl/v1/products/24583. Only the product ID is sent, together with the usual details of any web request (your IP address and browser). Run by bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy https://bplugins.com/privacy-policy/
+= bPlugins product API (api.bplugins.com) =
+Loads the current plans, prices and feature list of the separate Code Snippets Block Pro plugin for the dashboard's **Pricing** and **Feature Comparison** pages (Code Snippets > Demo & Help).
 
-**Freemius checkout (checkout.freemius.com)** – when you click a "Buy" or "Get Pro" button on the Pricing or Feature Comparison tab, the Freemius checkout opens in a pop-up so you can buy the separate Pro plugin. It receives the product and plan IDs and whatever you type into the checkout form. Nothing is sent if you do not click the button. Terms https://freemius.com/terms/ – Privacy https://freemius.com/privacy/
+* **When:** Only when an administrator opens one of those pages.
+* **Data sent:** The product ID (24583). Your browser makes the request, so the server also receives your IP address and your site's address as the origin.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
 
-**Google Fonts in the dashboard (fonts.googleapis.com)** – when you open the "Demo & Help" dashboard, its stylesheet loads the Lato and Roboto fonts from Google Fonts. Google receives your IP address and browser details. Terms: https://developers.google.com/terms – Privacy: https://policies.google.com/privacy
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase if you buy the separate Pro plugin. The buy buttons on the **Pricing** and **Feature Comparison** pages are links that open the checkout in a new browser tab. The plugin loads no Freemius script.
 
-**Live demos (bblockswp.com)** – the theme previews on the "Demos" tab are images included in this plugin. The other demos are live pages on bblockswp.com, the bPlugins demo site: when you click such a demo card, that page is shown in a preview window (or a new tab with "Open in new tab"), and bblockswp.com receives your IP address and browser details. Run by bPlugins: Terms https://bplugins.com/terms-of-service/ – Privacy https://bplugins.com/privacy-policy/
+* **When:** Only when you click a buy button.
+* **Data sent:** The plan, number of sites and billing cycle you chose, and what you type into the checkout, which goes directly to Freemius. Freemius also receives your IP address and browser details.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
 
-**WordPress.org plugin directory (api.wordpress.org)** – when you open "Our Plugins" from the dashboard header, the list of bPlugins plugins (name, icon, description, version) is read from the public WordPress.org Plugins API, and their icons are shown from ps.w.org (WordPress.org). Only the author name "bplugins" is sent. Terms https://wordpress.org/about/domains/ – Privacy https://wordpress.org/about/privacy/
+= bPlugins demo site (bblockswp.com) =
+Shows live demos of the blocks. The theme previews on the **Demos** page are images included in this plugin; the live demos and the demo links on the **Blocks** page open bblockswp.com in a new browser tab.
+
+* **When:** Only when you click a demo.
+* **Data sent:** Your browser opens the page, so bblockswp.com receives your IP address and browser details.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= WordPress.org plugin directory (api.wordpress.org) =
+Lists the other bPlugins plugins on the **Our Plugins** page (dashboard header). The list (name, description, version, rating) comes from the public WordPress.org Plugins API, and the plugin icons are shown from ps.w.org (WordPress.org).
+
+* **When:** Only when an administrator opens Our Plugins.
+* **Data sent:** The author name "bplugins". Your browser makes the request, so WordPress.org also receives your IP address and browser details.
+* **Terms of service:** https://wordpress.org/about/domains/
+* **Privacy policy:** https://wordpress.org/about/privacy/
 
 == Changelog ==
 
-= 1.1.9 - 5 December, 2026 =
+= 1.1.9 - 9 December, 2026 =
 * Update: This plugin now contains only its free features. Themes, header styles, settings and blocks that belong to the separate Pro plugin were removed, together with every license check.
 * Update: Blocks saved with a theme or header style from the Pro plugin keep working and show the default free style.
-* Update: The "Demo & Help" dashboard keeps its Welcome, Blocks, Demos, Pricing and Feature Comparison pages. There is no license screen; blocks of the separate Pro plugin are only listed, with a link to their demo. Theme preview images now ship with the plugin, and every remote request the dashboard makes is listed under "External services".
+* Update: The "Demo & Help" dashboard keeps its Welcome, Blocks, Demos, Pricing and Feature Comparison pages. There is no license screen. Blocks of the separate Pro plugin are only listed, with a link to their demo and no switch. Theme preview images ship with the plugin, buy buttons and demos open in a new tab, and every remote request the dashboard makes is listed under "External services".
+* New: Settings page with "Load Google Fonts". It is off on new sites; sites that already have Code blocks keep loading their fonts.
+* Fix: The block's editor styles no longer change the WordPress editor outside the block.
+* Update: The block is now named "Code Snippets" (WordPress has its own "Code" block) and is listed in its own "Code Snippets" category. Existing blocks are unchanged.
+* Security: A password-protected snippet is shown by the shortcode only after its password is entered.
+* Security: Style values saved in a block are cleaned before they are printed.
 * Removed: Code Analytics, the sale page and the promo banner. Previously stored analytics totals are kept in the database.
 * Update: highlight.js 11.12.0 and highlightjs-line-numbers.js 2.9.1.
 * Update: Full source code is included in /src, and the bpl-tools library is linked at the exact version used (see "Source Code & Build").
@@ -422,18 +305,4 @@ The "Demo & Help" dashboard (Code Snippets → Demo & Help) contacts the service
 == Upgrade Notice ==
 
 = 1.1.9 =
-This version contains only the free features. Existing code blocks keep working; blocks that used a Pro-only theme fall back to the default theme.
-
-= 1.0.3 - 14 Oct, 2025 =
-* remove extra double " ;
-
-= 1.0.2 - 27 April, 2025 =
-* border issues fixed;
-* Plugin title change, block title change and some assets updated;
-
-= 1.0.1 - 22 April, 2025 =
-* Some issues fixed;
-* assets added;
-
-= 1.0.0 =
-* Initial Release
+This version contains only the free features, adds a "Load Google Fonts" setting and removes analytics. Existing blocks and shortcodes keep working; blocks that used a Pro-only theme show the default theme.

@@ -14,14 +14,14 @@ class Init {
 		register_post_type(
 			'bch_block',
 			array(
-				'label'  => 'Code Snippets',
+				'label'  => __( 'Code Snippets', 'code-snippets-block' ),
 				'labels' => [
-					'add_new'        => 'Add New', // Global page
-					'add_new_item'   => 'Add New Code Snippets', // When click on new post
-					'edit_item'      => 'Edit Code Snippets',
-					'not_found'      => 'There is no Code Snippets please add one',
-					'item_published' => 'Code Snippets Published',
-					'item_updated'   => 'Code Snippets Updated',
+					'add_new'        => __( 'Add New', 'code-snippets-block' ), // Global page
+					'add_new_item'   => __( 'Add New Code Snippets', 'code-snippets-block' ), // When click on new post
+					'edit_item'      => __( 'Edit Code Snippets', 'code-snippets-block' ),
+					'not_found'      => __( 'There is no Code Snippets please add one', 'code-snippets-block' ),
+					'item_published' => __( 'Code Snippets Published', 'code-snippets-block' ),
+					'item_updated'   => __( 'Code Snippets Updated', 'code-snippets-block' ),
 				],
 				'public'        => false,
 				'show_ui'       => true,

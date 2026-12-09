@@ -45,6 +45,7 @@ class Enqueue {
 			$deps   = is_array( $assets ) && isset( $assets['dependencies'] ) ? $assets['dependencies'] : [];
 
 			wp_enqueue_script( 'bch-admin-script', CSBCH_DIR_URL . 'build/admin-dashboard.js', array_merge( $deps, [ 'wp-util' ] ), CSBCH_PLUGIN_VERSION, true );
+			wp_set_script_translations( 'bch-admin-script', 'code-snippets-block' );
 
 			wp_enqueue_style( 'bch-admin-style', CSBCH_DIR_URL . 'build/admin-dashboard.css', [], CSBCH_PLUGIN_VERSION );
 		}

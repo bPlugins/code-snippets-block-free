@@ -26,6 +26,11 @@ class Shortcode {
 			return '';
 		}
 
+		// A password-protected snippet is printed only after its password was entered.
+		if ( post_password_required( $post ) ) {
+			return '';
+		}
+
 		$blocks   = parse_blocks( $post->post_content );
 		$output   = '';
 		$registry = \WP_Block_Type_Registry::get_instance();

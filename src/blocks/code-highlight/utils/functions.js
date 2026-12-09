@@ -235,3 +235,31 @@ export const themeChanges = ( theme, attributes ) => {
 		}
 	} );
 };
+
+/**
+ * One CSS value from a block attribute (a color, a size), for the <style> the
+ * block prints. Characters that could end the value or the rule, or start
+ * markup, are removed, so a saved value can only ever be a value.
+ * Normal values (#fff, rgba(0, 0, 0, .2), 18, 100%, 12px) are unchanged.
+ *
+ * @param {*} value Attribute value.
+ * @return {string} Safe value; '' for null/undefined.
+ */
+export const cssValue = ( value ) =>
+	null === value || undefined === value
+		? ''
+		: String( value ).replace( /[<>{};\\]|\/\*|\*\//g, '' );
+
+/**
+ * Last check on the whole stylesheet: no markup, no script URLs, no old IE
+ * expressions. Generated CSS never contains these.
+ *
+ * @param {string} css Stylesheet.
+ * @return {string} The stylesheet without them.
+ */
+export const cleanCSS = ( css ) =>
+	String( css || '' )
+		.replace( /</g, '' )
+		.replace( /javascript\s*:/gi, '' )
+		.replace( /expression\s*\(/gi, '(' )
+		.replace( /behavior\s*:/gi, '' );

@@ -34,7 +34,7 @@ if ( ! function_exists( 'csbch_is_pro_plugin_active' ) ) {
 		}
 		return false;
 	}
-}
+} 
 
 // When the Pro plugin is active (or already loaded) it contains everything this plugin does,
 // so this copy stays inactive and lets Pro run: nothing below is loaded.
