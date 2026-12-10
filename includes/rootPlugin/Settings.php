@@ -1,7 +1,9 @@
 <?php
 /**
- * The "Load Google Fonts" setting (Code Snippets → Demo & Help → Settings).
+ * The settings on Code Snippets → Demo & Help → Settings:
+ * "Load Google Fonts" and "Delete plugin data on uninstall".
  *
+ * Load Google Fonts:
  * The Code block can load a font chosen in its Typography settings from
  * Google Fonts. That request comes from every visitor's browser, so it is
  * made only while this setting is on.
@@ -10,6 +12,9 @@
  * - Sites that already have Code blocks: on, the first time this is read,
  *   because those blocks loaded their fonts from Google before this setting
  *   existed and would otherwise change their look after the update.
+ *
+ * Delete plugin data on uninstall: off by default, so deleting the plugin keeps
+ * every snippet and setting. uninstall.php reads it.
  *
  * @package CodeSnippetsBlock
  */
@@ -25,8 +30,12 @@ class Settings {
 	const NONCE       = 'csbch_google_fonts';
 	const BLOCK       = 'bch/code-highlight';
 
+	const DELETE_OPTION    = 'csbch_delete_data';
+	const UNINSTALL_ACTION = 'csbch_save_uninstall_option';
+
 	function __construct() {
 		add_action( 'wp_ajax_' . self::AJAX_ACTION, [ $this, 'save' ] );
+		add_action( 'wp_ajax_' . self::UNINSTALL_ACTION, [ $this, 'save_uninstall' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'editor_data' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'view_data' ] );
 	}
@@ -83,9 +92,11 @@ class Settings {
 	 */
 	public static function dashboard_data() {
 		return [
-			'googleFonts' => self::google_fonts(),
-			'nonce'       => wp_create_nonce( self::NONCE ),
-			'ajaxAction'  => self::AJAX_ACTION,
+			'googleFonts'     => self::google_fonts(),
+			'nonce'           => wp_create_nonce( self::NONCE ),
+			'ajaxAction'      => self::AJAX_ACTION,
+			'deleteData'      => '1' === (string) get_option( self::DELETE_OPTION, '0' ),
+			'uninstallAction' => self::UNINSTALL_ACTION,
 		];
 	}
 
@@ -106,6 +117,33 @@ class Settings {
 		update_option( self::OPTION, $enabled ? '1' : '0', true );
 
 		wp_send_json_success( [ 'enabled' => $enabled ] );
+	}
+
+	/**
+	 * AJAX: turn "Delete plugin data on uninstall" on or off. Administrators
+	 * only. The dashboard posts `enabled` as "true" or "false".
+	 *
+	 * @return void
+	 */
+	public function save_uninstall() {
+		check_ajax_referer( self::NONCE, 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( [ 'message' => __( 'You are not allowed to change this setting.', 'code-snippets-block' ) ], 403 );
+		}
+
+		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+
+		update_option( self::DELETE_OPTION, $enabled ? '1' : '0', false );
+
+		wp_send_json_success(
+			[
+				'enabled' => $enabled,
+				'message' => $enabled
+					? __( 'Data deletion enabled. Your code snippets and settings will be deleted when the plugin is deleted.', 'code-snippets-block' )
+					: __( 'Your code snippets and settings will be kept when the plugin is deleted.', 'code-snippets-block' ),
+			]
+		);
 	}
 
 	/**

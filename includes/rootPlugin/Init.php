@@ -27,8 +27,9 @@ class Init {
 				'show_ui'       => true,
 				'show_in_rest'  => true,
 				'menu_icon'     => 'dashicons-media-code',
+				// A new snippet starts with the Code block. Other blocks may be added too
+				// (no template_lock); the [csb_code] shortcode renders every block.
 				'template'      => [ [ 'bch/code-highlight' ] ],
-				'template_lock' => 'all',
 			)
 		);
 	}

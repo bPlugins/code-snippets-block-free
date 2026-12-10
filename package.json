@@ -20,10 +20,10 @@
 	"dependencies": {
 		"highlight.js": "^11.12.0",
 		"highlightjs-line-numbers.js": "^2.9.1",
-		"immer": "^9.0.19",
+		"immer": "^11.2.14",
 		"react": "^18.3.1",
 		"react-dom": "^18.3.1",
-		"react-router-dom": "^7.13.0",
+		"react-router-dom": "^7.18.7",
 		"react-select": "^5.8.0"
 	},
 	"devDependencies": {

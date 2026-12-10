@@ -1,4 +1,4 @@
-import produce from 'immer';
+import { produce } from 'immer';
 
 export const themeChanges = ( theme, attributes ) => {
 	return produce( attributes, ( draft ) => {

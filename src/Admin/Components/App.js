@@ -6,22 +6,33 @@ import {
 } from 'react-router-dom';
 
 import Demos from './Demos';
-import Pricing from '../../../../bpl-tools/Admin/Pricing';
-import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
+// The Base pages take the plan data from the plugin (productInfo), so the
+// free plugin makes no request to api.bplugins.com. Our Plugins uses the list
+// bundled in bpl-tools, so it makes no request to WordPress.org either.
+import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
+import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
 import Layout from './Layout';
 import Welcome from './Welcome';
 import { BlocksPage } from './BlockList';
-import Settings from './Settings';
-import { demoInfo, pricingInfo } from '../utils/data';
+import Settings from '../../../../bpl-tools/Admin/Settings';
+import GoogleFontsSetting from './GoogleFontsSetting';
+import {
+	demoInfo,
+	pricingInfo,
+	productInfo,
+	ourPluginSlugs,
+	settingsInfo,
+} from '../utils/data';
 
 /**
  * Demo & Help dashboard of the free plugin.
  *
  * This plugin has no license screen. The Blocks page only lists the block
  * included here and names the blocks of the separate Pro plugin, with no
- * switches. Settings holds the Google Fonts setting.
+ * switches. Settings (bpl-tools Admin/Settings) holds the Google Fonts card
+ * and the Danger Zone toggle that uninstall.php reads.
  */
 const App = ( props ) => (
 	<Router>
@@ -33,7 +44,14 @@ const App = ( props ) => (
 
 				<Route path="blocks" element={ <BlocksPage { ...props } /> } />
 
-				<Route path="settings" element={ <Settings { ...props } /> } />
+				<Route
+					path="settings"
+					element={
+						<Settings { ...props } { ...settingsInfo( props ) }>
+							<GoogleFontsSetting { ...props } />
+						</Settings>
+					}
+				/>
 
 				<Route
 					path="demos"
@@ -43,10 +61,11 @@ const App = ( props ) => (
 				<Route
 					path="pricing"
 					element={
-						<Pricing
+						<PricingBase
 							pricingInfo={ pricingInfo }
 							options={ {} }
 							{ ...props }
+							product={ productInfo }
 						/>
 					}
 				/>
@@ -54,16 +73,19 @@ const App = ( props ) => (
 				<Route
 					path="feature-comparison"
 					element={
-						<FeatureCompare
+						<FeatureCompareBase
 							plans={ [ 'free', 'pro' ] }
 							{ ...props }
+							product={ productInfo }
 						/>
 					}
 				/>
 
 				<Route
 					path="our-plugins"
-					element={ <OurPlugins { ...props } /> }
+					element={
+						<OurPlugins { ...props } slugs={ ourPluginSlugs } />
+					}
 				/>
 
 				<Route

@@ -1,6 +1,7 @@
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
 const ESLintPlugin = require( 'eslint-webpack-plugin' );
 const TerserPlugin = require( 'terser-webpack-plugin' );
+const path = require( 'path' );
 
 const plugins = defaultConfig.plugins.filter( ( p ) => {
 	if (
@@ -115,6 +116,18 @@ module.exports = {
 		...defaultConfig.entry(),
 		shortcode: './src/shortcode/shortcode.js',
 		'admin-dashboard': './src/Admin/dashboard.js',
+	},
+	resolve: {
+		...defaultConfig.resolve,
+		// bpl-tools imports these too. Point every import at this plugin's own
+		// copy, so the bundle holds one version of each (the one in package.json)
+		// and the build does not depend on a node_modules folder inside bpl-tools.
+		alias: {
+			...( defaultConfig.resolve?.alias || {} ),
+			immer$: path.resolve( __dirname, 'node_modules/immer' ),
+			'react-router-dom$': path.resolve( __dirname, 'node_modules/react-router-dom' ),
+			'react-router$': path.resolve( __dirname, 'node_modules/react-router' ),
+		},
 	},
 	module: {
 		...defaultConfig.module,

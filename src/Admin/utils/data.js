@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import blocks from './blocks';
 import { gsIcons } from '../Components/GettingStartedTabs';
 import images from '../../../assets/image/code-preview.svg';
@@ -203,20 +204,22 @@ export const dashboardInfo = ( info ) => {
 				version: '1.1.8 – 2 December, 2026',
 				type: 'new',
 				list: [
-					'New: Black Friday deal page in the Code Snippets menu.',
-					'Update: Black Friday banner and plugins page link now open the deal page and run until December 7, 2026.',
+					'Added: A seasonal sale page in the admin menu (removed in 1.1.9).',
 				],
 			},
 			{
 				version: '1.1.7 – 17 November, 2026',
 				type: 'new',
-				list: [ 'Added: Discount Promo Banner in Dashboard.' ],
+				list: [
+					'Added: A sale banner on the plugin dashboard (removed in 1.1.9).',
+				],
 			},
 			{
-				version: '1.1.6 – 14 November, 2026',
+				version: '1.1.6 – 15 November, 2026',
 				type: 'new',
 				list: [
 					'New: Duplicate action for code snippets – a draft copy with all settings in one click.',
+					'New: Copy statistics for code snippets (removed in 1.1.9).',
 				],
 			},
 			{
@@ -560,3 +563,100 @@ export const pricingInfo = {
 		selected: 3,
 	},
 };
+
+/**
+ * Plans, prices and features of the separate Pro plugin for the Pricing and
+ * Feature Comparison pages: a copy of api.bplugins.com/wp-json/bpl/v1/products/24583
+ * (10 Dec 2026) with only what those pages read, so the dashboard requests
+ * nothing from api.bplugins.com. Refresh it when the plans or prices change;
+ * the checkout always shows the real price.
+ *
+ * The API listed the shortcode and the output section as Pro, but this free
+ * plugin has both ([csb_code] and the block's Output option), so they are
+ * listed under Free here.
+ */
+const freeFeatures = [
+	{ title: 'One-Click Code Copy' },
+	{ title: 'Custom Code Color Themes' },
+	{ title: 'Clean Code Presentation' },
+	{ title: 'Multi-Language Syntax Highlight' },
+	{ title: 'Fully Responsive Layout' },
+	{ title: 'Shortcode to use Code Block Anywhere' },
+	{ title: 'Formatted Output Section' },
+];
+
+export const productInfo = {
+	id: '24583',
+	plans: [
+		{
+			id: '40826',
+			name: 'free',
+			title: 'Free',
+			description: null,
+			features: freeFeatures,
+		},
+		{
+			id: '40827',
+			name: 'pro',
+			title: 'Pro',
+			description: null,
+			pricing: [
+				{ licenses: 1, lifetime: 29 },
+				{ licenses: 3, lifetime: 79 },
+				{ licenses: null, lifetime: 199 },
+			],
+			features: [
+				...freeFeatures,
+				{ title: 'Custom Copy Button Position' },
+				{ title: 'Premium Header Layouts (3 &amp; 4)' },
+				{ title: '6 Exclusive Premium Themes' },
+				{ title: 'Header Padding &amp; Background' },
+				{ title: 'Custom Code Block Background' },
+			],
+		},
+	],
+};
+
+/**
+ * Our Plugins shows only the bPlugins plugins that are open on WordPress.org,
+ * so every "View & Install" link leads to a plugin WordPress can install.
+ */
+export const ourPluginSlugs = [
+	'3d-viewer',
+	'html5-video-player',
+	'pdf-poster',
+	'document-emberdder',
+	'advance-custom-html',
+	'b-carousel-block',
+	'embed-lottie-player',
+];
+
+/**
+ * Props for the Settings page (bpl-tools Admin/Settings). Its Danger Zone
+ * toggle saves "Delete plugin data on uninstall" through the
+ * csbch_save_uninstall_option AJAX action (nonce + manage_options, see
+ * includes/rootPlugin/Settings.php); uninstall.php deletes this list only
+ * while it is on and Code Snippets Block Pro is not installed.
+ *
+ * @param {Object} props Dashboard props.
+ * @return {Object} Settings props.
+ */
+export const settingsInfo = ( { settings = {} } ) => ( {
+	deleteDataOnUninstall: !! settings.deleteData,
+	uninstallNonce: settings.nonce || '',
+	ajaxAction: settings.uninstallAction || '',
+	cleanupItems: [
+		__(
+			'All code snippets (the Code Snippets post type) and their revisions',
+			'code-snippets-block'
+		),
+		__(
+			'Plugin settings: Google Fonts and data deletion',
+			'code-snippets-block'
+		),
+		__(
+			'Code Analytics data stored by versions up to 1.1.8',
+			'code-snippets-block'
+		),
+	],
+} );

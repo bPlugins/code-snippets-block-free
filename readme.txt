@@ -1,7 +1,7 @@
 === Code Block – share beautiful code snippets readers can copy ===
 Contributors: bplugins, abuhayat, prosanta10
 Tags: code snippets, code block, syntax highlighting, code highlight, gutenberg block
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.1.9
 Requires PHP: 7.4
 Requires at least: 6.5
@@ -161,89 +161,106 @@ You can post your questions on the [support forum](https://wordpress.org/support
 11. Pro: Diagram as Code (Mermaid), Code Snapshot (PNG) and Code Screencast.
 12. Pro: AI Code Explainer, Code Diff / Comparison and Remote Code Embed.
 
-== Source Code & Build ==
+== Source Code ==
 
-The JavaScript and CSS in the /build folder are compiled from the human-readable sources included in this plugin:
+The uncompiled source of everything in `build/` ships with the plugin in `src/` and is on GitHub, where you can also report bugs and contribute: [**Code Snippets Block on GitHub**](https://github.com/bPlugins/code-snippets-block-free) (this release is tag `v1.1.9`).
 
-* /src/blocks/code-highlight – the Code block (editor and front end)
-* /src/Admin – the "Demo & Help" dashboard
-* /src/shortcode – the shortcode copy helper in the Code Snippets list
-* /src/Components – shared header components
-* /tools – a build step that keeps the editor styles of the shared components from changing the WordPress editor outside this block
-* **Shared components that src imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1) (GPL-2.0-or-later). This is the bPlugins library of block controls and dashboard pages (Header, Demos, Pricing, Feature Comparison, Our Plugins). It is kept in its own public repository and bundled into /build at build time.
+* `src/blocks/code-highlight/` – the Code Snippets block (`bch/code-highlight`), editor and front end
+* `src/Admin/` – the Code Snippets → Demo & Help dashboard
+* `src/shortcode/` – the shortcode copy helper on the Code Snippets list
+* `src/Components/` – shared header components
+* `tools/` – a build step that keeps the editor styles of the shared components inside this block
 
-To build:
+`src/` also imports the bPlugins component library **bpl-tools** (block controls and the dashboard's Header, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages): [bpl-tools on GitHub](https://github.com/bPlugins/bpl-tools), tag [`v2.3.0`](https://github.com/bPlugins/bpl-tools/tree/v2.3.0), GPL-2.0-or-later. It is compiled into `build/`.
+
+To build it:
 
 1. Install Node.js 18 or newer.
-2. Clone bpl-tools next to this plugin folder (both inside wp-content/plugins) at the version above: `git clone --branch v2.0.1 https://github.com/bPlugins/bpl-tools.git`
-3. In this plugin's folder run `npm install`, then `npm run clean:cache` and `npm run build`.
+2. Put bpl-tools next to this plugin's folder (both in `wp-content/plugins/`): `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git`
+3. In this plugin's folder run `npm install`, `npm run clean:cache` and `npm run build`.
 
-The build uses @wordpress/scripts (webpack); see package.json, webpack.config.js and babel.config.js.
+bpl-tools needs no `npm install` of its own: `webpack.config.js` points immer and React Router at this plugin's copies, so the build uses one version of each. The build runs on @wordpress/scripts (webpack); see `package.json`, `webpack.config.js` and `babel.config.js`.
 
-Third-party libraries (unmodified):
+== External Services ==
 
-* highlight.js 11.12.0 – assets/js/highlight.min.js, assets/js/highlightgo.js and the npm package bundled in /build – https://github.com/highlightjs/highlight.js (BSD-3-Clause)
-* highlightjs-line-numbers.js 2.9.1 – assets/js/highlightlinenumber.js – https://github.com/wcoder/highlightjs-line-numbers.js (MIT)
-* React Router, react-select, immer – bundled from npm (MIT)
+Code Snippets Block connects to the services below. Only Google Fonts can happen for site visitors, and only after an administrator turns it on; the others happen only when someone in wp-admin clicks a link. Nothing is contacted when the plugin is simply installed and active, no service needs an account, and the dashboard's plans, prices and plugin list ship with the plugin. Like any web request, these reveal the browser's IP address and user agent.
 
-== External services ==
+= Google Fonts =
 
-This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active. No service needs an account.
+* **Service:** `https://fonts.googleapis.com` and `https://fonts.gstatic.com`
+* **What it does:** Loads a font chosen in a Code Snippets block's Typography settings (header title, copy button, output title).
+* **What data is sent:** The font name. The request comes from the browser of the person viewing the page, so Google receives their IP address and browser details.
+* **When:** Only while **Load Google Fonts** is on in **Code Snippets → Demo & Help → Settings**, when a page or the block editor shows a block with a chosen font. It is off on new sites. Sites that already had Code Snippets blocks before 1.1.9 start with it on, because those blocks loaded their fonts from Google before; it can be turned off on the same page. While it is off, nothing is requested from Google.
+* **Terms of Service:** [https://developers.google.com/fonts/terms](https://developers.google.com/fonts/terms)
+* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
-= Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
-Loads a font chosen in a Code block's Typography settings (header title, copy button, output title). On new sites this is off: fonts load from Google only after an administrator turns on **Load Google Fonts** in **Code Snippets > Demo & Help > Settings**. On sites that already had Code blocks before version 1.1.9 it starts on, because those blocks loaded their fonts from Google before; it can be turned off on the same page. While it is off, nothing is requested from Google.
+= Freemius Checkout =
 
-* **When:** Only while Load Google Fonts is on, when a page that shows a Code block with a chosen font is opened, in the block editor and on your site.
-* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address and browser details.
-* **Terms of service:** https://developers.google.com/fonts/terms
-* **Privacy policy:** https://policies.google.com/privacy
+* **Service:** `https://checkout.freemius.com`
+* **What it does:** Opens Freemius' checkout in a new browser tab to buy the separate Code Snippets Block Pro plugin. The plugin loads no Freemius script, and nothing from the checkout loads inside wp-admin.
+* **What data is sent:** The product, plan, license count and billing cycle, in the link. The checkout page is Freemius' own and loads its scripts, including Google Analytics ([Google Privacy Policy](https://policies.google.com/privacy)). Payment details go only to Freemius.
+* **When:** Only when someone clicks a buy or upgrade button on the Pricing or Feature Comparison page of **Code Snippets → Demo & Help**.
+* **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
+* **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
 
-= bPlugins product API (api.bplugins.com) =
-Loads the current plans, prices and feature list of the separate Code Snippets Block Pro plugin for the dashboard's **Pricing** and **Feature Comparison** pages (Code Snippets > Demo & Help).
+= bPlugins demo site =
 
-* **When:** Only when an administrator opens one of those pages.
-* **Data sent:** The product ID (24583). Your browser makes the request, so the server also receives your IP address and your site's address as the origin.
-* **Terms of service:** https://bplugins.com/terms-of-service/
-* **Privacy policy:** https://bplugins.com/privacy-policy/
+* **Service:** `https://bblockswp.com`
+* **What it does:** Shows live demos of the blocks. The theme previews on the Demos page are images that ship with the plugin.
+* **What data is sent:** Nothing from your site. The demo opens in a new browser tab, so bblockswp.com receives the browser's IP address and browser details.
+* **When:** Only when someone clicks a live demo on the Demos or Blocks page of **Code Snippets → Demo & Help**.
+* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
+* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
 
-= Freemius checkout (checkout.freemius.com) =
-Processes the purchase if you buy the separate Pro plugin. The buy buttons on the **Pricing** and **Feature Comparison** pages are links that open the checkout in a new browser tab. The plugin loads no Freemius script.
+== Third-Party Libraries ==
 
-* **When:** Only when you click a buy button.
-* **Data sent:** The plan, number of sites and billing cycle you chose, and what you type into the checkout, which goes directly to Freemius. Freemius also receives your IP address and browser details.
-* **Terms of service:** https://freemius.com/terms/
-* **Privacy policy:** https://freemius.com/privacy/
+Code Snippets Block bundles the libraries below.
 
-= bPlugins demo site (bblockswp.com) =
-Shows live demos of the blocks. The theme previews on the **Demos** page are images included in this plugin; the live demos and the demo links on the **Blocks** page open bblockswp.com in a new browser tab.
+= highlight.js 11.12.0 =
 
-* **When:** Only when you click a demo.
-* **Data sent:** Your browser opens the page, so bblockswp.com receives your IP address and browser details.
-* **Terms of service:** https://bplugins.com/terms-of-service/
-* **Privacy policy:** https://bplugins.com/privacy-policy/
+* **Files:** `assets/js/highlight.min.js` (the official build, unmodified) and `assets/js/highlightgo.js` (the official `go` grammar for 11.12.0, unmodified); the npm package is also compiled into `build/blocks/code-highlight/`
+* **Source:** [https://github.com/highlightjs/highlight.js](https://github.com/highlightjs/highlight.js)
+* **License:** BSD-3-Clause – [https://github.com/highlightjs/highlight.js/blob/main/LICENSE](https://github.com/highlightjs/highlight.js/blob/main/LICENSE)
+* **Purpose:** Syntax highlighting in the block, in the editor and on your site.
 
-= WordPress.org plugin directory (api.wordpress.org) =
-Lists the other bPlugins plugins on the **Our Plugins** page (dashboard header). The list (name, description, version, rating) comes from the public WordPress.org Plugins API, and the plugin icons are shown from ps.w.org (WordPress.org).
+= highlightjs-line-numbers.js 2.9.1 =
 
-* **When:** Only when an administrator opens Our Plugins.
-* **Data sent:** The author name "bplugins". Your browser makes the request, so WordPress.org also receives your IP address and browser details.
-* **Terms of service:** https://wordpress.org/about/domains/
-* **Privacy policy:** https://wordpress.org/about/privacy/
+* **File:** `assets/js/highlightlinenumber.js` – `src/highlightjs-line-numbers.js` of release 2.9.1, unmodified apart from a one-line licence comment at the top
+* **Source:** [https://github.com/wcoder/highlightjs-line-numbers.js](https://github.com/wcoder/highlightjs-line-numbers.js)
+* **License:** MIT – [https://github.com/wcoder/highlightjs-line-numbers.js/blob/master/LICENSE](https://github.com/wcoder/highlightjs-line-numbers.js/blob/master/LICENSE)
+* **Purpose:** The line numbers of the block.
+
+= Also compiled into build/ =
+
+* react-select 5.10.2 – MIT – [https://github.com/JedWatson/react-select](https://github.com/JedWatson/react-select) – the language picker in the block's settings. It brings Emotion 11.14.0 (MIT – [https://github.com/emotion-js/emotion](https://github.com/emotion-js/emotion)), Stylis 4.2.0 (MIT – [https://github.com/thysultan/stylis](https://github.com/thysultan/stylis)), Floating UI 1.7.6 (MIT – [https://github.com/floating-ui/floating-ui](https://github.com/floating-ui/floating-ui)) and memoize-one 6.0.0 (MIT – [https://github.com/alexreardon/memoize-one](https://github.com/alexreardon/memoize-one))
+* immer 11.2.14 – MIT – [https://github.com/immerjs/immer](https://github.com/immerjs/immer) – updates the block's settings
+* React Router 7.18.7 – MIT – [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router) – Demo & Help navigation
+* bpl-tools 2.3.0 – GPL-2.0-or-later – [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools) – block controls and dashboard pages (see Source Code)
+
+= Images =
+
+* **Files:** `assets/image/` (plugin icon, `code-preview.svg` and 12 theme screenshots in `demos/`) and `build/images/` (the icon, the 12 theme previews and the dashboard's support image from bpl-tools, copied in by the build)
+* **Author:** bPlugins; no third-party images, icons or fonts are bundled
+* **License:** GPLv3 or later, the plugin's own licence
 
 == Changelog ==
 
 = 1.1.9 - 9 December, 2026 =
 * Update: This plugin now contains only its free features. Themes, header styles, settings and blocks that belong to the separate Pro plugin were removed, together with every license check.
 * Update: Blocks saved with a theme or header style from the Pro plugin keep working and show the default free style.
-* Update: The "Demo & Help" dashboard keeps its Welcome, Blocks, Demos, Pricing and Feature Comparison pages. There is no license screen. Blocks of the separate Pro plugin are only listed, with a link to their demo and no switch. Theme preview images ship with the plugin, buy buttons and demos open in a new tab, and every remote request the dashboard makes is listed under "External services".
-* New: Settings page with "Load Google Fonts". It is off on new sites; sites that already have Code blocks keep loading their fonts.
+* Update: The "Demo & Help" dashboard keeps its Welcome, Blocks, Demos, Pricing and Feature Comparison pages. There is no license screen. Blocks of the separate Pro plugin are only listed, with a link to their demo and no switch. Theme preview images ship with the plugin, buy buttons and demos open in a new tab, and every remote request the dashboard makes is listed under "External Services".
+* New: "Delete plugin data on uninstall" on the Settings page, off by default. While it is off, deleting the plugin keeps your code snippets and settings; while it is on, it also removes the Code Analytics data stored up to 1.1.8. Nothing is deleted while Code Snippets Block Pro is installed.
 * Fix: The block's editor styles no longer change the WordPress editor outside the block.
+* Update: The "Our Plugins" page only links to WordPress's own plugin screens; it no longer installs or activates plugins itself. Its list and icons ship with the plugin, so it requests nothing from WordPress.org.
+* Update: The Pricing and Feature Comparison pages show plans and prices that ship with the plugin, so they request nothing from api.bplugins.com.
+* Update: Code Snippets posts start with the Code block and can now hold other blocks too.
+* Update: React Router 7.18.7 and immer 11.2.14.
 * Update: The block is now named "Code Snippets" (WordPress has its own "Code" block) and is listed in its own "Code Snippets" category. Existing blocks are unchanged.
 * Security: A password-protected snippet is shown by the shortcode only after its password is entered.
 * Security: Style values saved in a block are cleaned before they are printed.
-* Removed: Code Analytics, the sale page and the promo banner. Previously stored analytics totals are kept in the database.
+* Removed: Code Analytics, the sale page and the promo banner.
 * Update: highlight.js 11.12.0 and highlightjs-line-numbers.js 2.9.1.
-* Update: Full source code is included in /src, and the bpl-tools library is linked at the exact version used (see "Source Code & Build").
+* Update: Full source code is included in /src, and the bpl-tools library is linked at the exact version used (see "Source Code").
 * Fix: The plugin header declares "Requires PHP: 7.4".
 * Removed: The usage-data opt-in SDK (freemius-lite). The plugin sends no usage data and shows no opt-in notice.
 * Security: The [csb_code] shortcode shows only published snippets to visitors.
@@ -251,20 +268,14 @@ Lists the other bPlugins plugins on the **Our Plugins** page (dashboard header).
 * Removed: An unused bundled copy of CodeMirror (WordPress core already includes it); less JavaScript and CSS on pages with the block.
 
 = 1.1.8 - 2 December, 2026 =
-* Added: Black Friday deal page in the Code Snippets menu.
-* Update: Black Friday banner and plugins page link now open the deal page and run until December 7, 2026.
+* Added: A seasonal sale page in the admin menu (removed in 1.1.9).
 
 = 1.1.7 - 17 November, 2026 =
-* Added: Discount Promo Banner in Dashboard.
+* Added: A sale banner on the plugin dashboard (removed in 1.1.9).
 
- 
 = 1.1.6 - 15 November, 2026 =
-* New (Pro): Code Analytics dashboard (Code Snippets → Analytics) – views, copies and copy rate for every code block and snippet, copies by language, devices, engagement by block and "problem snippets" (many views, almost no copies).
-* New (Pro): CSV export and optional GA4 / Google Tag Manager `code_copy` events.
-* New: "Copies (30 days)" and "Used in" columns in the Code Snippets list, with a 30-day copy total on the Analytics page for free users.
 * New: Duplicate action for code snippets – creates a draft copy with all settings in one click.
-* Privacy: analytics stores only daily totals – no cookies, no IP addresses; Do Not Track is respected and bots, editors and admins are not counted.
-* Improved: all analytics database queries are fully prepared (WordPress Plugin Check compliant).
+* New: Copy statistics for code snippets ("Copies (30 days)" and "Used in" columns) (removed in 1.1.9).
 
 = 1.1.5 - 13 July, 2026 =
 * Fixed plugin editor page install issue.
