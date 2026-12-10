@@ -193,7 +193,7 @@ export const dashboardInfo = ( info ) => {
 				list: [
 					'Update: The plugin now contains only its free features; Pro-only themes, settings and blocks were removed. Existing blocks keep working and fall back to a free theme.',
 					'Update: Demo screenshots ship with the plugin. The Blocks page lists the blocks of the separate Pro plugin with a link, without switches.',
-					'New: Settings page with a "Load Google Fonts" setting. It is off on new sites; sites that already use the Code block keep their fonts.',
+					'New: Settings page with "Load Google Fonts", off by default on every site. Until an administrator turns it on, nothing is loaded from Google and the block uses the theme\'s font.',
 					'Update: Buy buttons open the checkout in a new tab; no checkout script is loaded.',
 					'Removed: Code Analytics, the license screen and the sale banner.',
 					'Removed: The usage-data opt-in. The plugin sends no usage data.',

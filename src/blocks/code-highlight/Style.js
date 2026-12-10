@@ -11,7 +11,7 @@ import {
 	getMultiShadowCSS,
 	getTypoCSS,
 } from '../../../../bpl-tools/utils/getCSS';
-import { cleanCSS, cssValue } from './utils/functions';
+import { cleanCSS, cssSafe, cssValue } from './utils/functions';
 
 const Style = ( { attributes, id } ) => {
 	const {
@@ -74,14 +74,14 @@ const Style = ( { attributes, id } ) => {
 		  color: ${ cssValue( headerTextColor?.color ) };
 		}
 		${ copyBtn }{
-		   padding: ${ getBoxCSS( copyBtnPadding?.desktop ) };
-		   top: ${ getBoxCSS( copyBtnPosition?.desktop.top ) };
-		   left: ${ getBoxCSS( copyBtnPosition?.desktop.left ) };
-		   bottom: ${ getBoxCSS( copyBtnPosition?.desktop.bottom ) };
-		   right: ${ getBoxCSS( copyBtnPosition?.desktop.right ) };
+		   padding: ${ cssSafe( getBoxCSS( copyBtnPadding?.desktop ) ) };
+		   top: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop.top ) ) };
+		   left: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop.left ) ) };
+		   bottom: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop.bottom ) ) };
+		   right: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop.right ) ) };
 		}
 		${ headerBgSl }{
-		   padding: ${ getBoxCSS( headerPadding?.desktop ) };
+		   padding: ${ cssSafe( getBoxCSS( headerPadding?.desktop ) ) };
 		   display: block;
 		}
 		${ codeBgSl }{
@@ -89,38 +89,38 @@ const Style = ( { attributes, id } ) => {
 		}
 		${ outputSl }{
 		  ${ getBorderCSS( outputBorder ) }
-		  padding: ${ getBoxCSS( outputPadding?.desktop ) };
+		  padding: ${ cssSafe( getBoxCSS( outputPadding?.desktop ) ) };
 		  ${ getColorsCSS( outputColors ) };	  
 		}
 		${ tabBreakpoint }{ 
 		    ${ copyBtn }{ 
-			   padding: ${ getBoxCSS( copyBtnPadding?.tablet ) };
-			   top: ${ getBoxCSS( copyBtnPosition?.tablet.top ) };
-		       left: ${ getBoxCSS( copyBtnPosition?.tablet.left ) };
-		       bottom: ${ getBoxCSS( copyBtnPosition?.tablet.bottom ) };
-		       right: ${ getBoxCSS( copyBtnPosition?.tablet.right ) };
+			   padding: ${ cssSafe( getBoxCSS( copyBtnPadding?.tablet ) ) };
+			   top: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet.top ) ) };
+		       left: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet.left ) ) };
+		       bottom: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet.bottom ) ) };
+		       right: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet.right ) ) };
 			} 
 			${ headerBgSl }{
-		      padding: ${ getBoxCSS( headerPadding?.tablet ) };
+		      padding: ${ cssSafe( getBoxCSS( headerPadding?.tablet ) ) };
 		   }
 		   ${ outputSl }{
-		      padding: ${ getBoxCSS( outputPadding?.tablet ) };	  
+		      padding: ${ cssSafe( getBoxCSS( outputPadding?.tablet ) ) };	  
 		    }
 		}
 
 		${ mobileBreakpoint }{ 
 		    ${ copyBtn }{ 
-			   padding: ${ getBoxCSS( copyBtnPadding?.mobile ) };
-			   top: ${ getBoxCSS( copyBtnPosition?.mobile.top ) };
-		       left: ${ getBoxCSS( copyBtnPosition?.mobile.left ) };
-		       bottom: ${ getBoxCSS( copyBtnPosition?.mobile.bottom ) };
-		       right: ${ getBoxCSS( copyBtnPosition?.mobile.right ) };
+			   padding: ${ cssSafe( getBoxCSS( copyBtnPadding?.mobile ) ) };
+			   top: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile.top ) ) };
+		       left: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile.left ) ) };
+		       bottom: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile.bottom ) ) };
+		       right: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile.right ) ) };
 			}
 			${ headerBgSl }{
-		       padding: ${ getBoxCSS( headerPadding?.mobile ) };
+		       padding: ${ cssSafe( getBoxCSS( headerPadding?.mobile ) ) };
 		    } 
 			${ outputSl }{
-		      padding: ${ getBoxCSS( outputPadding?.mobile ) };	  
+		      padding: ${ cssSafe( getBoxCSS( outputPadding?.mobile ) ) };	  
 		    }
 		}
 		
@@ -142,11 +142,11 @@ const Style = ( { attributes, id } ) => {
 		   }
 		}
 		${ directorySl } {
-			padding: ${ getBoxValue( padding ) };
+			padding: ${ cssSafe( getBoxValue( padding ) ) };
 			${ getBackgroundCSS( background ) }
 			width:${ cssValue( width?.desktop ) };
 			height: ${ cssValue( height?.desktop === '0px' ? 'auto' : height?.desktop ) };
-			box-shadow: ${ getMultiShadowCSS( shadow ) };
+			box-shadow: ${ cssSafe( getMultiShadowCSS( shadow ) ) };
 			${ getBorderCSS( border ) };
 			${ ( () => {
 				if ( layout?.align === 'left' ) {

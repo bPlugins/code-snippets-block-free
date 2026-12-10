@@ -1,5 +1,7 @@
 import { produce } from 'immer';
 
+import { sanitizeCSSValue } from '../../../../../bpl-tools/utils/common';
+
 export const themeChanges = ( theme, attributes ) => {
 	return produce( attributes, ( draft ) => {
 		draft.theme = theme;
@@ -249,6 +251,23 @@ export const cssValue = ( value ) =>
 	null === value || undefined === value
 		? ''
 		: String( value ).replace( /[<>{};\\]|\/\*|\*\//g, '' );
+
+/**
+ * A whole CSS value built by a bpl-tools helper that does not clean its parts
+ * (getBoxCSS, getBoxValue, getMultiShadowCSS): padding, position and
+ * box-shadow. Runs the result through bpl-tools' sanitizeCSSValue(), which
+ * removes characters that could end the value or the rule (; { } < > \ and
+ * comments) and drops the value if it would load anything (url(), image(),
+ * an import rule, …). Normal values (10px 20px, 0px 4px 12px 0px rgba(0, 0, 0, .2),
+ * several shadows separated by commas) are unchanged.
+ *
+ * @param {*} value Value from the helper.
+ * @return {string} Safe value; '' for null/undefined or a value that tried to load something.
+ */
+export const cssSafe = ( value ) =>
+	null === value || undefined === value
+		? ''
+		: sanitizeCSSValue( String( value ) );
 
 /**
  * Last check on the whole stylesheet: no markup, no script URLs, no old IE

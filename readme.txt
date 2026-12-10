@@ -8,7 +8,7 @@ Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
-
+ 
 Create syntax-highlighted, copy-ready code snippets in Gutenberg with responsive layouts, themes, and shortcode support.
   
 == Description ==
@@ -32,7 +32,6 @@ It works in the WordPress block editor and highlights all major languages, inclu
 - **Responsive:** Snippets wrap and resize on mobile, tablet and desktop.
 - **Shortcode:** Save a snippet once under Code Snippets and show it anywhere with `[csb_code id="123"]`, including Elementor and theme templates.
 - **Duplicate:** Copy a saved snippet, with all its settings, as a new draft.
-- **Own Block Category:** The block is listed under "Code Snippets" in the block inserter.
 - **Lightweight:** Scripts and styles load only on pages that show the block.
 
 ### Pro Version
@@ -188,9 +187,9 @@ Code Snippets Block connects to the services below. Only Google Fonts can happen
 = Google Fonts =
 
 * **Service:** `https://fonts.googleapis.com` and `https://fonts.gstatic.com`
-* **What it does:** Loads a font chosen in a Code Snippets block's Typography settings (header title, copy button, output title).
+* **What it does:** Loads the fonts of a Code Snippets block's Typography settings (header title, copy button, output title). Their default font is Aleo, a Google font.
 * **What data is sent:** The font name. The request comes from the browser of the person viewing the page, so Google receives their IP address and browser details.
-* **When:** Only while **Load Google Fonts** is on in **Code Snippets → Demo & Help → Settings**, when a page or the block editor shows a block with a chosen font. It is off on new sites. Sites that already had Code Snippets blocks before 1.1.9 start with it on, because those blocks loaded their fonts from Google before; it can be turned off on the same page. While it is off, nothing is requested from Google.
+* **When:** Only after an administrator turns on **Load Google Fonts** in **Code Snippets → Demo & Help → Settings**, when a page or the block editor shows a Code Snippets block. It is off by default on every site, including sites updated from earlier versions. While it is off, nothing is requested from Google and the text uses the font only if your theme or the visitor's device has it, otherwise the theme's font.
 * **Terms of Service:** [https://developers.google.com/fonts/terms](https://developers.google.com/fonts/terms)
 * **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
@@ -249,6 +248,7 @@ Code Snippets Block bundles the libraries below.
 * Update: This plugin now contains only its free features. Themes, header styles, settings and blocks that belong to the separate Pro plugin were removed, together with every license check.
 * Update: Blocks saved with a theme or header style from the Pro plugin keep working and show the default free style.
 * Update: The "Demo & Help" dashboard keeps its Welcome, Blocks, Demos, Pricing and Feature Comparison pages. There is no license screen. Blocks of the separate Pro plugin are only listed, with a link to their demo and no switch. Theme preview images ship with the plugin, buy buttons and demos open in a new tab, and every remote request the dashboard makes is listed under "External Services".
+* New: "Load Google Fonts" on the Settings page, off by default on every site. Earlier versions loaded the block's fonts (Aleo by default) from Google on every page with the block; now nothing is requested from Google until an administrator turns it on, and until then the text uses your theme's font. Turn it on to get the earlier look back.
 * New: "Delete plugin data on uninstall" on the Settings page, off by default. While it is off, deleting the plugin keeps your code snippets and settings; while it is on, it also removes the Code Analytics data stored up to 1.1.8. Nothing is deleted while Code Snippets Block Pro is installed.
 * Fix: The block's editor styles no longer change the WordPress editor outside the block.
 * Update: The "Our Plugins" page only links to WordPress's own plugin screens; it no longer installs or activates plugins itself. Its list and icons ship with the plugin, so it requests nothing from WordPress.org.
@@ -316,4 +316,4 @@ Code Snippets Block bundles the libraries below.
 == Upgrade Notice ==
 
 = 1.1.9 =
-This version contains only the free features, adds a "Load Google Fonts" setting and removes analytics. Existing blocks and shortcodes keep working; blocks that used a Pro-only theme show the default theme.
+Free features only; analytics removed. Google Fonts now load only after you turn on "Load Google Fonts" in Settings; until then blocks use your theme's font. Existing blocks and shortcodes keep working.

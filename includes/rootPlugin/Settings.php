@@ -8,10 +8,10 @@
  * Google Fonts. That request comes from every visitor's browser, so it is
  * made only while this setting is on.
  *
- * - New sites: off until an administrator turns it on.
- * - Sites that already have Code blocks: on, the first time this is read,
- *   because those blocks loaded their fonts from Google before this setting
- *   existed and would otherwise change their look after the update.
+ * Off on every site, new or updated, until an administrator turns it on.
+ * While it is off, the font names are still written as font-family, so a font
+ * shows only if the theme or the visitor's device has it; otherwise the text
+ * uses the theme's font. No saved block or setting is changed.
  *
  * Delete plugin data on uninstall: off by default, so deleting the plugin keeps
  * every snippet and setting. uninstall.php reads it.
@@ -46,31 +46,7 @@ class Settings {
 	 * @return bool
 	 */
 	public static function google_fonts() {
-		$value = get_option( self::OPTION, null );
-
-		if ( null === $value || false === $value ) {
-			$value = self::site_has_code_blocks() ? '1' : '0';
-			update_option( self::OPTION, $value, true );
-		}
-
-		return '1' === (string) $value;
-	}
-
-	/**
-	 * Does any post (snippets included) already contain the Code block?
-	 * Runs once per site, the first time the setting is read.
-	 *
-	 * @return bool
-	 */
-	private static function site_has_code_blocks() {
-		global $wpdb;
-
-		$like = '%' . $wpdb->esc_like( '<!-- wp:' . self::BLOCK ) . '%';
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time check, the result is stored in the option.
-		$found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s LIMIT 1", $like ) );
-
-		return ! empty( $found );
+		return '1' === (string) get_option( self::OPTION, '0' );
 	}
 
 	/**
