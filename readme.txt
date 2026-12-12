@@ -248,7 +248,7 @@ Code Snippets Block bundles the libraries below.
 
 == Changelog ==
 
-= 1.1.9 - 9 December, 2026 =
+= 1.1.9 - 12 December, 2026 =
 * Update: This plugin now contains only its free features. Themes, header styles, settings and blocks that belong to the separate Pro plugin were removed, together with every license check.
 * Update: Blocks saved with a theme or header style from the Pro plugin keep working and show the default free style.
 * Update: The "Demo & Help" dashboard keeps its Welcome, Blocks, Demos, Pricing and Feature Comparison pages. There is no license screen. Blocks of the separate Pro plugin are only listed, with a link to their demo and no switch. Theme preview images ship with the plugin, buy buttons and demos open in a new tab, and every remote request the dashboard makes is listed under "External Services".

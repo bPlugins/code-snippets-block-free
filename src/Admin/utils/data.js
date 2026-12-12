@@ -188,7 +188,7 @@ export const dashboardInfo = ( info ) => {
 		},
 		changelogs: [
 			{
-				version: '1.1.9 – 9 December, 2026',
+				version: '1.1.9 – 12 December, 2026',
 				type: 'update',
 				list: [
 					'Update: The plugin now contains only its free features; Pro-only themes, settings and blocks were removed. Existing blocks keep working and fall back to a free theme.',
