@@ -11,4 +11,9 @@ readme.md
 video-c
 .git
 *.map
-src/shortcode/csbClipBoard.js
+src
+tools
+package.json
+package-lock.json
+webpack.config.js
+babel.config.js

@@ -162,21 +162,25 @@ You can post your questions on the [support forum](https://wordpress.org/support
 
 == Source Code ==
 
-The uncompiled source of everything in `build/` ships with the plugin in `src/` and is on GitHub, where you can also report bugs and contribute: [**Code Snippets Block on GitHub**](https://github.com/bPlugins/code-snippets-block-free) (this release is tag `v1.1.9`).
+The JavaScript and CSS in `build/` are compiled. Their human-readable source code, with the build configuration, is in a public GitHub repository, where you can read it, build it, fork it, report bugs and contribute:
 
-* `src/blocks/code-highlight/` – the Code Snippets block (`bch/code-highlight`), editor and front end
-* `src/Admin/` – the Code Snippets → Demo & Help dashboard
-* `src/shortcode/` – the shortcode copy helper on the Code Snippets list
-* `src/Components/` – shared header components
+**Source code:** [https://github.com/bPlugins/code-snippets-block-free](https://github.com/bPlugins/code-snippets-block-free). This release is tag [`v1.1.9`](https://github.com/bPlugins/code-snippets-block-free/tree/v1.1.9).
+
+What each compiled file is built from (paths in the repository):
+
+* `build/blocks/code-highlight/` (`index.js`, `view.js`, `index.css`, `view.css`) – from `src/blocks/code-highlight/`, the Code Snippets block (`bch/code-highlight`), editor and front end
+* `build/admin-dashboard.js` and `build/admin-dashboard.css` – from `src/Admin/` and `src/Components/`, the Code Snippets → Demo & Help dashboard
+* `build/shortcode.js` and `build/shortcode.css` – from `src/shortcode/`, the shortcode copy helper on the Code Snippets list
 * `tools/` – a build step that keeps the editor styles of the shared components inside this block
 
-`src/` also imports the bPlugins component library **bpl-tools** (block controls and the dashboard's Header, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages): [bpl-tools on GitHub](https://github.com/bPlugins/bpl-tools), tag [`v2.3.0`](https://github.com/bPlugins/bpl-tools/tree/v2.3.0), GPL-2.0-or-later. It is compiled into `build/`.
+The source also imports the bPlugins component library **bpl-tools** (block controls and the dashboard's Header, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages): [bpl-tools on GitHub](https://github.com/bPlugins/bpl-tools), tag [`v2.3.0`](https://github.com/bPlugins/bpl-tools/tree/v2.3.0), GPL-2.0-or-later. It is compiled into `build/`.
 
 To build it:
 
 1. Install Node.js 18 or newer.
-2. Put bpl-tools next to this plugin's folder (both in `wp-content/plugins/`): `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git`
-3. In this plugin's folder run `npm install`, `npm run clean:cache` and `npm run build`.
+2. Clone this plugin's source into `wp-content/plugins/`: `git clone --branch v1.1.9 https://github.com/bPlugins/code-snippets-block-free.git code-snippets-block`
+3. Put bpl-tools next to this plugin's folder (both in `wp-content/plugins/`): `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git`
+4. In this plugin's folder run `npm install`, `npm run clean:cache` and `npm run build`.
 
 bpl-tools needs no `npm install` of its own: `webpack.config.js` points immer and React Router at this plugin's copies, so the build uses one version of each. The build runs on @wordpress/scripts (webpack); see `package.json`, `webpack.config.js` and `babel.config.js`.
 
@@ -260,7 +264,7 @@ Code Snippets Block bundles the libraries below.
 * Security: Style values saved in a block are cleaned before they are printed.
 * Removed: Code Analytics, the sale page and the promo banner.
 * Update: highlight.js 11.12.0 and highlightjs-line-numbers.js 2.9.1.
-* Update: Full source code is included in /src, and the bpl-tools library is linked at the exact version used (see "Source Code").
+* Update: The full source code is in a public GitHub repository, and the bpl-tools library is linked at the exact version used (see "Source Code").
 * Fix: The plugin header declares "Requires PHP: 7.4".
 * Removed: The usage-data opt-in SDK (freemius-lite). The plugin sends no usage data and shows no opt-in notice.
 * Security: The [csb_code] shortcode shows only published snippets to visitors.
