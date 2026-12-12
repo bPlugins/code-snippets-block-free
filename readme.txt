@@ -186,34 +186,18 @@ bpl-tools needs no `npm install` of its own: `webpack.config.js` points immer an
 
 == External Services ==
 
-Code Snippets Block connects to the services below. Only Google Fonts can happen for site visitors, and only after an administrator turns it on; the others happen only when someone in wp-admin clicks a link. Nothing is contacted when the plugin is simply installed and active, no service needs an account, and the dashboard's plans, prices and plugin list ship with the plugin. Like any web request, these reveal the browser's IP address and user agent.
+Nothing is contacted when the plugin is simply installed and active, and no service needs an account. The plugin never sends data about your site, its content or its users. The dashboard's plans, prices, plugin list and theme preview images ship with the plugin, so it makes no request to api.bplugins.com, api.wordpress.org or any image server.
 
-= Google Fonts =
+= Code Snippets block (front end and editor) =
+Off by default on every site, including sites updated from earlier versions.
 
-* **Service:** `https://fonts.googleapis.com` and `https://fonts.gstatic.com`
-* **What it does:** Loads the fonts of a Code Snippets block's Typography settings (header title, copy button, output title). Their default font is Aleo, a Google font.
-* **What data is sent:** The font name. The request comes from the browser of the person viewing the page, so Google receives their IP address and browser details.
-* **When:** Only after an administrator turns on **Load Google Fonts** in **Code Snippets → Demo & Help → Settings**, when a page or the block editor shows a Code Snippets block. It is off by default on every site, including sites updated from earlier versions. While it is off, nothing is requested from Google and the text uses the font only if your theme or the visitor's device has it, otherwise the theme's font.
-* **Terms of Service:** [https://developers.google.com/fonts/terms](https://developers.google.com/fonts/terms)
-* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
+* **Google Fonts** (`https://fonts.googleapis.com` and `https://fonts.gstatic.com`): only after an administrator turns on **Load Google Fonts** in **Code Snippets → Demo & Help → Settings**. Then a page or the block editor that shows a Code Snippets block loads the fonts chosen in the block's Typography settings (header title, copy button, output title; Aleo by default). The visitor's browser sends the font name, its IP address and browser details to Google. While the setting is off, nothing is requested from Google and the text uses the theme's font. [Terms](https://developers.google.com/fonts/terms) | [Privacy Policy](https://policies.google.com/privacy).
 
-= Freemius Checkout =
+= Plugin dashboard (Demo & Help) =
+The Demo & Help pages are shown only to users who can manage options (administrators). Nothing on them loads from another server. The services below are reached only when you click a link, and they open in a new browser tab.
 
-* **Service:** `https://checkout.freemius.com`
-* **What it does:** Opens Freemius' checkout in a new browser tab to buy the separate Code Snippets Block Pro plugin. The plugin loads no Freemius script, and nothing from the checkout loads inside wp-admin.
-* **What data is sent:** The product, plan, license count and billing cycle, in the link. The checkout page is Freemius' own and loads its scripts, including Google Analytics ([Google Privacy Policy](https://policies.google.com/privacy)). Payment details go only to Freemius.
-* **When:** Only when someone clicks a buy or upgrade button on the Pricing or Feature Comparison page of **Code Snippets → Demo & Help**.
-* **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
-* **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
-
-= bPlugins demo site =
-
-* **Service:** `https://bblockswp.com`
-* **What it does:** Shows live demos of the blocks. The theme previews on the Demos page are images that ship with the plugin.
-* **What data is sent:** Nothing from your site. The demo opens in a new browser tab, so bblockswp.com receives the browser's IP address and browser details.
-* **When:** Only when someone clicks a live demo on the Demos or Blocks page of **Code Snippets → Demo & Help**.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
+* **Live demos** (`https://bblockswp.com`): only after you click a live demo on the **Demos** or **Blocks** page. The demo page opens on bPlugins' demo site. Your browser sends its IP address and browser details to that site. Nothing from your site is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Freemius checkout** (`https://checkout.freemius.com`): only after you click a Buy button on the **Pricing** or **Feature Comparison** page, to buy the separate Code Snippets Block Pro plugin. The link carries only the product, plan, number of sites and billing cycle. The checkout is Freemius' own page: what you enter there goes to Freemius, and it loads Freemius scripts and may use Google Analytics, set by Freemius. The plugin itself loads no Freemius script. [Terms](https://freemius.com/terms/) | [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
 
