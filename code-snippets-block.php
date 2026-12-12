@@ -20,8 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Is the separate Pro plugin (folder code-snippets-block-pro) active on this site?
  * Both plugins use the same constants and classes, so only one of them may load.
+ *
+ * Closures, not global functions: the Pro plugin loads before this one, so a
+ * function with the same name in Pro can never collide with this file.
  */
-function csbch_is_pro_plugin_active() {
+$csbch_is_pro_plugin_active = static function () {
 	$plugins = (array) get_option( 'active_plugins', [] );
 	if ( is_multisite() ) {
 		$plugins = array_merge( $plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) );
@@ -32,7 +35,7 @@ function csbch_is_pro_plugin_active() {
 		}
 	}
 	return false;
-}
+};
 
 /**
  * Is this request activating the separate Pro plugin?
@@ -41,13 +44,13 @@ function csbch_is_pro_plugin_active() {
  * activate it. Both plugins use the same constants and classes, so Pro's file
  * would fail ("Plugin could not be activated because it triggered a fatal
  * error"). In that one request this plugin therefore does not load; from the
- * next request on Pro is active and csbch_is_pro_plugin_active() keeps this
+ * next request on Pro is active and the check above keeps this
  * plugin inactive. Only reads the request: WordPress itself checks the nonce
  * and the capability before it activates anything.
  *
  * @return bool
  */
-function csbch_is_pro_being_activated() {
+$csbch_is_pro_being_activated = static function () {
 	$pro = 'code-snippets-block-pro/';
 
 	// WP-CLI: wp plugin activate code-snippets-block-pro.
@@ -95,12 +98,15 @@ function csbch_is_pro_being_activated() {
 		}
 	}
 	return false;
-}
+};
 
 // When the Pro plugin is active (or already loaded, or being activated in this
 // request) it contains everything this plugin does, so this copy stays inactive
 // and lets Pro run: nothing below is loaded.
-if ( ! defined( 'CSBCH_DIR_PATH' ) && ! function_exists( 'csb_fs' ) && ! csbch_is_pro_plugin_active() && ! csbch_is_pro_being_activated() ) {
+$csbch_load = ! defined( 'CSBCH_DIR_PATH' ) && ! function_exists( 'csb_fs' ) && ! $csbch_is_pro_plugin_active() && ! $csbch_is_pro_being_activated();
+unset( $csbch_is_pro_plugin_active, $csbch_is_pro_being_activated );
+
+if ( $csbch_load ) {
 	// Constant
 	define( 'CSBCH_PLUGIN_VERSION', '1.1.9' );
 	define( 'CSBCH_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
@@ -111,3 +117,4 @@ if ( ! defined( 'CSBCH_DIR_PATH' ) && ! function_exists( 'csb_fs' ) && ! csbch_i
 
 	require_once CSBCH_DIR_PATH . 'includes/plugin.php';
 }
+unset( $csbch_load );

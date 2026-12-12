@@ -164,10 +164,12 @@ You can post your questions on the [support forum](https://wordpress.org/support
 
 The JavaScript and CSS in the `build/` folder are compiled. The non-minified source code is public on GitHub, where you can report bugs and contribute:
 
-* **Plugin source:** [github.com/bPlugins/code-snippets-block-free](https://github.com/bPlugins/code-snippets-block-free)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
+* **Plugin source:** https://github.com/bPlugins/code-snippets-block-free – tag `v1.1.9`
+* **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v2.3.0` (commit ea94a1f)
 
-To build: put `bpl-tools` next to this plugin's folder in `wp-content/plugins/`, then run `npm install` and `npm run build` (uses `@wordpress/scripts`).
+To build: clone both into one folder (`wp-content/plugins/code-snippets-block` and
+`wp-content/plugins/bpl-tools`), check out the tags above, then run `npm i` and
+`npm run build` in the plugin folder.
 
 == External Services ==
 
