@@ -266,7 +266,11 @@ const Welcome = ( props ) => {
 								<Button
 									className="bp3dWelcomeBtn bp3dWelcomeBtnPrimary"
 									href={
-										site?.url
+										// Full URLs (from admin_url()) are used as they are.
+										site?.url &&
+										startButton.url.startsWith(
+											'wp-admin/'
+										)
 											? `${ site.url }/${ startButton.url }`
 											: startButton.url
 									}

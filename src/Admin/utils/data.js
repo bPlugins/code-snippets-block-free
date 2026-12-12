@@ -43,6 +43,11 @@ const slug = 'code-snippets-block';
 export const dashboardInfo = ( info ) => {
 	const { version, adminUrl, settings = {} } = info;
 
+	// admin_url() from PHP, so the link is right on multisite and with a moved wp-admin.
+	const newSnippetUrl = adminUrl
+		? `${ adminUrl }post-new.php?post_type=bch_block`
+		: 'post-new.php?post_type=bch_block';
+
 	return {
 		allBlocks: blocks,
 		adminUrl,
@@ -77,7 +82,7 @@ export const dashboardInfo = ( info ) => {
 						title: 'Create a Code Snippet',
 						body: 'Go to <code>Code Snippets &rarr; Add New</code>, build your snippet with the Code block, and publish.',
 						link: {
-							url: 'post-new.php?post_type=bch_block',
+							url: newSnippetUrl,
 							label: 'Add New Snippet',
 						},
 					},
@@ -129,7 +134,7 @@ export const dashboardInfo = ( info ) => {
 						title: 'Create a Code Snippet first',
 						body: 'Build the snippet as a ShortCode entry — it carries the design across editors.',
 						link: {
-							url: 'post-new.php?post_type=bch_block',
+							url: newSnippetUrl,
 							label: 'Add New Snippet',
 						},
 					},
@@ -300,7 +305,7 @@ export const dashboardInfo = ( info ) => {
 		],
 		startButton: {
 			label: 'Start Now',
-			url: `wp-admin/post-new.php?post_type=bch_block`,
+			url: newSnippetUrl,
 		},
 	};
 };
@@ -375,10 +380,10 @@ export const demoInfo = {
 		},
 		{
 			icon: codeTabsIcon,
-			title: 'Multi-Tab Code Switcher',
+			title: 'Multi-Tab Code Switcher (Pro)',
 			children: [
 				{
-					title: 'Multi-Tab Code Switcher',
+					title: 'Multi-Tab Code Switcher (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-multi-tab-code-switcher/',
 				},
@@ -386,10 +391,10 @@ export const demoInfo = {
 		},
 		{
 			icon: terminalIcon,
-			title: 'Terminal / Command Line',
+			title: 'Terminal / Command Line (Pro)',
 			children: [
 				{
-					title: 'Terminal / Command Line',
+					title: 'Terminal / Command Line (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-terminal-command-line/',
 				},
@@ -397,10 +402,10 @@ export const demoInfo = {
 		},
 		{
 			icon: remoteEmbedIcon,
-			title: 'Remote Code Embed',
+			title: 'Remote Code Embed (Pro)',
 			children: [
 				{
-					title: 'Remote Code Embed',
+					title: 'Remote Code Embed (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-remote-code-embed/',
 				},
@@ -408,10 +413,10 @@ export const demoInfo = {
 		},
 		{
 			icon: codeStepsIcon,
-			title: 'Code Walkthrough / Steps',
+			title: 'Code Walkthrough / Steps (Pro)',
 			children: [
 				{
-					title: 'Code Walkthrough / Steps',
+					title: 'Code Walkthrough / Steps (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-code-walkthrough-steps/',
 				},
@@ -419,10 +424,10 @@ export const demoInfo = {
 		},
 		{
 			icon: codeDiffIcon,
-			title: 'Code Diff / Comparison',
+			title: 'Code Diff / Comparison (Pro)',
 			children: [
 				{
-					title: 'Code Diff / Comparison',
+					title: 'Code Diff / Comparison (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-code-diff-comparison/',
 				},
@@ -430,10 +435,10 @@ export const demoInfo = {
 		},
 		{
 			icon: playgroundIcon,
-			title: 'Live Code Playground',
+			title: 'Live Code Playground (Pro)',
 			children: [
 				{
-					title: 'Live Code Playground',
+					title: 'Live Code Playground (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-live-code-playground/',
 				},
@@ -441,10 +446,10 @@ export const demoInfo = {
 		},
 		{
 			icon: diagramIcon,
-			title: 'Diagram as Code',
+			title: 'Diagram as Code (Pro)',
 			children: [
 				{
-					title: 'Diagram as Code',
+					title: 'Diagram as Code (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-diagram-as-code/',
 				},
@@ -452,10 +457,10 @@ export const demoInfo = {
 		},
 		{
 			icon: snapshotIcon,
-			title: 'Code Snapshot',
+			title: 'Code Snapshot (Pro)',
 			children: [
 				{
-					title: 'Code Snapshot',
+					title: 'Code Snapshot (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-code-snapshot/',
 				},
@@ -463,10 +468,10 @@ export const demoInfo = {
 		},
 		{
 			icon: apiTryitIcon,
-			title: 'API Try-It Console',
+			title: 'API Try-It Console (Pro)',
 			children: [
 				{
-					title: 'API Try-It Console',
+					title: 'API Try-It Console (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-api-try-it-console/',
 				},
@@ -474,10 +479,10 @@ export const demoInfo = {
 		},
 		{
 			icon: annotationsIcon,
-			title: 'Annotated Code',
+			title: 'Annotated Code (Pro)',
 			children: [
 				{
-					title: 'Annotated Code',
+					title: 'Annotated Code (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-annotated-code/',
 				},
@@ -485,10 +490,10 @@ export const demoInfo = {
 		},
 		{
 			icon: explainIcon,
-			title: 'AI Code Explainer',
+			title: 'AI Code Explainer (Pro)',
 			children: [
 				{
-					title: 'AI Code Explainer',
+					title: 'AI Code Explainer (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-ai-code-explainer/',
 				},
@@ -496,10 +501,10 @@ export const demoInfo = {
 		},
 		{
 			icon: pythonIcon,
-			title: 'Run Python',
+			title: 'Run Python (Pro)',
 			children: [
 				{
-					title: 'Run Python',
+					title: 'Run Python (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-run-python/',
 				},
@@ -507,10 +512,10 @@ export const demoInfo = {
 		},
 		{
 			icon: screencastIcon,
-			title: 'Code Screencast',
+			title: 'Code Screencast (Pro)',
 			children: [
 				{
-					title: 'Code Screencast',
+					title: 'Code Screencast (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-code-screencast/',
 				},
@@ -518,10 +523,10 @@ export const demoInfo = {
 		},
 		{
 			icon: jsonViewerIcon,
-			title: 'JSON Explorer',
+			title: 'JSON Explorer (Pro)',
 			children: [
 				{
-					title: 'JSON Explorer',
+					title: 'JSON Explorer (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-json-explorer/',
 				},
@@ -529,10 +534,10 @@ export const demoInfo = {
 		},
 		{
 			icon: regexIcon,
-			title: 'Regex Tester',
+			title: 'Regex Tester (Pro)',
 			children: [
 				{
-					title: 'Regex Tester',
+					title: 'Regex Tester (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-regex-tester/',
 				},
@@ -540,10 +545,10 @@ export const demoInfo = {
 		},
 		{
 			icon: spotlightIcon,
-			title: 'Spotlight Code',
+			title: 'Spotlight Code (Pro)',
 			children: [
 				{
-					title: 'Spotlight Code',
+					title: 'Spotlight Code (Pro)',
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-spotlight-code/',
 				},
