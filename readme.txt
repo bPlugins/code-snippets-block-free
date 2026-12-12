@@ -164,7 +164,7 @@ You can post your questions on the [support forum](https://wordpress.org/support
 
 The JavaScript and CSS in the `build/` folder are compiled. The non-minified source code is public on GitHub, where you can report bugs and contribute:
 
-* **Plugin source:** https://github.com/bPlugins/code-snippets-block-free – tag `v1.1.9`
+* **Plugin source:** https://github.com/bPlugins/code-snippets-block-free – tag `v1.1.9` (commit d8f77bf)
 * **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v2.3.0` (commit ea94a1f)
 
 To build: clone both into one folder (`wp-content/plugins/code-snippets-block` and
