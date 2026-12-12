@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import './shortcode.scss';
 
 window.copyBPlAdminShortcode = ( id ) => {
@@ -10,14 +11,8 @@ window.copyBPlAdminShortcode = ( id ) => {
 	input.select();
 	input.setSelectionRange( 0, 30 );
 	document.execCommand( 'copy' );
-	tooltip.innerHTML = wp.i18n.__(
-		'Copied Successfully!',
-		'advanced-post-block'
-	);
+	tooltip.innerHTML = __( 'Copied Successfully!', 'code-snippets-block' );
 	setTimeout( () => {
-		tooltip.innerHTML = wp.i18n.__(
-			'Copy To Clipboard',
-			'advanced-post-block'
-		);
+		tooltip.innerHTML = __( 'Copy To Clipboard', 'code-snippets-block' );
 	}, 1500 );
 };

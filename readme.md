@@ -17,7 +17,7 @@ The plugin on WordPress.org ships compiled JavaScript and CSS in `build/`. This 
 | `build/admin-dashboard.js`, `admin-dashboard.css` | `src/Admin/`, `src/Components/` | The Code Snippets → Demo & Help dashboard |
 | `build/shortcode.js`, `shortcode.css` | `src/shortcode/` | The shortcode copy helper on the Code Snippets list |
 
-`tools/` holds a build step that keeps the editor styles of the shared components scoped inside this block.
+`tools/` holds two build steps: `postcss-scope-bpl-editor.js` keeps the editor styles of the shared components scoped inside this block, and `regex-bracket-escape-plugin.js` writes lone `]`, `{` and `}` in regular expressions as `\]`, `\{` and `\}` (same meaning) so `wp i18n make-pot` can parse the bundles and extract every string.
 
 The source also imports **bpl-tools**, the bPlugins component library. It provides the block controls and the dashboard's Header, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages. It is GPL-2.0-or-later and compiled into `build/`. This release uses tag [`v2.3.0`](https://github.com/bPlugins/bpl-tools/tree/v2.3.0).
 

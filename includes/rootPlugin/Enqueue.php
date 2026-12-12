@@ -27,7 +27,13 @@ class Enqueue {
 
 		// bch_block is the stored post type name: kept, see Init.php.
 		if ( 'bch_block' === $typenow ) {
-			wp_enqueue_script( 'csbch-shortcode', CSBCH_DIR_URL . 'build/shortcode.js', [], CSBCH_PLUGIN_VERSION, true );
+			// Dependencies (wp-i18n) come from the build's asset file, like the dashboard below.
+			$shortcode_asset = CSBCH_DIR_PATH . 'build/shortcode.asset.php';
+			$shortcode_asset = file_exists( $shortcode_asset ) ? include $shortcode_asset : [];
+			$shortcode_deps  = is_array( $shortcode_asset ) && isset( $shortcode_asset['dependencies'] ) ? $shortcode_asset['dependencies'] : [ 'wp-i18n' ];
+
+			wp_enqueue_script( 'csbch-shortcode', CSBCH_DIR_URL . 'build/shortcode.js', $shortcode_deps, CSBCH_PLUGIN_VERSION, true );
+			wp_set_script_translations( 'csbch-shortcode', 'code-snippets-block' );
 			wp_enqueue_style( 'csbch-shortcode-style', CSBCH_DIR_URL . 'build/shortcode.css', [], CSBCH_PLUGIN_VERSION );
 		}
 

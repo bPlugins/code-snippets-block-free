@@ -171,7 +171,7 @@ What each compiled file is built from (paths in the repository):
 * `build/blocks/code-highlight/` (`index.js`, `view.js`, `index.css`, `view.css`) – from `src/blocks/code-highlight/`, the Code Snippets block (`bch/code-highlight`), editor and front end
 * `build/admin-dashboard.js` and `build/admin-dashboard.css` – from `src/Admin/` and `src/Components/`, the Code Snippets → Demo & Help dashboard
 * `build/shortcode.js` and `build/shortcode.css` – from `src/shortcode/`, the shortcode copy helper on the Code Snippets list
-* `tools/` – a build step that keeps the editor styles of the shared components inside this block
+* `tools/` – two build steps: one keeps the editor styles of the shared components inside this block, the other writes lone brackets in regular expressions as `\]`, `\{` and `\}` (same meaning) so `wp i18n make-pot` can read the bundles
 
 The source also imports the bPlugins component library **bpl-tools** (block controls and the dashboard's Header, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages): [bpl-tools on GitHub](https://github.com/bPlugins/bpl-tools), tag [`v2.3.0`](https://github.com/bPlugins/bpl-tools/tree/v2.3.0), GPL-2.0-or-later. It is compiled into `build/`.
 
@@ -250,6 +250,7 @@ Code Snippets Block bundles the libraries below.
 * Update: highlight.js 11.12.0 and highlightjs-line-numbers.js 2.9.1.
 * Update: The full source code is in a public GitHub repository, and the bpl-tools library is linked at the exact version used (see "Source Code").
 * Fix: The plugin header declares "Requires PHP: 7.4".
+* Fix: Every translatable text uses the code-snippets-block text domain (the shortcode copy tooltip and the "Shadow:" label used other plugins' domains), and the block's editor and front-end texts can now be translated.
 * Update: Script and style handles, the block category, the Demo & Help page and the Duplicate action use the plugin's own "csbch" prefix. Old links to the Demo & Help page still open it. Snippets, blocks and the [csb_code] shortcode keep their names.
 * Removed: The usage-data opt-in SDK (freemius-lite). The plugin sends no usage data and shows no opt-in notice.
 * Security: The [csb_code] shortcode shows only published snippets to visitors.

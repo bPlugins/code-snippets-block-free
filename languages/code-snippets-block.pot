@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T04:52:55+00:00\n"
+"POT-Creation-Date: 2026-12-12T06:38:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: code-snippets-block\n"
@@ -34,13 +34,13 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: includes/rootPlugin/AdminMenu.php:14
-#: includes/rootPlugin/AdminMenu.php:15
+#: includes/rootPlugin/AdminMenu.php:25
+#: includes/rootPlugin/AdminMenu.php:26
 msgid "Demo & Help"
 msgstr ""
 
 #: includes/rootPlugin/BlockCategory.php:26
-#: includes/rootPlugin/Init.php:17
+#: includes/rootPlugin/Init.php:21
 msgid "Code Snippets"
 msgstr ""
 
@@ -53,6 +53,7 @@ msgid "Date"
 msgstr ""
 
 #: includes/rootPlugin/CustomColumn.php:23
+#: build/shortcode.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
@@ -64,6 +65,7 @@ msgstr ""
 
 #. translators: %s: snippet title
 #: includes/rootPlugin/Duplicate.php:43
+#: build/blocks/code-highlight/index.js:1298
 msgid "Duplicate"
 msgstr ""
 
@@ -89,27 +91,27 @@ msgstr ""
 msgid "Edit the copy"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:19
+#: includes/rootPlugin/Init.php:23
 msgid "Add New"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:20
+#: includes/rootPlugin/Init.php:24
 msgid "Add New Code Snippets"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:21
+#: includes/rootPlugin/Init.php:25
 msgid "Edit Code Snippets"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:22
+#: includes/rootPlugin/Init.php:26
 msgid "There is no Code Snippets please add one"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:23
+#: includes/rootPlugin/Init.php:27
 msgid "Code Snippets Published"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:24
+#: includes/rootPlugin/Init.php:28
 msgid "Code Snippets Updated"
 msgstr ""
 
@@ -126,12 +128,12 @@ msgstr ""
 msgid "Your code snippets and settings will be kept when the plugin is deleted."
 msgstr ""
 
-#: includes/rootPlugin/ShortCode.php:13
+#: includes/rootPlugin/ShortCode.php:14
 msgid "Please provide a valid ID."
 msgstr ""
 
 #. translators: %s: snippet ID
-#: includes/rootPlugin/ShortCode.php:20
+#: includes/rootPlugin/ShortCode.php:21
 #, php-format
 msgid "Error: Code Snippets Block with ID %s not found."
 msgstr ""
@@ -844,6 +846,873 @@ msgstr ""
 #: build/admin-dashboard.js:375
 #, js-format
 msgid "What %s Pro Adds"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1016
+#: build/blocks/code-highlight/index.js:1062
+#: build/blocks/code-highlight/view.js:834
+msgid "Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1016
+#: build/blocks/code-highlight/index.js:1062
+#: build/blocks/code-highlight/view.js:834
+msgid "Right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1016
+#: build/blocks/code-highlight/view.js:834
+msgid "Center"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1016
+#: build/blocks/code-highlight/view.js:834
+msgid "Icon"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1016
+#: build/blocks/code-highlight/view.js:834
+msgid "Text"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1016
+#: build/blocks/code-highlight/index.js:1041
+#: build/blocks/code-highlight/index.js:1060
+#: build/blocks/code-highlight/index.js:1064
+#: build/blocks/code-highlight/view.js:834
+msgid "Solid"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1017
+#: build/blocks/code-highlight/view.js:834
+msgid "Dark"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1017
+#: build/blocks/code-highlight/view.js:835
+msgid "Tomorrow"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1017
+#: build/blocks/code-highlight/view.js:835
+msgid "Solarized Light"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1017
+#: build/blocks/code-highlight/view.js:835
+msgid "Twilight"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1017
+#: build/blocks/code-highlight/view.js:835
+msgid "Porple"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1017
+#: build/blocks/code-highlight/view.js:835
+msgid "One"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1017
+#: build/blocks/code-highlight/view.js:835
+msgid "Two"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1018
+#: build/blocks/code-highlight/view.js:836
+msgid "HTML"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1018
+#: build/blocks/code-highlight/view.js:836
+msgid "CSS"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1018
+#: build/blocks/code-highlight/view.js:836
+msgid "Scss"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1018
+#: build/blocks/code-highlight/view.js:836
+msgid "less"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1018
+#: build/blocks/code-highlight/view.js:836
+msgid "Javascript"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1019
+#: build/blocks/code-highlight/view.js:836
+msgid "TypeScript"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1019
+#: build/blocks/code-highlight/view.js:836
+msgid "PHP"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1019
+#: build/blocks/code-highlight/view.js:836
+msgid "Ruby"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1019
+#: build/blocks/code-highlight/view.js:837
+msgid "Json"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1019
+#: build/blocks/code-highlight/view.js:837
+msgid "HTTP"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1019
+#: build/blocks/code-highlight/view.js:837
+msgid "XML"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1019
+#: build/blocks/code-highlight/view.js:837
+msgid "Rust"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1020
+#: build/blocks/code-highlight/view.js:837
+msgid "Dart"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1020
+#: build/blocks/code-highlight/view.js:837
+msgid "Java"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1020
+#: build/blocks/code-highlight/view.js:837
+msgid "Sql"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1020
+#: build/blocks/code-highlight/view.js:837
+msgid "Go"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1020
+#: build/blocks/code-highlight/view.js:837
+msgid "Kotlin"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1020
+#: build/blocks/code-highlight/view.js:837
+msgid "Julia"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1020
+#: build/blocks/code-highlight/view.js:837
+msgid "Python"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1020
+#: build/blocks/code-highlight/view.js:837
+msgid "Swift"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1021
+#: build/blocks/code-highlight/view.js:838
+msgid "Scala"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1021
+#: build/blocks/code-highlight/view.js:838
+msgid "Haskell"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1021
+#: build/blocks/code-highlight/view.js:838
+msgid "Perl"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1021
+#: build/blocks/code-highlight/view.js:838
+msgid "C"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1021
+#: build/blocks/code-highlight/view.js:838
+msgid "C++"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1021
+#: build/blocks/code-highlight/view.js:838
+msgid "Vertical"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1021
+#: build/blocks/code-highlight/view.js:838
+msgid "Horizontal"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1021
+#: build/blocks/code-highlight/view.js:838
+msgid "General"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1021
+#: build/blocks/code-highlight/view.js:838
+msgid "Style"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1033
+msgid "Palette"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1033
+msgid "Custom"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1034
+msgid "Global Colors"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1034
+msgid "Customize"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1035
+msgid "Theme Colors"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1036
+#: build/blocks/code-highlight/index.js:1037
+msgid "Reset"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1039
+#: build/blocks/code-highlight/index.js:1047
+#: build/blocks/code-highlight/index.js:1070
+#: build/blocks/code-highlight/index.js:1297
+#: build/blocks/code-highlight/index.js:1317
+msgid "Color:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1040
+msgid "Enter URL"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1041
+#: build/blocks/code-highlight/index.js:1064
+msgid "Gradient"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1041
+#: build/blocks/code-highlight/index.js:1049
+msgid "Image"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1042
+#: build/blocks/code-highlight/index.js:1043
+#: build/blocks/code-highlight/index.js:1064
+#: build/blocks/code-highlight/index.js:1279
+msgid "Default"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1042
+msgid "Initial"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1042
+#: build/blocks/code-highlight/index.js:1065
+msgid "Scroll"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1042
+msgid "Fixed"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1042
+msgid "Local"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1042
+msgid "No Repeat"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1042
+msgid "Repeat"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1043
+msgid "Repeat X"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1043
+msgid "Repeat Y"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1043
+msgid "Cover"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1043
+#: build/blocks/code-highlight/index.js:1065
+msgid "Auto"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1043
+msgid "Contain"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1044
+#: build/blocks/code-highlight/index.js:1334
+msgid "Background"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1047
+msgid "Type:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1048
+#: build/blocks/code-highlight/index.js:1051
+msgid "Clear"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1049
+msgid "Position"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1049
+msgid "Attachment:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1050
+msgid "Repeat:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1050
+msgid "Size:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1051
+msgid "Overlay Color:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1052
+msgid "Button Group"
+msgstr ""
+
+#. translators: %d: Button number.
+#: build/blocks/code-highlight/index.js:1056
+#, js-format
+msgid "Button %d"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1059
+#: build/blocks/code-highlight/index.js:1278
+msgid "Normal"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1060
+msgid "Hover"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1060
+msgid "Dashed"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1060
+msgid "Dotted"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1060
+msgid "Double"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1060
+msgid "Groove"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1060
+msgid "Inset"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1060
+msgid "Outset"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1061
+msgid "Ridge"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1061
+msgid "All Sides"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1061
+msgid "Top"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1062
+msgid "Bottom"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1062
+msgid "Top Right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1062
+msgid "Top Bottom"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1062
+msgid "Top Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1062
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1063
+msgid "Top Right Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1063
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1063
+msgid "Right Bottom"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1063
+msgid "Right Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1063
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1063
+msgid "Bottom Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1064
+msgid "Rose Pink"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1064
+msgid "Sky Blue"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1064
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1064
+msgid "Emerald Green"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1064
+msgid "Lavender Red"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1064
+msgid "Violet Purple"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1065
+msgid "Hidden"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1065
+msgid "Visible"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1065
+#: build/blocks/code-highlight/index.js:1279
+#: build/blocks/code-highlight/index.js:1280
+msgid "None"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1065
+msgid "Fade Up"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1065
+msgid "Fade Down"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1065
+msgid "Fade Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1065
+msgid "Fade Right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1065
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1065
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Flip Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Flip Right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Flip Up"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Flip Down"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Zoom In"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1066
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1067
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1067
+msgid "Zoom Out"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1067
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1067
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1067
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1067
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1068
+msgid "Colors:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1071
+msgid "Background:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1071
+msgid "Background Color:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1278
+msgid "Italic"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1279
+msgid "Oblique"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1279
+msgid "Capitalize"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1279
+msgid "Uppercase"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1279
+msgid "Lowercase"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1279
+msgid "Underline"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1280
+msgid "Overline"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1280
+msgid "Line Through"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1280
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1281
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1281
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1281
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1281
+msgid "Typography:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1285
+msgid "Font Family:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1285
+#: build/blocks/code-highlight/index.js:1287
+msgid "Weight:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1285
+msgid "Search Font"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1287
+msgid "Load Google Font"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1288
+msgid "Font Size:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1289
+msgid "Font Style:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1289
+msgid "Text Transform:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1290
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1290
+msgid "Line Height:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1291
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1291
+msgid "Shadow"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1294
+#: build/blocks/code-highlight/index.js:1333
+msgid "Shadow:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1295
+msgid "Horizontal Offset:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1295
+msgid "Vertical Offset:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1296
+msgid "Blur:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1296
+msgid "Blur cannot be negative value!"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1296
+msgid "Spreed:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1297
+msgid "Shadow Inset?"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1298
+msgid "Remove"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1299
+msgid "Add New Shadow"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1313
+msgid "Border:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1314
+msgid "Top-left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1315
+msgid "Top-right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1315
+msgid "Bottom-right"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1315
+msgid "Bottom-left"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1316
+msgid "Width:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1317
+msgid "Style:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1317
+msgid "Sides:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1318
+msgid "Radius:"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1320
+msgid "More Themes"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1326
+msgid "Code HighLight"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1326
+msgid "Code"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1326
+msgid "Line Number"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1327
+msgid "Hide/Show Copy Button"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1327
+msgid "Word Wrap"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1328
+msgid "Theme"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1328
+msgid "Select"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1329
+#: build/blocks/code-highlight/index.js:1334
+msgid "Header"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1329
+msgid "Header Option"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1329
+msgid "Header Theme"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1330
+msgid "Output"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1330
+msgid "Output Option"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1330
+msgid "Layout"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1331
+msgid "Padding"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1331
+msgid "Width"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1332
+msgid "Height"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1333
+msgid "Align"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1333
+msgid "Border"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1334
+msgid "Container"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1334
+#: build/blocks/code-highlight/index.js:1336
+#: build/blocks/code-highlight/index.js:1337
+msgid "Typography"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1335
+msgid "Text Color"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1335
+msgid "Code Appearance"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1335
+msgid "Font-size"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1336
+msgid "Copy Clipboard"
+msgstr ""
+
+#: build/blocks/code-highlight/index.js:1337
+msgid "Output Appearance"
+msgstr ""
+
+#: build/shortcode.js:1
+msgid "Copied Successfully!"
 msgstr ""
 
 #: build/blocks/code-highlight/block.json

@@ -46,6 +46,9 @@ const minifyJs = new TerserPlugin( {
  */
 const scopeBplEditorCss = require( './tools/postcss-scope-bpl-editor' );
 
+// Lets `wp i18n make-pot` read the bundles (see the file for why).
+const RegexBracketEscapePlugin = require( './tools/regex-bracket-escape-plugin' );
+
 const withScopedCss = ( rules ) =>
 	rules.map( ( rule ) =>
 		! Array.isArray( rule.use )
@@ -150,6 +153,7 @@ module.exports = {
 		...plugins,
 		new ESLintPlugin( { exclude: [ 'node_modules' ] } ),
 		new AssetPhpGuardPlugin(),
+		new RegexBracketEscapePlugin(),
 	],
 	optimization: {
 		minimizer: [ minifyJs ],

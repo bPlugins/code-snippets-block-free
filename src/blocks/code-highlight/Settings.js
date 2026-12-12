@@ -435,7 +435,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 										<ShadowControl
 											label={ __(
 												'Shadow:',
-												'offcanvas'
+												'code-snippets-block'
 											) }
 											value={ shadow }
 											onChange={ ( v ) => {
