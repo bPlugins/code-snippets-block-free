@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 class Shortcode {
 	function __construct() {
+		// Kept as csb_code: existing posts and templates contain [csb_code id="…"].
 		add_shortcode( 'csb_code', [ $this, 'onAddShortcode' ] );
 	}
 

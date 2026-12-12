@@ -4,7 +4,7 @@ namespace CSBCH;
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 class BlockCategory {
-	const SLUG = 'csb-code';
+	const SLUG = 'csbch-code';
 
 	public function __construct() {
 		add_filter( 'block_categories_all', [ $this, 'register_category' ], 9 );

@@ -57,7 +57,7 @@ class Settings {
 	 */
 	public static function settings_url() {
 		return current_user_can( 'manage_options' )
-			? admin_url( 'edit.php?post_type=bch_block&page=bch_Dashboard#/settings' )
+			? admin_url( 'edit.php?post_type=bch_block&page=csbch_dashboard#/settings' )
 			: '';
 	}
 

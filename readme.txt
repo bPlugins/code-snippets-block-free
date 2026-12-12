@@ -250,6 +250,7 @@ Code Snippets Block bundles the libraries below.
 * Update: highlight.js 11.12.0 and highlightjs-line-numbers.js 2.9.1.
 * Update: The full source code is in a public GitHub repository, and the bpl-tools library is linked at the exact version used (see "Source Code").
 * Fix: The plugin header declares "Requires PHP: 7.4".
+* Update: Script and style handles, the block category, the Demo & Help page and the Duplicate action use the plugin's own "csbch" prefix. Old links to the Demo & Help page still open it. Snippets, blocks and the [csb_code] shortcode keep their names.
 * Removed: The usage-data opt-in SDK (freemius-lite). The plugin sends no usage data and shows no opt-in notice.
 * Security: The [csb_code] shortcode shows only published snippets to visitors.
 * Removed: Outdated translation files (translations are served by WordPress.org).

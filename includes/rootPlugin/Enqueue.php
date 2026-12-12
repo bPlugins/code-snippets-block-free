@@ -16,27 +16,28 @@ class Enqueue {
 	 * exist before core enqueues the block assets that depend on them.
 	 */
 	function enqueueBlockAssets() {
-		wp_register_script( 'highlight', CSBCH_ASSETS_DIR . 'js/highlight.min.js', [], CSBCH_HLJS_VERSION, true );
-		wp_register_script( 'highlightgo', CSBCH_ASSETS_DIR . 'js/highlightgo.js', [ 'highlight' ], CSBCH_HLJS_VERSION, true );
-		wp_register_script( 'highlightlinenumber', CSBCH_ASSETS_DIR . 'js/highlightlinenumber.js', [ 'highlight' ], CSBCH_PLUGIN_VERSION, true );
+		// Prefixed handles, so a library another plugin registers as "highlight" never replaces ours.
+		wp_register_script( 'csbch-highlight', CSBCH_ASSETS_DIR . 'js/highlight.min.js', [], CSBCH_HLJS_VERSION, true );
+		wp_register_script( 'csbch-highlight-go', CSBCH_ASSETS_DIR . 'js/highlightgo.js', [ 'csbch-highlight' ], CSBCH_HLJS_VERSION, true );
+		wp_register_script( 'csbch-highlight-line-numbers', CSBCH_ASSETS_DIR . 'js/highlightlinenumber.js', [ 'csbch-highlight' ], CSBCH_PLUGIN_VERSION, true );
 	}
 
 	function adminEnqueueScripts( $screen ) {
 		global $typenow;
 
+		// bch_block is the stored post type name: kept, see Init.php.
 		if ( 'bch_block' === $typenow ) {
-			wp_enqueue_script( 'shortcode-js', CSBCH_DIR_URL . 'build/shortcode.js', [], CSBCH_PLUGIN_VERSION, true );
-			wp_enqueue_style( 'shortcode-css', CSBCH_DIR_URL . 'build/shortcode.css', [], CSBCH_PLUGIN_VERSION );
+			wp_enqueue_script( 'csbch-shortcode', CSBCH_DIR_URL . 'build/shortcode.js', [], CSBCH_PLUGIN_VERSION, true );
+			wp_enqueue_style( 'csbch-shortcode-style', CSBCH_DIR_URL . 'build/shortcode.css', [], CSBCH_PLUGIN_VERSION );
 		}
 
 		// Demo & Help dashboard React app. The submenu lives under the `bch_block` CPT, so it can be
-		// reached as either edit.php?post_type=bch_block&page=bch_Dashboard or admin.php?page=bch_Dashboard.
+		// reached as either edit.php?post_type=bch_block&page=csbch_dashboard or admin.php?page=csbch_dashboard.
 		// Gate on the unique page slug so the assets load regardless of the entry URL.
-		// Use sanitize_text_field (not sanitize_key) to preserve the slug's uppercase `D`.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check, no state change.
-		$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 
-		if ( 'bch_Dashboard' === $page ) {
+		if ( AdminMenu::SLUG === $page ) {
 			$asset_file = CSBCH_DIR_PATH . 'build/admin-dashboard.asset.php';
 			if ( ! file_exists( $asset_file ) ) {
 				return;
@@ -44,10 +45,10 @@ class Enqueue {
 			$assets = include $asset_file;
 			$deps   = is_array( $assets ) && isset( $assets['dependencies'] ) ? $assets['dependencies'] : [];
 
-			wp_enqueue_script( 'bch-admin-script', CSBCH_DIR_URL . 'build/admin-dashboard.js', array_merge( $deps, [ 'wp-util' ] ), CSBCH_PLUGIN_VERSION, true );
-			wp_set_script_translations( 'bch-admin-script', 'code-snippets-block' );
+			wp_enqueue_script( 'csbch-admin-script', CSBCH_DIR_URL . 'build/admin-dashboard.js', array_merge( $deps, [ 'wp-util' ] ), CSBCH_PLUGIN_VERSION, true );
+			wp_set_script_translations( 'csbch-admin-script', 'code-snippets-block' );
 
-			wp_enqueue_style( 'bch-admin-style', CSBCH_DIR_URL . 'build/admin-dashboard.css', [], CSBCH_PLUGIN_VERSION );
+			wp_enqueue_style( 'csbch-admin-style', CSBCH_DIR_URL . 'build/admin-dashboard.css', [], CSBCH_PLUGIN_VERSION );
 		}
 	}
 }

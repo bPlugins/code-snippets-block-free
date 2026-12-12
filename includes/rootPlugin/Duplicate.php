@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class Duplicate {
 
 	const POST_TYPE = 'bch_block';
-	const ACTION    = 'csb_duplicate';
+	const ACTION    = 'csbch_duplicate';
 
 	/** Meta that belongs to the original post only. */
 	const SKIP_META = [ '_edit_lock', '_edit_last', '_wp_old_slug', '_wp_old_date', '_wp_trash_meta_status', '_wp_trash_meta_time' ];
@@ -48,13 +48,13 @@ class Duplicate {
 			$out[ $key ] = $html;
 
 			if ( 'inline hide-if-no-js' === $key ) {
-				$out['csb_duplicate'] = $link;
+				$out['csbch_duplicate'] = $link;
 			}
 		}
 
 		// No Quick Edit in this row: add it at the end.
-		if ( ! isset( $out['csb_duplicate'] ) ) {
-			$out['csb_duplicate'] = $link;
+		if ( ! isset( $out['csbch_duplicate'] ) ) {
+			$out['csbch_duplicate'] = $link;
 		}
 
 		return $out;
@@ -122,8 +122,8 @@ class Duplicate {
 		// Signed, so notice() only trusts a redirect that came from here.
 		wp_safe_redirect( add_query_arg( [
 			'post_type'      => self::POST_TYPE,
-			'csb_duplicated' => $new_id,
-			'csb_nonce'      => wp_create_nonce( self::ACTION . '_done' ),
+			'csbch_duplicated' => $new_id,
+			'csbch_nonce'      => wp_create_nonce( self::ACTION . '_done' ),
 		], admin_url( 'edit.php' ) ) );
 		exit;
 	}
@@ -135,8 +135,8 @@ class Duplicate {
 	 * @return string[]
 	 */
 	function removable_args( $args ) {
-		$args[] = 'csb_duplicated';
-		$args[] = 'csb_nonce';
+		$args[] = 'csbch_duplicated';
+		$args[] = 'csbch_nonce';
 
 		return $args;
 	}
@@ -153,13 +153,13 @@ class Duplicate {
 			return;
 		}
 
-		$nonce = isset( $_GET['csb_nonce'] ) ? sanitize_key( wp_unslash( $_GET['csb_nonce'] ) ) : '';
+		$nonce = isset( $_GET['csbch_nonce'] ) ? sanitize_key( wp_unslash( $_GET['csbch_nonce'] ) ) : '';
 
-		if ( ! wp_verify_nonce( $nonce, self::ACTION . '_done' ) || empty( $_GET['csb_duplicated'] ) ) {
+		if ( ! wp_verify_nonce( $nonce, self::ACTION . '_done' ) || empty( $_GET['csbch_duplicated'] ) ) {
 			return;
 		}
 
-		$new_id = absint( wp_unslash( $_GET['csb_duplicated'] ) );
+		$new_id = absint( wp_unslash( $_GET['csbch_duplicated'] ) );
 
 		if ( ! $new_id || ! current_user_can( 'edit_post', $new_id ) ) {
 			return;

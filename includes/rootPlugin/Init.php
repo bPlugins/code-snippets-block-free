@@ -11,6 +11,10 @@ class Init {
 	function onInit() {
 		$this->register_all_blocks();
 
+		// Stored names, kept on purpose: the post type bch_block (every saved snippet), the block
+		// bch/code-highlight (saved in post content) and the [csb_code] shortcode (in posts and
+		// templates). Renaming any of them would break existing snippets, posts and shortcodes.
+		// New public names use the csbch prefix.
 		register_post_type(
 			'bch_block',
 			array(

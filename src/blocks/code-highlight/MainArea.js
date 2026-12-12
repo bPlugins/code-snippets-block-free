@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import hljs from 'highlight.js';
 // Line numbers come from assets/js/highlightlinenumber.js, which block.json loads
-// with the block (handle "highlightlinenumber") and which adds lineNumbersBlock to
+// with the block (handle "csbch-highlight-line-numbers") and which adds lineNumbersBlock to
 // the global hljs. A bundled copy of the same library ran before window.hljs
 // existed and only logged "highlight.js not detected!", so it is not imported.
 import { CopyDoneIcon, headerIcon } from './utils/icons';
