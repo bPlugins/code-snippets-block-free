@@ -32,6 +32,14 @@ class Shortcode {
 			return '';
 		}
 
+		// A snippet that (directly or through another snippet) contains its own [csb_code] would
+		// render itself again and again until PHP runs out of memory. Print each one only once per chain.
+		static $rendering = [];
+		if ( isset( $rendering[ $post->ID ] ) ) {
+			return '';
+		}
+		$rendering[ $post->ID ] = true;
+
 		$blocks   = parse_blocks( $post->post_content );
 		$output   = '';
 		$registry = \WP_Block_Type_Registry::get_instance();
@@ -47,6 +55,8 @@ class Shortcode {
 
 			$output .= render_block( $block );
 		}
+
+		unset( $rendering[ $post->ID ] );
 
 		return $output;
 	}

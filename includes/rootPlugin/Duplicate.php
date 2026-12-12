@@ -17,12 +17,16 @@ class Duplicate {
 	const POST_TYPE = 'bch_block';
 	const ACTION    = 'csbch_duplicate';
 
+	/** The action name up to 1.1.8. Still handled for one release, so a list page opened before the update keeps working. */
+	const LEGACY_ACTION = 'csb_duplicate';
+
 	/** Meta that belongs to the original post only. */
 	const SKIP_META = [ '_edit_lock', '_edit_last', '_wp_old_slug', '_wp_old_date', '_wp_trash_meta_status', '_wp_trash_meta_time' ];
 
 	function __construct() {
 		add_filter( 'post_row_actions', [ $this, 'row_action' ], 10, 2 );
 		add_action( 'admin_action_' . self::ACTION, [ $this, 'duplicate' ] );
+		add_action( 'admin_action_' . self::LEGACY_ACTION, [ $this, 'duplicate' ] );
 		add_action( 'admin_notices', [ $this, 'notice' ] );
 		add_filter( 'removable_query_args', [ $this, 'removable_args' ] );
 	}
@@ -68,7 +72,10 @@ class Duplicate {
 	function duplicate() {
 		$source_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
 
-		check_admin_referer( self::ACTION . '_' . $source_id );
+		// A link made by 1.1.8 carries a nonce for the old action name.
+		$action = ( 'admin_action_' . self::LEGACY_ACTION ) === current_action() ? self::LEGACY_ACTION : self::ACTION;
+
+		check_admin_referer( $action . '_' . $source_id );
 
 		$source = $source_id ? get_post( $source_id ) : null;
 		$type   = get_post_type_object( self::POST_TYPE );

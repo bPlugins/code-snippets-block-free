@@ -31,10 +31,12 @@ class Enqueue {
 			$shortcode_asset = CSBCH_DIR_PATH . 'build/shortcode.asset.php';
 			$shortcode_asset = file_exists( $shortcode_asset ) ? include $shortcode_asset : [];
 			$shortcode_deps  = is_array( $shortcode_asset ) && isset( $shortcode_asset['dependencies'] ) ? $shortcode_asset['dependencies'] : [ 'wp-i18n' ];
+			// The build hash changes whenever the file does, so browsers never keep a stale copy.
+			$shortcode_ver   = is_array( $shortcode_asset ) && ! empty( $shortcode_asset['version'] ) ? $shortcode_asset['version'] : CSBCH_PLUGIN_VERSION;
 
-			wp_enqueue_script( 'csbch-shortcode', CSBCH_DIR_URL . 'build/shortcode.js', $shortcode_deps, CSBCH_PLUGIN_VERSION, true );
+			wp_enqueue_script( 'csbch-shortcode', CSBCH_DIR_URL . 'build/shortcode.js', $shortcode_deps, $shortcode_ver, true );
 			wp_set_script_translations( 'csbch-shortcode', 'code-snippets-block' );
-			wp_enqueue_style( 'csbch-shortcode-style', CSBCH_DIR_URL . 'build/shortcode.css', [], CSBCH_PLUGIN_VERSION );
+			wp_enqueue_style( 'csbch-shortcode-style', CSBCH_DIR_URL . 'build/shortcode.css', [], $shortcode_ver );
 		}
 
 		// Demo & Help dashboard React app. The submenu lives under the `bch_block` CPT, so it can be
@@ -50,11 +52,12 @@ class Enqueue {
 			}
 			$assets = include $asset_file;
 			$deps   = is_array( $assets ) && isset( $assets['dependencies'] ) ? $assets['dependencies'] : [];
+			$ver    = is_array( $assets ) && ! empty( $assets['version'] ) ? $assets['version'] : CSBCH_PLUGIN_VERSION;
 
-			wp_enqueue_script( 'csbch-admin-script', CSBCH_DIR_URL . 'build/admin-dashboard.js', array_merge( $deps, [ 'wp-util' ] ), CSBCH_PLUGIN_VERSION, true );
+			wp_enqueue_script( 'csbch-admin-script', CSBCH_DIR_URL . 'build/admin-dashboard.js', array_merge( $deps, [ 'wp-util' ] ), $ver, true );
 			wp_set_script_translations( 'csbch-admin-script', 'code-snippets-block' );
 
-			wp_enqueue_style( 'csbch-admin-style', CSBCH_DIR_URL . 'build/admin-dashboard.css', [], CSBCH_PLUGIN_VERSION );
+			wp_enqueue_style( 'csbch-admin-style', CSBCH_DIR_URL . 'build/admin-dashboard.css', [], $ver );
 		}
 	}
 }

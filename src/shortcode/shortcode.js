@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import './shortcode.scss';
 
-window.copyBPlAdminShortcode = ( id ) => {
+window.csbchCopyShortcode = ( id ) => {
 	const input = document.querySelector(
 		'#bPlAdminShortcode-' + id + ' input'
 	);

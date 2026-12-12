@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T06:38:57+00:00\n"
+"POT-Creation-Date: 2026-12-12T09:08:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: code-snippets-block\n"
@@ -58,36 +58,36 @@ msgid "Copy To Clipboard"
 msgstr ""
 
 #. translators: %s: snippet title
-#: includes/rootPlugin/Duplicate.php:43
+#: includes/rootPlugin/Duplicate.php:47
 #, php-format
 msgid "Duplicate “%s”"
 msgstr ""
 
 #. translators: %s: snippet title
-#: includes/rootPlugin/Duplicate.php:43
+#: includes/rootPlugin/Duplicate.php:47
 #: build/blocks/code-highlight/index.js:1298
 msgid "Duplicate"
 msgstr ""
 
-#: includes/rootPlugin/Duplicate.php:77
+#: includes/rootPlugin/Duplicate.php:84
 msgid "This code snippet could not be found."
 msgstr ""
 
-#: includes/rootPlugin/Duplicate.php:82
+#: includes/rootPlugin/Duplicate.php:89
 msgid "You are not allowed to duplicate this code snippet."
 msgstr ""
 
 #. translators: %s: original snippet title
-#: includes/rootPlugin/Duplicate.php:90
+#: includes/rootPlugin/Duplicate.php:97
 #, php-format
 msgid "%s (Copy)"
 msgstr ""
 
-#: includes/rootPlugin/Duplicate.php:170
+#: includes/rootPlugin/Duplicate.php:177
 msgid "Code snippet duplicated as a draft."
 msgstr ""
 
-#: includes/rootPlugin/Duplicate.php:172
+#: includes/rootPlugin/Duplicate.php:179
 msgid "Edit the copy"
 msgstr ""
 
@@ -844,6 +844,14 @@ msgid "Code Analytics data stored by versions up to 1.1.8"
 msgstr ""
 
 #: build/admin-dashboard.js:375
+msgid "Want the Pro features too?"
+msgstr ""
+
+#: build/admin-dashboard.js:376
+msgid "Compare what this free plugin and the separate Pro plugin include."
+msgstr ""
+
+#: build/admin-dashboard.js:376
 #, js-format
 msgid "What %s Pro Adds"
 msgstr ""

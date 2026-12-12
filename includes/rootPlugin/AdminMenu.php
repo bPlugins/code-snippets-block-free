@@ -55,7 +55,6 @@ class AdminMenu {
 		<div id='bchDashboard' data-info='<?php echo esc_attr( wp_json_encode( [
 			'version'  => CSBCH_PLUGIN_VERSION,
 			'adminUrl' => admin_url(),
-			'assetUrl' => CSBCH_DIR_URL . 'assets/',
 			'settings' => Settings::dashboard_data(),
 		] ) ); ?>'></div>
 		<?php

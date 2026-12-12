@@ -13,7 +13,7 @@
 		"clean:cache": "rm -rf node_modules/.cache/babel-loader",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/code-snippets-block.pot --exclude=\"src,node_modules,tools\"",
+		"i18n-pot": "wp i18n make-pot . languages/code-snippets-block.pot --exclude=\"src,node_modules,tools,assets/image\"",
 		"i18n": "npm run i18n-pot",
 		"bundle": "npm run lint && npm run clean:cache && npm run build && npm run i18n"
 	},

@@ -9,6 +9,12 @@ $csbch_id = wp_unique_id( 'bhcCodeHighlight-' );
 // frontend view script via data-attributes; the code itself rides in the <pre>.
 $csbch_attributes = $attributes;
 unset( $csbch_attributes['code'] );
+
+// The output text is formatted text (bold, links …) that the view script prints as HTML,
+// so it is filtered here on every page view, also for snippets saved by older versions.
+if ( isset( $csbch_attributes['outputText'] ) ) {
+	$csbch_attributes['outputText'] = wp_kses_post( (string) $csbch_attributes['outputText'] );
+}
 ?>
 <div
     <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped by core. ?>

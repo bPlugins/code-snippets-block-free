@@ -251,14 +251,14 @@ export const dashboardInfo = ( info ) => {
 				type: 'update',
 				list: [
 					'Updated Dashboard for showcase blocks',
-					'Run Python (WASM) block and JSON Explorer block responsive issues fixed',
+					'(Pro) Run Python (WASM) block and JSON Explorer block responsive issues fixed',
 				],
 			},
 			{
 				version: '1.1.0 – 23 June, 2026',
 				type: 'update',
 				list: [
-					'Added new 16 blocks - Run Python (WASM), Code Screencast (Self-Typing), JSON Explorer, Regex Tester, Spotlight Code, Code Snapshot, API Try-It Console, Annotated Code, AI Code Explainer, Diagram as Code, Live Code Playground, Code Diff / Comparison, Multi-Tab Code Switcher, Terminal / Command Line, Remote Code Embed.',
+					'(Pro) Added new 16 blocks, now part of the separate Pro plugin - Run Python (WASM), Code Screencast (Self-Typing), JSON Explorer, Regex Tester, Spotlight Code, Code Snapshot, API Try-It Console, Annotated Code, AI Code Explainer, Diagram as Code, Live Code Playground, Code Diff / Comparison, Multi-Tab Code Switcher, Terminal / Command Line, Remote Code Embed.',
 					'Plugin title change and updated block title',
 					'Updated Dashboard for showcase blocks',
 					'performance issue fixed',

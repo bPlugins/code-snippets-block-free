@@ -6,7 +6,7 @@ Source code of the **Code Snippets Block** WordPress plugin. The plugin adds a s
 - Product page: https://bplugins.com/products/code-snippets-block/
 - License: GPLv3 or later
 
-The plugin on WordPress.org ships compiled JavaScript and CSS in `build/`. This repository holds their human-readable source and the build configuration, so you can read, build, change or fork it. Each WordPress.org release has a matching tag here. For example, version 1.1.9 is tag [`v1.1.9`](https://github.com/bPlugins/code-snippets-block-free/tree/v1.1.9).
+The plugin on WordPress.org ships compiled JavaScript and CSS in `build/`. This repository holds their human-readable source and the build configuration, so you can read, build, change or fork it.
 
 ## Where the compiled files come from
 
@@ -19,7 +19,7 @@ The plugin on WordPress.org ships compiled JavaScript and CSS in `build/`. This 
 
 `tools/` holds two build steps: `postcss-scope-bpl-editor.js` keeps the editor styles of the shared components scoped inside this block, and `regex-bracket-escape-plugin.js` writes lone `]`, `{` and `}` in regular expressions as `\]`, `\{` and `\}` (same meaning) so `wp i18n make-pot` can parse the bundles and extract every string.
 
-The source also imports **bpl-tools**, the bPlugins component library. It provides the block controls and the dashboard's Header, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages. It is GPL-2.0-or-later and compiled into `build/`. This release uses tag [`v2.3.0`](https://github.com/bPlugins/bpl-tools/tree/v2.3.0).
+The source also imports **bpl-tools**, the bPlugins component library. It provides the block controls and the dashboard's Header, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages. It is GPL-2.0-or-later and compiled into `build/`. Source: [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools).
 
 Libraries that are not compiled ship unmodified in `assets/js/`:
 
@@ -33,11 +33,11 @@ Requirements: Node.js 18 or newer, and a WordPress install to put the folders in
 ```bash
 cd wp-content/plugins
 
-# This plugin, at the release you want
-git clone --branch v1.1.9 https://github.com/bPlugins/code-snippets-block-free.git code-snippets-block
+# This plugin
+git clone https://github.com/bPlugins/code-snippets-block-free.git code-snippets-block
 
 # bpl-tools must sit next to it, in wp-content/plugins/bpl-tools
-git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git
+git clone https://github.com/bPlugins/bpl-tools.git
 
 cd code-snippets-block
 npm install
@@ -64,7 +64,7 @@ The build runs on [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/
 The WordPress.org release contains only what the plugin needs to run:
 
 ```
-assets/            highlight.js and line-number scripts, images
+assets/js/         highlight.js and line-number scripts
 build/             compiled block, dashboard and shortcode files
 includes/          PHP classes
 languages/         translation template
@@ -73,7 +73,7 @@ readme.txt
 uninstall.php
 ```
 
-`.distignore` lists everything that stays out of the release: `src/`, `tools/`, `node_modules/`, the npm and webpack config files, and source maps.
+`.distignore` lists everything that stays out of the release: `src/`, `tools/`, `assets/image/` (build input only; the build copies the images into `build/images/`), `node_modules/`, the npm and webpack config files, and source maps.
 
 ## External services
 

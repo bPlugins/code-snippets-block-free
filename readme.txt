@@ -162,27 +162,12 @@ You can post your questions on the [support forum](https://wordpress.org/support
 
 == Source Code ==
 
-The JavaScript and CSS in `build/` are compiled. Their human-readable source code, with the build configuration, is in a public GitHub repository, where you can read it, build it, fork it, report bugs and contribute:
+The JavaScript and CSS in the `build/` folder are compiled. The non-minified source code is public on GitHub, where you can report bugs and contribute:
 
-**Source code:** [https://github.com/bPlugins/code-snippets-block-free](https://github.com/bPlugins/code-snippets-block-free). This release is tag [`v1.1.9`](https://github.com/bPlugins/code-snippets-block-free/tree/v1.1.9).
+* **Plugin source:** [github.com/bPlugins/code-snippets-block-free](https://github.com/bPlugins/code-snippets-block-free)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
 
-What each compiled file is built from (paths in the repository):
-
-* `build/blocks/code-highlight/` (`index.js`, `view.js`, `index.css`, `view.css`) – from `src/blocks/code-highlight/`, the Code Snippets block (`bch/code-highlight`), editor and front end
-* `build/admin-dashboard.js` and `build/admin-dashboard.css` – from `src/Admin/` and `src/Components/`, the Code Snippets → Demo & Help dashboard
-* `build/shortcode.js` and `build/shortcode.css` – from `src/shortcode/`, the shortcode copy helper on the Code Snippets list
-* `tools/` – two build steps: one keeps the editor styles of the shared components inside this block, the other writes lone brackets in regular expressions as `\]`, `\{` and `\}` (same meaning) so `wp i18n make-pot` can read the bundles
-
-The source also imports the bPlugins component library **bpl-tools** (block controls and the dashboard's Header, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages): [bpl-tools on GitHub](https://github.com/bPlugins/bpl-tools), tag [`v2.3.0`](https://github.com/bPlugins/bpl-tools/tree/v2.3.0), GPL-2.0-or-later. It is compiled into `build/`.
-
-To build it:
-
-1. Install Node.js 18 or newer.
-2. Clone this plugin's source into `wp-content/plugins/`: `git clone --branch v1.1.9 https://github.com/bPlugins/code-snippets-block-free.git code-snippets-block`
-3. Put bpl-tools next to this plugin's folder (both in `wp-content/plugins/`): `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git`
-4. In this plugin's folder run `npm install`, `npm run clean:cache` and `npm run build`.
-
-bpl-tools needs no `npm install` of its own: `webpack.config.js` points immer and React Router at this plugin's copies, so the build uses one version of each. The build runs on @wordpress/scripts (webpack); see `package.json`, `webpack.config.js` and `babel.config.js`.
+To build: put `bpl-tools` next to this plugin's folder in `wp-content/plugins/`, then run `npm install` and `npm run build` (uses `@wordpress/scripts`).
 
 == External Services ==
 
@@ -226,7 +211,7 @@ Code Snippets Block bundles the libraries below.
 
 = Images =
 
-* **Files:** `assets/image/` (plugin icon, `code-preview.svg` and 12 theme screenshots in `demos/`) and `build/images/` (the icon, the 12 theme previews and the dashboard's support image from bpl-tools, copied in by the build)
+* **Files:** `build/images/` – the plugin icon, the 12 theme previews of the Demos page and the dashboard's support image from bpl-tools. The build copies them from the source repository (`assets/image/` and bpl-tools); `code-preview.svg` is inlined in `build/admin-dashboard.js`
 * **Author:** bPlugins; no third-party images, icons or fonts are bundled
 * **License:** GPLv3 or later, the plugin's own licence
 
@@ -246,6 +231,7 @@ Code Snippets Block bundles the libraries below.
 * Update: The block is now named "Code Snippets" (WordPress has its own "Code" block) and is listed in its own "Code Snippets" category. Existing blocks are unchanged.
 * Security: A password-protected snippet is shown by the shortcode only after its password is entered.
 * Security: Style values saved in a block are cleaned before they are printed.
+* Security: The block's output text is filtered with wp_kses_post() before it is printed (formatting and links are kept), and a snippet that contains its own shortcode is printed only once.
 * Removed: Code Analytics, the sale page and the promo banner.
 * Update: highlight.js 11.12.0 and highlightjs-line-numbers.js 2.9.1.
 * Update: The full source code is in a public GitHub repository, and the bpl-tools library is linked at the exact version used (see "Source Code").
@@ -281,10 +267,10 @@ Code Snippets Block bundles the libraries below.
 
 = 1.1.2 - 29 June, 2026 =
 * Updated Dashboard for showcase blocks
-* Run Python (WASM) block and JSON Explorer block responsive issues fixed
+* (Pro) Run Python (WASM) block and JSON Explorer block responsive issues fixed
 
 = 1.1.0 - 23 June, 2026 =
-* Added new 16 blocks - Run Python (WASM), Code Screencast (Self-Typing), JSON Explorer, Regex Tester, Spotlight Code, Code Snapshot, API Try-It Console, Annotated Code, AI Code Explainer, Diagram as Code, Live Code Playground, Code Diff / Comparison, Multi-Tab Code Switcher, Terminal / Command Line, Remote Code Embed.
+* (Pro) Added new 16 blocks, now part of the separate Pro plugin - Run Python (WASM), Code Screencast (Self-Typing), JSON Explorer, Regex Tester, Spotlight Code, Code Snapshot, API Try-It Console, Annotated Code, AI Code Explainer, Diagram as Code, Live Code Playground, Code Diff / Comparison, Multi-Tab Code Switcher, Terminal / Command Line, Remote Code Embed.
 * Plugin title change and updated block title
 * Updated Dashboard for showcase blocks
 * performance issue fixed

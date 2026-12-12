@@ -102,7 +102,7 @@ function csbch_is_pro_being_activated() {
 // and lets Pro run: nothing below is loaded.
 if ( ! defined( 'CSBCH_DIR_PATH' ) && ! function_exists( 'csb_fs' ) && ! csbch_is_pro_plugin_active() && ! csbch_is_pro_being_activated() ) {
 	// Constant
-	define( 'CSBCH_PLUGIN_VERSION', defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? time() : '1.1.9' );
+	define( 'CSBCH_PLUGIN_VERSION', '1.1.9' );
 	define( 'CSBCH_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
 	define( 'CSBCH_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'CSBCH_DIR_PATH', plugin_dir_path( __FILE__ ) );
