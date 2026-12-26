@@ -1,6 +1,5 @@
 import { __ } from '@wordpress/i18n';
 import blocks from './blocks';
-import { gsIcons } from '../Components/GettingStartedTabs';
 import images from '../../../assets/image/code-preview.svg';
 import logo from '../../../assets/image/icon-128x128.png';
 
@@ -36,9 +35,22 @@ import {
 	jsonViewerIcon,
 	regexIcon,
 	spotlightIcon,
+	shortcodeTabIcon,
+	gutenbergTabIcon,
+	elementorTabIcon,
+	themeTabIcon,
 } from './icons';
 
 const slug = 'code-snippets-block';
+
+const themeNames = [
+	__( 'Solid', 'code-snippets-block' ),
+	__( 'Dark', 'code-snippets-block' ),
+	__( 'Tomorrow', 'code-snippets-block' ),
+	__( 'Solarized Light', 'code-snippets-block' ),
+	__( 'Twilight', 'code-snippets-block' ),
+	__( 'Porple', 'code-snippets-block' ),
+];
 
 export const dashboardInfo = ( info ) => {
 	const { version, adminUrl, settings = {} } = info;
@@ -54,129 +66,14 @@ export const dashboardInfo = ( info ) => {
 		name: 'Code Snippets Block',
 		displayName:
 			'Code Snippets Block - Embed Code with One-Click Copy Feature',
-		description:
-			'The Code Snippets block makes it easy to copy code and restyle it with different themes — presenting code in a clean, beautiful, readable way.',
+		description: __(
+			'Show beautifully highlighted, copy-ready code across your posts and pages — no configuration required.',
+			'code-snippets-block'
+		),
 		slug,
 		version,
 		settings,
 		displayOurPlugins: true,
-		tagline:
-			'Show beautifully highlighted, copy-ready code across your posts and pages — no configuration required.',
-		layoutsLabel: 'Themes',
-		layouts: [
-			'Default',
-			'Dark',
-			'Tomorrow',
-			'SolarizedLight',
-			'Twilight',
-			'Porple',
-		],
-		gettingStartedTabs: [
-			{
-				key: 'shortcode',
-				label: 'ShortCode',
-				icon: gsIcons.shortcode,
-				steps: [
-					{
-						num: 1,
-						title: 'Create a Code Snippet',
-						body: 'Go to <code>Code Snippets &rarr; Add New</code>, build your snippet with the Code block, and publish.',
-						link: {
-							url: newSnippetUrl,
-							label: 'Add New Snippet',
-						},
-					},
-					{
-						num: 2,
-						title: 'Copy the Shortcode',
-						body: 'From the Code Snippets list, copy the <code>[csb_code id="…"]</code> shortcode for your snippet.',
-						link: {
-							url: 'edit.php?post_type=bch_block',
-							label: 'View All Snippets',
-						},
-					},
-					{
-						num: 3,
-						title: 'Paste It Anywhere',
-						body: 'Drop the shortcode into any post, page, widget area, or theme template to render your highlighted code.',
-					},
-				],
-			},
-			{
-				key: 'gutenberg',
-				label: 'Gutenberg',
-				icon: gsIcons.gutenberg,
-				steps: [
-					{
-						num: 1,
-						title: 'Open the Block Editor',
-						body: 'Edit any post or page where you want your code snippet to appear.',
-					},
-					{
-						num: 2,
-						title: 'Insert the Block',
-						body: 'Click <strong>+</strong> (Add block), search for <code>Code Snippets</code>, and insert it.',
-					},
-					{
-						num: 3,
-						title: 'Configure Inline',
-						body: 'Paste your code, pick a theme, and tune options from the sidebar — every change previews live.',
-					},
-				],
-			},
-			{
-				key: 'elementor',
-				label: 'Elementor',
-				icon: gsIcons.elementor,
-				steps: [
-					{
-						num: 1,
-						title: 'Create a Code Snippet first',
-						body: 'Build the snippet as a ShortCode entry — it carries the design across editors.',
-						link: {
-							url: newSnippetUrl,
-							label: 'Add New Snippet',
-						},
-					},
-					{
-						num: 2,
-						title: 'Open the Elementor Editor',
-						body: 'Edit any page in Elementor where you want the code snippet.',
-					},
-					{
-						num: 3,
-						title: 'Use the ShortCode Widget',
-						body: 'Drop Elementor\'s ShortCode widget into a section and paste <code>[csb_code id="X"]</code> — your snippet renders instantly.',
-					},
-				],
-			},
-			{
-				key: 'theme',
-				label: 'Theme / PHP',
-				icon: gsIcons.theme,
-				steps: [
-					{
-						num: 1,
-						title: 'Build the Snippet',
-						body: 'Create the ShortCode entry as usual, then copy its ID.',
-						link: {
-							url: 'edit.php?post_type=bch_block',
-							label: 'Manage Snippets',
-						},
-					},
-					{
-						num: 2,
-						title: 'Drop into a Template File',
-						body: 'In any theme template, call <code>echo do_shortcode(\'[csb_code id="123"]\');</code> where you want the code.',
-					},
-					{
-						num: 3,
-						title: 'Style if Needed',
-						body: 'Wrap the call in your own container to control width, spacing, or background per template.',
-					},
-				],
-			},
-		],
 		media: {
 			logo,
 			thumbnail: images,
@@ -184,7 +81,6 @@ export const dashboardInfo = ( info ) => {
 		pages: {
 			org: `https://wordpress.org/plugins/${ slug }/`,
 			landing: `https://bplugins.com/products/${ slug }/`,
-			docs: 'https://bplugins.com/docs/',
 			pricing: `https://bplugins.com/products/${ slug }/pricing`,
 		},
 		freemius: {
@@ -193,38 +89,53 @@ export const dashboardInfo = ( info ) => {
 		},
 		changelogs: [
 			{
+				version: '1.1.10 – 26 December, 2026',
+				type: 'update',
+				list: [
+					'<strong>Security:</strong> Output text typed as code could run a script on the page (stored XSS, Contributor role and above). It is now printed as filtered HTML.',
+					'<strong>Security:</strong> Colors, sizes and shadows saved in a block can no longer load a file from another site or change the whole page.',
+					'<strong>Security:</strong> The REST API lists code snippets only to users who can edit posts.',
+					'<strong>Fixed:</strong> The Demo & Help pages are no longer blank on WordPress versions such as 6.5.',
+					'<strong>Fixed:</strong> Code keeps its indentation on the page and when it is copied.',
+					'<strong>Fixed:</strong> Opening a post with the block no longer marks it as changed.',
+					"<strong>Fixed:</strong> The block's code colors apply only inside the block.",
+					'<strong>Update:</strong> New dashboard layout: the Blocks and Demos pages list the blocks and demos of the separate Pro plugin under their own heading.',
+					'<strong>Update:</strong> The dashboard texts can be translated.',
+				],
+			},
+			{
 				version: '1.1.9 – 12 December, 2026',
 				type: 'update',
 				list: [
-					'Update: The plugin now contains only its free features; Pro-only themes, settings and blocks were removed. Existing blocks keep working and fall back to a free theme.',
-					'Update: Demo screenshots ship with the plugin. The Blocks page lists the blocks of the separate Pro plugin with a link, without switches.',
-					'New: Settings page with "Load Google Fonts", off by default on every site. Until an administrator turns it on, nothing is loaded from Google and the block uses the theme\'s font.',
-					'Update: Buy buttons open the checkout in a new tab; no checkout script is loaded.',
-					'Removed: Code Analytics, the license screen and the sale banner.',
-					'Removed: The usage-data opt-in. The plugin sends no usage data.',
-					'Fixed: Plugin header declares Requires PHP 7.4.',
+					'<strong>Update:</strong> The plugin now contains only its free features; Pro-only themes, settings and blocks were removed. Existing blocks keep working and fall back to a free theme.',
+					'<strong>Update:</strong> Demo screenshots ship with the plugin. The Blocks page lists the blocks of the separate Pro plugin with a link, without switches.',
+					'<strong>New:</strong> Settings page with "Load Google Fonts", off by default on every site. Until an administrator turns it on, nothing is loaded from Google and the block uses the theme\'s font.',
+					'<strong>Update:</strong> Buy buttons open the checkout in a new tab; no checkout script is loaded.',
+					'<strong>Removed:</strong> Code Analytics, the license screen and the sale banner.',
+					'<strong>Removed:</strong> The usage-data opt-in. The plugin sends no usage data.',
+					'<strong>Fixed:</strong> Plugin header declares Requires PHP 7.4.',
 				],
 			},
 			{
 				version: '1.1.8 – 2 December, 2026',
 				type: 'new',
 				list: [
-					'Added: A seasonal sale page in the admin menu (removed in 1.1.9).',
+					'<strong>Added:</strong> A seasonal sale page in the admin menu (removed in 1.1.9).',
 				],
 			},
 			{
 				version: '1.1.7 – 17 November, 2026',
 				type: 'new',
 				list: [
-					'Added: A sale banner on the plugin dashboard (removed in 1.1.9).',
+					'<strong>Added:</strong> A sale banner on the plugin dashboard (removed in 1.1.9).',
 				],
 			},
 			{
 				version: '1.1.6 – 15 November, 2026',
 				type: 'new',
 				list: [
-					'New: Duplicate action for code snippets – a draft copy with all settings in one click.',
-					'New: Copy statistics for code snippets (removed in 1.1.9).',
+					'<strong>New:</strong> Duplicate action for code snippets – a draft copy with all settings in one click.',
+					'<strong>New:</strong> Copy statistics for code snippets (removed in 1.1.9).',
 				],
 			},
 			{
@@ -293,19 +204,233 @@ export const dashboardInfo = ( info ) => {
 				list: [ 'Initial Release' ],
 			},
 		],
-		proFeatures: [
-			'Customizable Copy Button Position & Padding.',
-			'Premium Header Section (Header Three & Four).',
-			'Includes 6 Exclusive Premium Themes.',
-			'Adjust Header Padding and Background Color to Match Your Website.',
-			'Easily customize the code block background color to match your theme.',
-			'Added 16 Pro Blocks for smarter, interactive coding experiences.',
-			'Code Analytics: see which snippets readers view and copy, with copy rate, languages, devices and problem snippets.',
-			'Analytics CSV export and GA4 / Google Tag Manager copy events.',
-		],
 		startButton: {
-			label: 'Start Now',
+			label: __( 'Get Started', 'code-snippets-block' ),
 			url: newSnippetUrl,
+		},
+	};
+};
+
+/** This plugin's own wording on the shared Feature Comparison page. */
+export const featureCompareInfo = {
+	ctaBanner: {
+		title: __(
+			'Get more with Code Snippets Block Pro',
+			'code-snippets-block'
+		),
+	},
+};
+
+/**
+ * Props of the Welcome page only.
+ *
+ * @param {string} adminUrl admin_url() from PHP.
+ * @return {Object} Welcome props.
+ */
+export const welcomeInfo = ( adminUrl = '' ) => {
+	const newSnippetUrl = `${ adminUrl }post-new.php?post_type=bch_block`;
+	const snippetsUrl = `${ adminUrl }edit.php?post_type=bch_block`;
+
+	return {
+		// The six themes of this plugin.
+		keywordsLabel: __( 'Themes', 'code-snippets-block' ),
+		keywords: themeNames,
+		changelogsLimit: 6,
+		changelogsReadMoreLabel: __(
+			'View More Changelogs',
+			'code-snippets-block'
+		),
+		gettingStarted: {
+			tabs: [
+				{
+					key: 'shortcode',
+					label: __( 'ShortCode', 'code-snippets-block' ),
+					icon: shortcodeTabIcon,
+					steps: [
+						{
+							num: 1,
+							title: __(
+								'Create a Code Snippet',
+								'code-snippets-block'
+							),
+							body: __(
+								'Go to <code>Code Snippets &rarr; Add New</code>, build your snippet with the Code block, and publish.',
+								'code-snippets-block'
+							),
+							link: {
+								url: newSnippetUrl,
+								label: __(
+									'Add New Snippet',
+									'code-snippets-block'
+								),
+							},
+						},
+						{
+							num: 2,
+							title: __(
+								'Copy the Shortcode',
+								'code-snippets-block'
+							),
+							body: __(
+								'From the Code Snippets list, copy the <code>[csb_code id="…"]</code> shortcode for your snippet.',
+								'code-snippets-block'
+							),
+							link: {
+								url: snippetsUrl,
+								label: __(
+									'View All Snippets',
+									'code-snippets-block'
+								),
+							},
+						},
+						{
+							num: 3,
+							title: __(
+								'Paste It Anywhere',
+								'code-snippets-block'
+							),
+							body: __(
+								'Drop the shortcode into any post, page, widget area, or theme template to render your highlighted code.',
+								'code-snippets-block'
+							),
+						},
+					],
+				},
+				{
+					key: 'gutenberg',
+					label: __( 'Gutenberg', 'code-snippets-block' ),
+					icon: gutenbergTabIcon,
+					steps: [
+						{
+							num: 1,
+							title: __(
+								'Open the Block Editor',
+								'code-snippets-block'
+							),
+							body: __(
+								'Edit any post or page where you want your code snippet to appear.',
+								'code-snippets-block'
+							),
+						},
+						{
+							num: 2,
+							title: __(
+								'Insert the Block',
+								'code-snippets-block'
+							),
+							body: __(
+								'Click <strong>+</strong> (Add block), search for <code>Code Snippets</code>, and insert it.',
+								'code-snippets-block'
+							),
+						},
+						{
+							num: 3,
+							title: __(
+								'Configure Inline',
+								'code-snippets-block'
+							),
+							body: __(
+								'Paste your code, pick a theme, and tune options from the sidebar — every change previews live.',
+								'code-snippets-block'
+							),
+						},
+					],
+				},
+				{
+					key: 'elementor',
+					label: __( 'Elementor', 'code-snippets-block' ),
+					icon: elementorTabIcon,
+					steps: [
+						{
+							num: 1,
+							title: __(
+								'Create a Code Snippet first',
+								'code-snippets-block'
+							),
+							body: __(
+								'Build the snippet as a ShortCode entry — it carries the design across editors.',
+								'code-snippets-block'
+							),
+							link: {
+								url: newSnippetUrl,
+								label: __(
+									'Add New Snippet',
+									'code-snippets-block'
+								),
+							},
+						},
+						{
+							num: 2,
+							title: __(
+								'Open the Elementor Editor',
+								'code-snippets-block'
+							),
+							body: __(
+								'Edit any page in Elementor where you want the code snippet.',
+								'code-snippets-block'
+							),
+						},
+						{
+							num: 3,
+							title: __(
+								'Use the ShortCode Widget',
+								'code-snippets-block'
+							),
+							body: __(
+								'Drop Elementor\'s ShortCode widget into a section and paste <code>[csb_code id="X"]</code> — your snippet renders instantly.',
+								'code-snippets-block'
+							),
+						},
+					],
+				},
+				{
+					key: 'theme',
+					label: __( 'Theme / PHP', 'code-snippets-block' ),
+					icon: themeTabIcon,
+					steps: [
+						{
+							num: 1,
+							title: __(
+								'Build the Snippet',
+								'code-snippets-block'
+							),
+							body: __(
+								'Create the ShortCode entry as usual, then copy its ID.',
+								'code-snippets-block'
+							),
+							link: {
+								url: snippetsUrl,
+								label: __(
+									'Manage Snippets',
+									'code-snippets-block'
+								),
+							},
+						},
+						{
+							num: 2,
+							title: __(
+								'Drop into a Template File',
+								'code-snippets-block'
+							),
+							body: __(
+								'In any theme template, call <code>echo do_shortcode(\'[csb_code id="123"]\');</code> where you want the code.',
+								'code-snippets-block'
+							),
+						},
+						{
+							num: 3,
+							title: __(
+								'Style if Needed',
+								'code-snippets-block'
+							),
+							body: __(
+								'Wrap the call in your own container to control width, spacing, or background per template.',
+								'code-snippets-block'
+							),
+						},
+					],
+				},
+			],
 		},
 	};
 };
@@ -348,31 +473,37 @@ export const demoInfo = {
 				},
 				{
 					title: 'White (Pro)',
+					pro: true,
 					type: 'image',
 					url: theme7,
 				},
 				{
 					title: 'Github (Pro)',
+					pro: true,
 					type: 'image',
 					url: theme8,
 				},
 				{
 					title: 'Gradient Light (Pro)',
+					pro: true,
 					type: 'image',
 					url: theme9,
 				},
 				{
 					title: 'Vs Code-Dark (Pro)',
+					pro: true,
 					type: 'image',
 					url: theme10,
 				},
 				{
 					title: 'Codepen Embed (Pro)',
+					pro: true,
 					type: 'image',
 					url: theme11,
 				},
 				{
 					title: 'Far (Pro)',
+					pro: true,
 					type: 'image',
 					url: theme12,
 				},
@@ -384,6 +515,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Multi-Tab Code Switcher (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-multi-tab-code-switcher/',
 				},
@@ -395,6 +527,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Terminal / Command Line (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-terminal-command-line/',
 				},
@@ -406,6 +539,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Remote Code Embed (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-remote-code-embed/',
 				},
@@ -417,6 +551,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Code Walkthrough / Steps (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-code-walkthrough-steps/',
 				},
@@ -428,6 +563,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Code Diff / Comparison (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-code-diff-comparison/',
 				},
@@ -439,6 +575,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Live Code Playground (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-live-code-playground/',
 				},
@@ -450,6 +587,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Diagram as Code (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-diagram-as-code/',
 				},
@@ -461,6 +599,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Code Snapshot (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-code-snapshot/',
 				},
@@ -472,6 +611,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'API Try-It Console (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-api-try-it-console/',
 				},
@@ -483,6 +623,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Annotated Code (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-annotated-code/',
 				},
@@ -494,6 +635,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'AI Code Explainer (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-ai-code-explainer/',
 				},
@@ -505,6 +647,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Run Python (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-run-python/',
 				},
@@ -516,6 +659,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Code Screencast (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-code-screencast/',
 				},
@@ -527,6 +671,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'JSON Explorer (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-json-explorer/',
 				},
@@ -538,6 +683,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Regex Tester (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-regex-tester/',
 				},
@@ -549,6 +695,7 @@ export const demoInfo = {
 			children: [
 				{
 					title: 'Spotlight Code (Pro)',
+					pro: true,
 					type: 'iframe',
 					url: 'https://bblockswp.com/demo/code-snippets-block-spotlight-code/',
 				},
@@ -562,11 +709,37 @@ export const pricingInfo = {
 	planId: 40827,
 	licenses: [ 1, 3, null ],
 	button: {
-		label: 'Buy Now ➜',
+		label: __( 'Buy Now ➜', 'code-snippets-block' ),
 	},
 	featured: {
 		selected: 3,
 	},
+	// Every plan is a one-time payment, so the texts say nothing about renewals or prorating.
+	hero: {
+		description: __(
+			'Same features on every plan, one-time payment. Just choose how many sites you need.',
+			'code-snippets-block'
+		),
+	},
+	faqs: [
+		{
+			q: __(
+				'Will I receive updates if I purchase a lifetime license?',
+				'code-snippets-block'
+			),
+			a: __(
+				'Yes, a lifetime license includes lifetime updates and never expires.',
+				'code-snippets-block'
+			),
+		},
+		{
+			q: __( 'Do you offer refunds?', 'code-snippets-block' ),
+			a: __(
+				'Yes. Every plan has a 14-day money-back guarantee.',
+				'code-snippets-block'
+			),
+		},
+	],
 };
 
 /**
@@ -648,7 +821,7 @@ export const ourPluginSlugs = [
  */
 export const settingsInfo = ( { settings = {} } ) => ( {
 	deleteDataOnUninstall: !! settings.deleteData,
-	uninstallNonce: settings.nonce || '',
+	uninstallNonce: settings.uninstallNonce || '',
 	ajaxAction: settings.uninstallAction || '',
 	cleanupItems: [
 		__(

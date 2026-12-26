@@ -1,8 +1,9 @@
-// Plugin-owned copy of bpl-tools/Admin/Demos (v2.0.1), so the free plugin's
-// build carries no isPremium prop. The only change: that unused prop is gone.
-// The markup and the stylesheet are the same as in bpl-tools.
 /**
- * Demos Component
+ * Demos page: the plugin's own copy of bpl-tools/Admin/Demos.
+ *
+ * Demos marked `pro: true` in demoInfo show the separate Code Snippets Block
+ * Pro plugin. They come after this plugin's own demos, under a heading that
+ * says so. Markup and stylesheet are otherwise the same as in bpl-tools.
  *
  * @param {Object} props          Component props.
  * @param {string} props.name     Plugin name shown in the page heading.
@@ -72,6 +73,7 @@ const Demos = ( { name, demoInfo } ) => {
 				category: demo.title,
 				categoryIcon: demo.icon,
 				accent,
+				pro: !! ( cardData.pro || demo.pro ),
 				_searchTarget: `${ cardData.title.toLowerCase() } ${ demo.title.toLowerCase() }`,
 			} );
 
@@ -161,6 +163,48 @@ const Demos = ( { name, demoInfo } ) => {
 			count
 		);
 	} )();
+
+	const freeCards = filtered.filter( ( card ) => ! card.pro );
+	const proCards = filtered.filter( ( card ) => card.pro );
+
+	const renderGrid = ( cards ) => (
+		<div className="grid">
+			{ cards.map( ( card, i ) => (
+				<a
+					key={ `${ card.title }-${ i }` }
+					className="card"
+					style={
+						card.accent ? { '--accent': card.accent } : undefined
+					}
+					href={ card.url }
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{ card.categoryIcon && (
+						<div className="cardIcon">
+							{ 'string' === typeof card.categoryIcon ? (
+								<span
+									dangerouslySetInnerHTML={ {
+										__html: sanitizeSVG(
+											card.categoryIcon
+										),
+									} }
+								/>
+							) : (
+								card.categoryIcon
+							) }
+						</div>
+					) }
+					<span className="cardCat">{ card.category }</span>
+					<h3 className="cardTitle">{ card.title }</h3>
+					<span className="cardAction">
+						{ __( 'Open demo', 'code-snippets-block' ) }
+						{ externalIcon }
+					</span>
+				</a>
+			) ) }
+		</div>
+	);
 
 	return (
 		<div className="bPlDashboardDemos">
@@ -254,44 +298,27 @@ const Demos = ( { name, demoInfo } ) => {
 					</p>
 				</div>
 			) : (
-				<div className="grid">
-					{ filtered.map( ( card, i ) => (
-						<a
-							key={ `${ card.title }-${ i }` }
-							className="card"
-							style={
-								card.accent
-									? { '--accent': card.accent }
-									: undefined
-							}
-							href={ card.url }
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{ card.categoryIcon && (
-								<div className="cardIcon">
-									{ 'string' === typeof card.categoryIcon ? (
-										<span
-											dangerouslySetInnerHTML={ {
-												__html: sanitizeSVG(
-													card.categoryIcon
-												),
-											} }
-										/>
-									) : (
-										card.categoryIcon
-									) }
-								</div>
-							) }
-							<span className="cardCat">{ card.category }</span>
-							<h3 className="cardTitle">{ card.title }</h3>
-							<span className="cardAction">
-								{ __( 'Open demo', 'code-snippets-block' ) }
-								{ externalIcon }
-							</span>
-						</a>
-					) ) }
-				</div>
+				<>
+					{ freeCards.length > 0 && renderGrid( freeCards ) }
+
+					{ proCards.length > 0 && (
+						<section className="csbchDemosPro">
+							<h2>
+								{ __(
+									'Demos of Code Snippets Block Pro',
+									'code-snippets-block'
+								) }
+							</h2>
+							<p>
+								{ __(
+									'These demos show themes and blocks of Code Snippets Block Pro, a separate plugin. They are not included in this plugin.',
+									'code-snippets-block'
+								) }
+							</p>
+							{ renderGrid( proCards ) }
+						</section>
+					) }
+				</>
 			) }
 		</div>
 	);

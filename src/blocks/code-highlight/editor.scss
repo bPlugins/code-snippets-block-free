@@ -1,11 +1,4 @@
-$primaryColor: #4527a4;
-
-// Custom
-.bdbNowEditing {
-	outline: 2px solid $primaryColor;
-}
-
-.pChTabPanel {
+.csbchTabPanel {
 	.components-panel__row {
 		gap: 20px;
 
@@ -30,45 +23,18 @@ $primaryColor: #4527a4;
 	}
 }
 
-h2.bchEmptyNotice {
-	font-size: 25px !important;
-	font-weight: 500 !important;
-	color: #fff;
-	margin: 0;
-	padding: 23px;
-	background: #4527a4;
-	text-align: center;
-
-}
-
+// The line-number plugin adds these rules to the page, but not to the editor's iframe, where the
+// numbers were missing.
 .wp-block-bch-code-highlight {
-	.clipBtnWrapper {
-		text-align: center;
-		margin-bottom: 30px;
-		box-shadow: 0px !important;
+	.hljs-ln {
+		border-collapse: collapse;
 
-		p {
-			font-size: 16px;
-			font-weight: 500;
+		td {
+			padding: 0;
 		}
+	}
 
-		button {
-			border: none;
-			background: rgb(69, 39, 164);
-			color: rgb(255, 255, 255);
-			width: 100%;
-			display: flex;
-			justify-content: center;
-			font-size: 15px;
-			padding: 10px;
-			border-radius: 5px;
-			cursor: pointer;
-			transition: 0.3s;
-
-			&:hover {
-				background: rgb(69, 39, 164);
-				color: rgb(255, 255, 255);
-			}
-		}
+	.hljs-ln-n::before {
+		content: attr(data-line-number);
 	}
 }

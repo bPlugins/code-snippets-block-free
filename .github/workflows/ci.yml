@@ -1,0 +1,59 @@
+# Checks every push and pull request with the WordPress Coding Standards
+# (.phpcs.xml) and Plugin Check, the tool WordPress.org uses for reviews.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpcs:
+    name: PHP_CodeSniffer (WordPress Coding Standards)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+          coverage: none
+
+      - name: Install WordPress Coding Standards
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction wp-coding-standards/wpcs:^3.1 phpcompatibility/phpcompatibility-wp:"^2.1"
+
+      - name: Run PHPCS
+        run: $(composer global config bin-dir --absolute --quiet)/phpcs
+
+  php-lint:
+    name: PHP 7.4 syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+      - run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Plugin Check runs on what is released: the repository without the files in
+      # .distignore, in a folder named like the plugin on WordPress.org.
+      - name: Make the release folder
+        run: |
+          mkdir -p release/code-snippets-block
+          rsync -a --exclude=release --exclude-from=.distignore ./ release/code-snippets-block/
+
+      - uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: ./release/code-snippets-block

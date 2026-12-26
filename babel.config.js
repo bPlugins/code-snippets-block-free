@@ -14,5 +14,7 @@ module.exports = {
 			'../bpl-tools/i18n/babel-plugin-text-domain',
 			{ domain: 'code-snippets-block' },
 		],
+		// Lets the build drop bpl-tools icons this plugin does not use (see the file for why).
+		'./tools/babel-plugin-pure-icons',
 	],
 };

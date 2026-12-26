@@ -6,20 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 class Enqueue {
 	function __construct() {
-		add_action( 'enqueue_block_assets', [ $this, 'enqueueBlockAssets' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
-	}
-
-	/**
-	 * Register the third-party libraries the blocks depend on (referenced as script/style
-	 * dependencies in block.json). Registered here — on both editor and front-end — so the handles
-	 * exist before core enqueues the block assets that depend on them.
-	 */
-	function enqueueBlockAssets() {
-		// Prefixed handles, so a library another plugin registers as "highlight" never replaces ours.
-		wp_register_script( 'csbch-highlight', CSBCH_ASSETS_DIR . 'js/highlight.min.js', [], CSBCH_HLJS_VERSION, true );
-		wp_register_script( 'csbch-highlight-go', CSBCH_ASSETS_DIR . 'js/highlightgo.js', [ 'csbch-highlight' ], CSBCH_HLJS_VERSION, true );
-		wp_register_script( 'csbch-highlight-line-numbers', CSBCH_ASSETS_DIR . 'js/highlightlinenumber.js', [ 'csbch-highlight' ], CSBCH_PLUGIN_VERSION, true );
 	}
 
 	function adminEnqueueScripts( $screen ) {
@@ -54,7 +41,9 @@ class Enqueue {
 			$deps   = is_array( $assets ) && isset( $assets['dependencies'] ) ? $assets['dependencies'] : [];
 			$ver    = is_array( $assets ) && ! empty( $assets['version'] ) ? $assets['version'] : CSBCH_PLUGIN_VERSION;
 
-			wp_enqueue_script( 'csbch-admin-script', CSBCH_DIR_URL . 'build/admin-dashboard.js', array_merge( $deps, [ 'wp-util' ] ), $ver, true );
+			// wp-core-data: the Welcome and Our Plugins pages read select( 'core' ). WordPress 7.2 loads it on
+			// every admin page, older versions (6.5 …) do not, and the page stayed blank there.
+			wp_enqueue_script( 'csbch-admin-script', CSBCH_DIR_URL . 'build/admin-dashboard.js', array_merge( $deps, [ 'wp-util', 'wp-core-data' ] ), $ver, true );
 			wp_set_script_translations( 'csbch-admin-script', 'code-snippets-block' );
 
 			wp_enqueue_style( 'csbch-admin-style', CSBCH_DIR_URL . 'build/admin-dashboard.css', [], $ver );

@@ -17,14 +17,14 @@ The plugin on WordPress.org ships compiled JavaScript and CSS in `build/`. This 
 | `build/admin-dashboard.js`, `admin-dashboard.css` | `src/Admin/`, `src/Components/` | The Code Snippets → Demo & Help dashboard |
 | `build/shortcode.js`, `shortcode.css` | `src/shortcode/` | The shortcode copy helper on the Code Snippets list |
 
-`tools/` holds two build steps: `postcss-scope-bpl-editor.js` keeps the editor styles of the shared components scoped inside this block, and `regex-bracket-escape-plugin.js` writes lone `]`, `{` and `}` in regular expressions as `\]`, `\{` and `\}` (same meaning) so `wp i18n make-pot` can parse the bundles and extract every string.
+`tools/` holds the build steps: `svg-lf-loader.js` gives inlined SVG files the same line endings on every system, `postcss-scope-hljs.js` limits the highlight.js themes to this block, `babel-plugin-pure-icons.js` lets the build drop shared icons this plugin does not use, `postcss-scope-bpl-editor.js` keeps the editor styles of the shared components scoped inside this block, and `regex-bracket-escape-plugin.js` writes lone `]`, `{` and `}` in regular expressions as `\]`, `\{` and `\}` (same meaning) so `wp i18n make-pot` can parse the bundles and extract every string.
 
-The source also imports **bpl-tools**, the bPlugins component library. It provides the block controls and the dashboard's Header, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages. It is GPL-2.0-or-later and compiled into `build/`. Source: [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools).
+The source also imports **bpl-tools**, the bPlugins component library. It provides the block controls and the dashboard's Header, Welcome, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages. It is GPL-2.0-or-later and compiled into `build/`. Source: [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools).
 
-Libraries that are not compiled ship unmodified in `assets/js/`:
+These libraries are compiled into `build/` from their npm packages, unmodified (see `src/blocks/code-highlight/utils/hljs.js`):
 
-- [highlight.js](https://github.com/highlightjs/highlight.js) 11.12.0 (BSD-3-Clause): `highlight.min.js` and the `go` grammar `highlightgo.js`
-- [highlightjs-line-numbers.js](https://github.com/wcoder/highlightjs-line-numbers.js) 2.9.1 (MIT): `highlightlinenumber.js`
+- [highlight.js](https://github.com/highlightjs/highlight.js) 11.12.0 (BSD-3-Clause): the core, the languages the block offers and three themes
+- [highlightjs-line-numbers.js](https://github.com/wcoder/highlightjs-line-numbers.js) 2.9.1 (MIT)
 
 ## Build
 
@@ -37,10 +37,10 @@ cd wp-content/plugins
 git clone https://github.com/bPlugins/code-snippets-block-free.git code-snippets-block
 
 # bpl-tools must sit next to it, in wp-content/plugins/bpl-tools
-git clone https://github.com/bPlugins/bpl-tools.git
+git clone --branch v3.1.2 https://github.com/bPlugins/bpl-tools.git
 
 cd code-snippets-block
-npm install
+npm ci
 npm run clean:cache
 npm run build
 ```
@@ -64,7 +64,6 @@ The build runs on [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/
 The WordPress.org release contains only what the plugin needs to run:
 
 ```
-assets/js/         highlight.js and line-number scripts
 build/             compiled block, dashboard and shortcode files
 includes/          PHP classes
 languages/         translation template

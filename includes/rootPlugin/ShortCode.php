@@ -44,6 +44,8 @@ class Shortcode {
 		$output   = '';
 		$registry = \WP_Block_Type_Registry::get_instance();
 
+		// Every block of the snippet is printed, not only the Code block, on purpose: saved snippets may
+		// hold headings, text or images too, and those would disappear from existing pages.
 		foreach ( $blocks as $block ) {
 			$name = isset( $block['blockName'] ) ? (string) $block['blockName'] : '';
 

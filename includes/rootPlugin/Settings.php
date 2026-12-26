@@ -32,6 +32,7 @@ class Settings {
 
 	const DELETE_OPTION    = 'csbch_delete_data';
 	const UNINSTALL_ACTION = 'csbch_save_uninstall_option';
+	const UNINSTALL_NONCE  = 'csbch_delete_data';
 
 	function __construct() {
 		add_action( 'wp_ajax_' . self::AJAX_ACTION, [ $this, 'save' ] );
@@ -73,6 +74,7 @@ class Settings {
 			'ajaxAction'      => self::AJAX_ACTION,
 			'deleteData'      => '1' === (string) get_option( self::DELETE_OPTION, '0' ),
 			'uninstallAction' => self::UNINSTALL_ACTION,
+			'uninstallNonce'  => wp_create_nonce( self::UNINSTALL_NONCE ),
 		];
 	}
 
@@ -102,7 +104,7 @@ class Settings {
 	 * @return void
 	 */
 	public function save_uninstall() {
-		check_ajax_referer( self::NONCE, 'nonce' );
+		check_ajax_referer( self::UNINSTALL_NONCE, 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( [ 'message' => __( 'You are not allowed to change this setting.', 'code-snippets-block' ) ], 403 );

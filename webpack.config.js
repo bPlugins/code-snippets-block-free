@@ -41,10 +41,14 @@ const minifyJs = new TerserPlugin( {
 } );
 
 /**
- * Adds tools/postcss-scope-bpl-editor.js after wp-scripts' own PostCSS plugins,
- * so bpl-tools' editor CSS cannot restyle WordPress's editor on every post.
+ * Adds tools/postcss-scope-bpl-editor.js after wp-scripts' own PostCSS plugins:
+ * it leaves out the bpl-tools rules this plugin does not use, and keeps the rest
+ * of bpl-tools' editor CSS from restyling WordPress's editor on every post.
  */
 const scopeBplEditorCss = require( './tools/postcss-scope-bpl-editor' );
+
+// Limits the imported highlight.js themes to this plugin's block (see the file for why).
+const scopeHljsCss = require( './tools/postcss-scope-hljs' );
 
 // Lets `wp i18n make-pot` read the bundles (see the file for why).
 const RegexBracketEscapePlugin = require( './tools/regex-bracket-escape-plugin' );
@@ -68,6 +72,7 @@ const withScopedCss = ( rules ) =>
 												...use.options.postcssOptions
 													.plugins,
 												scopeBplEditorCss(),
+												scopeHljsCss(),
 											],
 										},
 									},
@@ -136,6 +141,12 @@ module.exports = {
 		...defaultConfig.module,
 		rules: [
 			...withScopedCss( defaultConfig.module.rules ),
+			// Same build on Windows, Linux and macOS (see the file for why).
+			{
+				test: /\.svg$/,
+				enforce: 'pre',
+				loader: path.resolve( __dirname, 'tools/svg-lf-loader.js' ),
+			},
 			{
 				// bpl-tools has no "sideEffects" in its package.json, so webpack keeps
 				// every re-export of Components/index.js, even unused ones. That pulled

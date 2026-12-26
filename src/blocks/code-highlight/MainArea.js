@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import hljs from 'highlight.js';
-// Line numbers come from assets/js/highlightlinenumber.js, which block.json loads
-// with the block (handle "csbch-highlight-line-numbers") and which adds lineNumbersBlock to
-// the global hljs. A bundled copy of the same library ran before window.hljs
-// existed and only logged "highlight.js not detected!", so it is not imported.
+import { __ } from '@wordpress/i18n';
+import hljs from './utils/hljs';
 import { CopyDoneIcon, headerIcon } from './utils/icons';
 import { HeaderThemeChange, safeHeader, safeTheme } from './utils/options';
 
@@ -28,14 +25,15 @@ const MainArea = ( { attributes, codeContent } ) => {
 	const [ copied, setCopied ] = useState( false );
 
 	const showHeader = headerPart === true;
+	const copyLabel = copied
+		? __( 'Copied', 'code-snippets-block' )
+		: __( 'Copy', 'code-snippets-block' );
 
 	useEffect( () => {
 		if ( codeRef.current ) {
 			hljs.highlightElement( codeRef.current );
-			// `lineNumbersBlock` comes from the external highlightjs-line-numbers
-			// script attached to the global hljs; guard so a load-order/iframe
-			// hiccup can't crash the editor or the frontend render.
-			window.hljs?.lineNumbersBlock?.( codeRef.current );
+			// Added by the line-number plugin, see utils/hljs.js.
+			hljs.lineNumbersBlock?.( codeRef.current );
 
 			// Toggle line number visibility
 			const lineNumbersElements =
@@ -52,20 +50,8 @@ const MainArea = ( { attributes, codeContent } ) => {
 	}, [ code ] );
 
 	function handleCopy() {
-		if ( ! codeRef.current ) {
-			return;
-		}
-
-		// Remove line numbers text
-		const clonedNode = codeRef.current.cloneNode( true );
-		clonedNode
-			.querySelectorAll( '.hljs-ln-n' )
-			.forEach( ( n ) => n.remove() );
-
-		const text = clonedNode.innerText
-			.replace( /\t/g, ' ' )
-			.replace( / {2,}/g, ' ' )
-			.trim();
+		// The code itself, not the text on the page: that has line numbers, and its spaces may differ.
+		const text = codeString;
 
 		// Modern clipboard (HTTPS)
 		if ( navigator.clipboard && window.isSecureContext ) {
@@ -108,8 +94,6 @@ const MainArea = ( { attributes, codeContent } ) => {
 					>
 						{ codeString }
 					</code>
-
-					{ /* <RichText tagName="code" ref={codeRef} key={key} className={`language-${language} hljs`} value={code} onChange={(val) => console.log(val)} /> */ }
 				</pre>
 				{ ( () => {
 					if ( clipBoard !== true ) {
@@ -124,7 +108,7 @@ const MainArea = ( { attributes, codeContent } ) => {
 								onClick={ handleCopy }
 								disabled={ copied }
 							>
-								{ copied ? 'Copied' : 'Copy' }
+								{ copyLabel }
 							</button>
 						);
 					}
@@ -142,7 +126,7 @@ const MainArea = ( { attributes, codeContent } ) => {
 							} }
 							role="button"
 							tabIndex={ 0 }
-							title={ copied ? 'Copied' : 'Copy' }
+							title={ copyLabel }
 							disabled={ copied }
 						>
 							{ copied ? CopyDoneIcon : headerIcon }

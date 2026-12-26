@@ -6,11 +6,11 @@ import {
 } from 'react-router-dom';
 
 import Demos from './Demos';
-// The Base pages take the plan data from the plugin (productInfo), so the
+// These pages take the plan data from the plugin (productInfo), so the
 // free plugin makes no request to api.bplugins.com. Our Plugins uses the list
 // bundled in bpl-tools, so it makes no request to WordPress.org either.
-import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
-import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
+import Pricing from '../../../../bpl-tools/Admin/Pricing/Base';
+import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare/Base';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
 import Layout from './Layout';
@@ -20,10 +20,12 @@ import Settings from '../../../../bpl-tools/Admin/Settings';
 import GoogleFontsSetting from './GoogleFontsSetting';
 import {
 	demoInfo,
+	featureCompareInfo,
 	pricingInfo,
 	productInfo,
 	ourPluginSlugs,
 	settingsInfo,
+	welcomeInfo,
 } from '../utils/data';
 
 /**
@@ -38,9 +40,25 @@ const App = ( props ) => (
 	<Router>
 		<Routes>
 			<Route path="/" element={ <Layout { ...props } /> }>
-				<Route index element={ <Welcome { ...props } /> } />
+				<Route
+					index
+					element={
+						<Welcome
+							{ ...props }
+							{ ...welcomeInfo( props.adminUrl ) }
+						/>
+					}
+				/>
 
-				<Route path="welcome" element={ <Welcome { ...props } /> } />
+				<Route
+					path="welcome"
+					element={
+						<Welcome
+							{ ...props }
+							{ ...welcomeInfo( props.adminUrl ) }
+						/>
+					}
+				/>
 
 				<Route path="blocks" element={ <BlocksPage { ...props } /> } />
 
@@ -61,7 +79,7 @@ const App = ( props ) => (
 				<Route
 					path="pricing"
 					element={
-						<PricingBase
+						<Pricing
 							pricingInfo={ pricingInfo }
 							options={ {} }
 							{ ...props }
@@ -73,9 +91,10 @@ const App = ( props ) => (
 				<Route
 					path="feature-comparison"
 					element={
-						<FeatureCompareBase
+						<FeatureCompare
 							plans={ [ 'free', 'pro' ] }
 							{ ...props }
+							{ ...featureCompareInfo }
 							product={ productInfo }
 						/>
 					}

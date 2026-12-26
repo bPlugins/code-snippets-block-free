@@ -1,6 +1,6 @@
 {
 	"name": "code-snippets-block",
-	"version": "1.1.9",
+	"version": "1.1.10",
 	"description": "Code Snippets Block: a syntax-highlighted code block with a copy button for the WordPress block editor.",
 	"author": "bPlugins",
 	"license": "GPL-3.0-or-later",
@@ -18,12 +18,12 @@
 		"bundle": "npm run lint && npm run clean:cache && npm run build && npm run i18n"
 	},
 	"dependencies": {
-		"highlight.js": "^11.12.0",
+		"highlight.js": "11.12.0",
 		"highlightjs-line-numbers.js": "^2.9.1",
-		"immer": "^11.2.14",
+		"immer": "^11.2.26",
 		"react": "^18.3.1",
 		"react-dom": "^18.3.1",
-		"react-router-dom": "^7.18.7",
+		"react-router-dom": "^7.18.8",
 		"react-select": "^5.8.0"
 	},
 	"devDependencies": {

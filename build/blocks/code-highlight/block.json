@@ -10,12 +10,11 @@
     "snippet",
     "syntax highlighter"
   ],
-  "version": "1.1.9",
+  "version": "1.1.10",
   "textdomain": "code-snippets-block",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "cId": {
       "type": "string",
@@ -143,7 +142,7 @@
           "hOffset": "0px",
           "vOffset": "0px",
           "blur": "0px",
-          "spread": "0px",
+          "spreed": "0px",
           "color": "rgba(0, 0, 0, 0.16)",
           "isInset": false
         }
@@ -262,7 +261,7 @@
     },
     "outputText": {
       "type": "string",
-      "default": "Hello Word !"
+      "default": "Hello World!"
     },
     "outputColors": {
       "type": "object",
@@ -326,21 +325,13 @@
   },
   "example": {
     "attributes": {
-      "preview": true,
-      "columns": {
-        "desktop": 1,
-        "tablet": 1,
-        "mobile": 1
-      }
+      "headerPart": true,
+      "language": "javascript",
+      "code": "function greet( name ) {\n\treturn `Hello, ${ name }!`;\n}"
     }
   },
   "editorScript": [
-    "file:./index.js",
-    "wp-api",
-    "wp-util",
-    "csbch-highlight",
-    "csbch-highlight-go",
-    "csbch-highlight-line-numbers"
+    "file:./index.js"
   ],
   "editorStyle": [
     "file:./index.css"
@@ -350,11 +341,6 @@
   ],
   "render": "file:./render.php",
   "viewScript": [
-    "file:./view.js",
-    "csbch-highlight",
-    "csbch-highlight-go",
-    "csbch-highlight-line-numbers",
-    "wp-util",
-    "wp-api"
+    "file:./view.js"
   ]
 }

@@ -18,9 +18,9 @@ class CustomColumn {
 
 	function manageCustomColumns( $column_name, $post_id ) {
 		if ( 'shortcode' === $column_name ) {
-			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_id ) . '">
-					<input value="[csb_code id=' . esc_attr( $post_id ) . ']" onclick="csbchCopyShortcode(\'' . esc_attr( $post_id ) . '\')" readonly>
-					<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'code-snippets-block' ) . '</span>
+			echo '<div class="csbchAdminShortcode" id="csbchAdminShortcode-' . esc_attr( $post_id ) . '">
+					<input value="[csb_code id=' . esc_attr( $post_id ) . ']" readonly>
+					<span class="csbchTooltip">' . esc_html__( 'Copy To Clipboard', 'code-snippets-block' ) . '</span>
 				  </div>';
 		}
 	}

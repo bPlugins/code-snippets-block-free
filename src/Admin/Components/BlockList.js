@@ -1,29 +1,19 @@
 import { useState } from 'react';
+import { __, sprintf } from '@wordpress/i18n';
+import { Link } from 'react-router-dom';
 
-// Only the stylesheets of bpl-tools' Blocks page and card are reused, so the
-// list looks the same. Their components are not: they draw an on/off switch
-// on every block, and on blocks of the Pro plugin that switch is disabled,
-// which reads as a locked feature. This plugin has one block, which is always
-// on, so there is nothing to switch.
+// Only the stylesheet of bpl-tools' Blocks page is reused, so the list looks
+// the same. Its component is not: it draws an on/off switch on every block, and
+// this plugin has one block, which is always on, so there is nothing to switch.
 import '../../../../bpl-tools/Admin/Blocks/style.scss';
-import '../../../../bpl-tools/Admin/Blocks/card.scss';
 import {
 	closeIcon,
 	demoIcon,
 	searchIcon,
 } from '../../../../bpl-tools/utils/icons';
 
-const published = ( blocks = [] ) =>
-	blocks.filter( ( b ) => 'published' === b.status || ! b.status );
-
-/**
- * One row: icon, title, demo link and a badge. "Included" for the block in
- * this plugin; "Pro" and a link to the Pricing page for a block that is only
- * in the separate Pro plugin.
- */
-const BlockItem = ( { block, isLinks = true } ) => {
-	const { title, icon, demo } = block;
-	const isPro = !! block.pro;
+const BlockItem = ( { block } ) => {
+	const { title, icon, demo, required } = block;
 
 	return (
 		<div className="block">
@@ -31,119 +21,156 @@ const BlockItem = ( { block, isLinks = true } ) => {
 
 			<div className="name">
 				<p className="blockTitle">{ title }</p>
-				{ isPro && <a href="#/pricing">Get Pro</a> }
 			</div>
 
-			{ isLinks && demo && (
+			{ demo && (
 				<a
 					className="actionBtn"
 					href={ demo }
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label={ `${ title } demo` }
+					aria-label={ sprintf(
+						/* translators: %s: Block name. */
+						__(
+							'%s: live demo (opens in a new tab)',
+							'code-snippets-block'
+						),
+						title
+					) }
 				>
 					{ demoIcon }
 				</a>
 			) }
 
-			{ isPro ? (
-				<p className="blockBadge blockProBadge">Pro</p>
-			) : (
-				<p className="blockBadge blockRequiredBadge">Included</p>
+			{ required && (
+				<p className="blockBadge blockRequiredBadge">
+					{ __( 'Included', 'code-snippets-block' ) }
+				</p>
 			) }
 		</div>
 	);
 };
 
-/** The "Blocks" page. */
-export const BlocksPage = ( { allBlocks } ) => {
+/**
+ * The Blocks page.
+ *
+ * First the block of this plugin. Then, as a separate section, the blocks of
+ * the separate Code Snippets Block Pro plugin for information: a name, an icon
+ * and a demo link, with no switch, lock or badge, and one link to Pricing.
+ *
+ * @param {Object}   props
+ * @param {Object[]} props.allBlocks utils/blocks.js.
+ */
+export const BlocksPage = ( { allBlocks = [] } ) => {
 	const [ searchTerm, setSearchTerm ] = useState( '' );
 
-	const term = searchTerm.toLowerCase();
-	const blocks = published( allBlocks ).filter( ( b ) =>
-		b.title?.toLowerCase().includes( term )
+	const term = searchTerm.trim().toLowerCase();
+	const found = allBlocks.filter( ( b ) =>
+		b.title.toLowerCase().includes( term )
 	);
+	const ownBlocks = found.filter( ( b ) => ! b.pro );
+	const proBlocks = found.filter( ( b ) => b.pro );
 
 	return (
-		<div className="bPlDashboardBlocks">
-			<div className="blocksTop">
-				<h2>All Blocks</h2>
+		<>
+			<div className="bPlDashboardBlocks">
+				<div className="blocksTop">
+					<h2>{ __( 'All Blocks', 'code-snippets-block' ) }</h2>
 
-				<div className="blocksSearch">
-					{ searchIcon }
+					<div className="blocksSearch">
+						{ searchIcon }
 
-					<input
-						type="text"
-						placeholder="Search..."
-						value={ searchTerm }
-						onChange={ ( e ) => setSearchTerm( e.target.value ) }
-						className="search-input"
-					/>
-
-					{ searchTerm && (
-						<span
-							role="button"
-							tabIndex={ 0 }
-							aria-label="Clear search"
-							onClick={ () => setSearchTerm( '' ) }
-							onKeyDown={ ( e ) =>
-								'Enter' === e.key && setSearchTerm( '' )
+						<input
+							type="text"
+							placeholder={ __(
+								'Search…',
+								'code-snippets-block'
+							) }
+							aria-label={ __(
+								'Search blocks',
+								'code-snippets-block'
+							) }
+							value={ searchTerm }
+							onChange={ ( e ) =>
+								setSearchTerm( e.target.value )
 							}
-						>
-							{ closeIcon }
-						</span>
-					) }
+							className="search-input"
+						/>
+
+						{ searchTerm && (
+							<span
+								role="button"
+								tabIndex={ 0 }
+								aria-label={ __(
+									'Clear search',
+									'code-snippets-block'
+								) }
+								onClick={ () => setSearchTerm( '' ) }
+								onKeyDown={ ( e ) =>
+									( 'Enter' === e.key || ' ' === e.key ) &&
+									setSearchTerm( '' )
+								}
+							>
+								{ closeIcon }
+							</span>
+						) }
+					</div>
 				</div>
+
+				{ ! found.length && (
+					<h3 className="noBlocksFound">
+						{ __(
+							'No blocks found matching your search.',
+							'code-snippets-block'
+						) }
+					</h3>
+				) }
+
+				{ ownBlocks.length > 0 && (
+					<div className="blocksContent">
+						<div className="dashboardBlocks">
+							{ ownBlocks.map( ( block ) => (
+								<BlockItem key={ block.name } block={ block } />
+							) ) }
+						</div>
+					</div>
+				) }
 			</div>
 
-			<p className="csbBlocksNote">
-				This plugin contains the Code Snippets block. The blocks marked
-				Pro are part of the separate Code Snippets Block Pro plugin and
-				are not included here.
-			</p>
+			{ proBlocks.length > 0 && (
+				<section
+					className="bPlDashboardBlocks csbchProBlocks"
+					aria-labelledby="csbchProBlocksTitle"
+				>
+					<div className="csbchProBlocksHead">
+						<h2 id="csbchProBlocksTitle">
+							{ __(
+								'Blocks in Code Snippets Block Pro',
+								'code-snippets-block'
+							) }
+						</h2>
 
-			{ ! blocks.length ? (
-				<h3 className="noBlocksFound">
-					No blocks found matching your search...
-				</h3>
-			) : (
-				<div className="blocksContent">
+						<p>
+							{ __(
+								'Code Snippets Block Pro is a separate plugin. These blocks come with it and are not part of this plugin.',
+								'code-snippets-block'
+							) }
+						</p>
+					</div>
+
 					<div className="dashboardBlocks">
-						{ blocks.map( ( block ) => (
+						{ proBlocks.map( ( block ) => (
 							<BlockItem key={ block.name } block={ block } />
 						) ) }
 					</div>
-				</div>
+
+					<p className="csbchProBlocksFoot">
+						<Link to="/pricing">
+							{ __( 'See Pricing', 'code-snippets-block' ) }
+						</Link>
+					</p>
+				</section>
 			) }
-		</div>
-	);
-};
-
-/** The "Blocks" card on the Welcome page: the first nine blocks. */
-export const BlocksCard = ( { allBlocks, seeAllLink = '#/blocks' } ) => {
-	const blocks = published( allBlocks );
-
-	if ( ! blocks.length ) {
-		return null;
-	}
-
-	return (
-		<div className="bPlDashboardBlocksCard bPlDashboardCard">
-			<div className="blocksCardHeader">
-				<h3>Blocks</h3>
-
-				<a href={ seeAllLink }>View All</a>
-			</div>
-
-			<div className="dashboardBlocks">
-				{ blocks.slice( 0, 9 ).map( ( block ) => (
-					<BlockItem
-						key={ block.name }
-						block={ block }
-						isLinks={ false }
-					/>
-				) ) }
-			</div>
-		</div>
+		</>
 	);
 };

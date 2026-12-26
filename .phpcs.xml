@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<!--
+	PHP_CodeSniffer rules for Code Snippets Block: the WordPress Coding Standards
+	(WordPress-Extra), PHP 7.4+ compatibility and the plugin's own prefix and text
+	domain. Run by .github/workflows/ci.yml on every push and pull request.
+
+	Every security, internationalization and WordPress API sniff is on. Left out are
+	only sniffs about code layout and the names of existing files, methods and variables.
+-->
+<ruleset name="Code Snippets Block">
+	<description>WordPress Coding Standards for Code Snippets Block.</description>
+
+	<file>.</file>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/src/*</exclude-pattern>
+	<exclude-pattern>/languages/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="colors"/>
+
+	<!-- Warnings are reported but do not fail the build. -->
+	<config name="ignore_warnings_on_exit" value="1"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress-Extra">
+		<!-- Code layout: the code uses spaces, short arrays and its own brace style. -->
+		<exclude name="Generic.WhiteSpace.DisallowSpaceIndent"/>
+		<exclude name="Generic.WhiteSpace.ArbitraryParenthesesSpacing"/>
+		<exclude name="Generic.Functions.OpeningFunctionBraceKernighanRitchie"/>
+		<exclude name="Generic.Classes.OpeningBraceSameLine"/>
+		<exclude name="Generic.Formatting.MultipleStatementAlignment"/>
+		<exclude name="PEAR.Functions.FunctionCallSignature"/>
+		<exclude name="PSR2.Classes.ClassDeclaration"/>
+		<exclude name="PSR2.Files.EndFileNewline"/>
+		<exclude name="PSR2.Methods.FunctionClosingBrace"/>
+		<exclude name="Squiz.Functions.FunctionDeclarationArgumentSpacing"/>
+		<exclude name="Squiz.PHP.EmbeddedPhp"/>
+		<exclude name="Squiz.Strings.DoubleQuoteUsage"/>
+		<exclude name="Squiz.WhiteSpace.SuperfluousWhitespace"/>
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<exclude name="Universal.Operators.DisallowStandalonePostIncrementDecrement"/>
+		<exclude name="Universal.Files.SeparateFunctionsFromOO"/>
+		<exclude name="NormalizedArrays.Arrays.ArrayBraceSpacing"/>
+		<exclude name="NormalizedArrays.Arrays.CommaAfterLast"/>
+		<exclude name="WordPress.Arrays"/>
+		<exclude name="WordPress.WhiteSpace"/>
+		<exclude name="WordPress.PHP.YodaConditions"/>
+		<exclude name="Generic.ControlStructures.InlineControlStructure"/>
+		<exclude name="Squiz.Scope.MethodScope"/>
+
+		<!-- Names of existing files, methods and variables (see above). -->
+		<exclude name="WordPress.Files.FileName"/>
+		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
+		<exclude name="WordPress.NamingConventions.ValidVariableName"/>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="csbch"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="code-snippets-block"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

@@ -6,26 +6,6 @@ export const themeChanges = ( theme, attributes ) => {
 	return produce( attributes, ( draft ) => {
 		draft.theme = theme;
 		switch ( theme ) {
-			case 'white':
-				draft.lineNumbers = false;
-				draft.headerBg = {
-					color: '#E5EDFF',
-				};
-				draft.headerThemeOpt = 'three';
-				draft.headerTextColor = {
-					color: '#000000',
-				};
-				draft.border = {
-					color: '#A3C9FF',
-					style: 'solid',
-					width: '1px',
-					radius: '7px',
-				};
-				draft.codeBg = {
-					color: '#F8F9FF',
-				};
-				draft.outputOption = true;
-				break;
 			case 'porple':
 				draft.lineNumbers = true;
 				draft.headerBg = {
@@ -83,63 +63,6 @@ export const themeChanges = ( theme, attributes ) => {
 				};
 				draft.outputOption = false;
 				break;
-			case 'github':
-				draft.lineNumbers = true;
-				draft.headerBg = {
-					color: '#2f446e',
-				};
-				draft.headerThemeOpt = 'one';
-				draft.headerTextColor = {
-					color: '#ffff',
-				};
-				draft.border = {
-					color: '#000',
-					style: 'solid',
-					width: '0px',
-				};
-				draft.codeBg = {
-					color: '#F3F3F3',
-				};
-				draft.outputOption = true;
-				break;
-			case 'vs-dark':
-				draft.lineNumbers = true;
-				draft.headerBg = {
-					color: '#2f446e',
-				};
-				draft.headerThemeOpt = 'four';
-				draft.headerTextColor = {
-					color: '#ffff',
-				};
-				draft.border = {
-					color: '#000',
-					style: 'solid',
-					width: '0px',
-				};
-				draft.codeBg = {
-					color: '#202020',
-				};
-				draft.outputOption = true;
-				break;
-			case 'gradient-light':
-				draft.lineNumbers = true;
-				draft.headerBg = {
-					color: '#2f446e',
-				};
-				draft.headerThemeOpt = 'three';
-				draft.headerTextColor = {
-					color: '#ffff',
-				};
-				draft.border = {
-					color: '#000',
-					style: 'solid',
-					width: '0px',
-				};
-				draft.codeBg = {
-					color: 'linear-gradient(295deg, #f9ccff 0%, #e6bbf9 11%, #9ec6f9 32%, #55e6ee 60%, #91f5d1 74%, #f9ffbf 98%)',
-				};
-				draft.outputOption = true;
-				break;
 			case 'tomorrow':
 				draft.lineNumbers = true;
 				draft.headerBg = {
@@ -158,44 +81,6 @@ export const themeChanges = ( theme, attributes ) => {
 					color: '#fff',
 				};
 				draft.outputOption = false;
-				break;
-			case 'codepen-embed':
-				draft.lineNumbers = true;
-				draft.headerBg = {
-					color: '#2f446e',
-				};
-				draft.headerThemeOpt = 'four';
-				draft.headerTextColor = {
-					color: '#ffff',
-				};
-				draft.border = {
-					color: '#000',
-					style: 'solid',
-					width: '0px',
-				};
-				draft.codeBg = {
-					color: '#222',
-				};
-				draft.outputOption = true;
-				break;
-			case 'far':
-				draft.lineNumbers = true;
-				draft.headerBg = {
-					color: '#2f446e',
-				};
-				draft.headerThemeOpt = 'three';
-				draft.headerTextColor = {
-					color: '#ffff',
-				};
-				draft.border = {
-					color: '#000',
-					style: 'solid',
-					width: '0px',
-				};
-				draft.codeBg = {
-					color: '#000080',
-				};
-				draft.outputOption = true;
 				break;
 			case 'dark':
 				draft.lineNumbers = true;
@@ -239,21 +124,8 @@ export const themeChanges = ( theme, attributes ) => {
 };
 
 /**
- * One CSS value from a block attribute (a color, a size), for the <style> the
- * block prints. Characters that could end the value or the rule, or start
- * markup, are removed, so a saved value can only ever be a value.
- * Normal values (#fff, rgba(0, 0, 0, .2), 18, 100%, 12px) are unchanged.
- *
- * @param {*} value Attribute value.
- * @return {string} Safe value; '' for null/undefined.
- */
-export const cssValue = ( value ) =>
-	null === value || undefined === value
-		? ''
-		: String( value ).replace( /[<>{};\\]|\/\*|\*\//g, '' );
-
-/**
- * A whole CSS value built by a bpl-tools helper that does not clean its parts
+ * One CSS value for the <style> the block prints: a color or size from a block
+ * attribute, or a value built by a bpl-tools helper that does not clean its parts
  * (getBoxCSS, getBoxValue, getMultiShadowCSS): padding, position and
  * box-shadow. Runs the result through bpl-tools' sanitizeCSSValue(), which
  * removes characters that could end the value or the rule (; { } < > \ and
@@ -268,6 +140,28 @@ export const cssSafe = ( value ) =>
 	null === value || undefined === value
 		? ''
 		: sanitizeCSSValue( String( value ) );
+
+/**
+ * The colors of a ColorsControl (color, bg, gradient …) for the block sidebar.
+ *
+ * bpl-tools' ColorsControl puts the saved colors into the "background" of its two
+ * swatches as they are, so a saved "url(…)" would be requested by the browser of
+ * whoever opens the panel. Normal colors come back unchanged.
+ *
+ * @param {Object} colors Saved colors.
+ * @return {Object} The same colors, without the ones that would load something.
+ */
+export const safeColors = ( colors ) => {
+	if ( ! colors || 'object' !== typeof colors ) {
+		return colors;
+	}
+	return Object.fromEntries(
+		Object.entries( colors ).map( ( [ key, value ] ) => [
+			key,
+			'string' === typeof value && ! cssSafe( value ) ? '' : value,
+		] )
+	);
+};
 
 /**
  * Last check on the whole stylesheet: no markup, no script URLs, no old IE

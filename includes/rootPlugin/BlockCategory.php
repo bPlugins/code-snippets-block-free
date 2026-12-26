@@ -20,13 +20,13 @@ class BlockCategory {
 			}
 		}
 
-		return array_merge(
-			[ [
-				'slug'  => self::SLUG,
-				'title' => __( 'Code Snippets', 'code-snippets-block' ),
-				'icon'  => null,
-			] ],
-			$categories
-		);
+		// Last in the list, so the inserter keeps WordPress's own categories first.
+		$categories[] = [
+			'slug'  => self::SLUG,
+			'title' => __( 'Code Snippets', 'code-snippets-block' ),
+			'icon'  => null,
+		];
+
+		return $categories;
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Code Block – share beautiful code snippets readers can copy
  * Description: The Code Snippets block plugin lets you easily copy, style, and view beautifully highlighted code.
- * Version: 1.1.9
+ * Version: 1.1.10
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Requires at least: 6.5
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
  
-/**
+/** 
  * Is the separate Pro plugin (folder code-snippets-block-pro) active on this site?
  * Both plugins use the same constants and classes, so only one of them may load.
  *
@@ -108,12 +108,9 @@ unset( $csbch_is_pro_plugin_active, $csbch_is_pro_being_activated );
 
 if ( $csbch_load ) {
 	// Constant
-	define( 'CSBCH_PLUGIN_VERSION', '1.1.9' );
-	define( 'CSBCH_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
+	define( 'CSBCH_PLUGIN_VERSION', '1.1.10' );
 	define( 'CSBCH_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'CSBCH_DIR_PATH', plugin_dir_path( __FILE__ ) );
-	define( 'CSBCH_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
-	define( 'CSBCH_HLJS_VERSION', '11.12.0' ); // assets/js/highlight.min.js + highlightgo.js
 
 	require_once CSBCH_DIR_PATH . 'includes/plugin.php';
 }

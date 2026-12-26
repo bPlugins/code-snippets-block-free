@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import './FrontShortCode.scss';
 
 const FrontShortCode = ( { shortCode } ) => {
@@ -21,7 +22,10 @@ const FrontShortCode = ( { shortCode } ) => {
 			setCopied( true );
 
 			if ( tooltip.current ) {
-				tooltip.current.innerHTML = 'Copied Successfully!';
+				tooltip.current.textContent = __(
+					'Copied Successfully!',
+					'code-snippets-block'
+				);
 				tooltip.current.classList.add( 'copied' );
 			}
 
@@ -29,7 +33,10 @@ const FrontShortCode = ( { shortCode } ) => {
 				setCopied( false );
 
 				if ( tooltip.current ) {
-					tooltip.current.innerHTML = 'Copy To Clipboard';
+					tooltip.current.textContent = __(
+						'Copy To Clipboard',
+						'code-snippets-block'
+					);
 					tooltip.current.classList.remove( 'copied' );
 				}
 			}, 1500 );
@@ -65,14 +72,14 @@ const FrontShortCode = ( { shortCode } ) => {
 	};
 
 	return (
-		<div className="csbFrontShortCode">
-			<div className="pfbFrontShortCodeInner">
-				<div className="pfbFrontShortCodeInputWrapper">
-					<span ref={ tooltip } className="tooltip">
-						Copy To Clipboard
+		<div className="csbchFrontShortCode">
+			<div className="csbchFrontShortCodeInner">
+				<div className="csbchFrontShortCodeInputWrapper">
+					<span ref={ tooltip } className="csbchTooltip">
+						{ __( 'Copy To Clipboard', 'code-snippets-block' ) }
 					</span>
 
-					<div className="pfbFrontShortCodeInput">
+					<div className="csbchFrontShortCodeInput">
 						<input
 							ref={ inputRef }
 							readOnly
@@ -83,7 +90,7 @@ const FrontShortCode = ( { shortCode } ) => {
 
 					{ /* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */ }
 					<div
-						className="pfbFrontShortCodeCopyBtn"
+						className="csbchFrontShortCodeCopyBtn"
 						onClick={ handleCopy }
 					>
 						{ copied ? (
@@ -112,8 +119,13 @@ const FrontShortCode = ( { shortCode } ) => {
 						) }
 					</div>
 				</div>
-				<div className="pfbFrontShortCodeHeader">
-					<span>Copy the shortcode and use it anywhere.</span>
+				<div className="csbchFrontShortCodeHeader">
+					<span>
+						{ __(
+							'Copy the shortcode and use it anywhere.',
+							'code-snippets-block'
+						) }
+					</span>
 				</div>
 			</div>
 		</div>

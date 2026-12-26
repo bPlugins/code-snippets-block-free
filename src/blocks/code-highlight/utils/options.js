@@ -1,9 +1,11 @@
 import { __ } from '@wordpress/i18n';
+// Do not remove these three: all 6 themes of the block take some of their colors from them, so
+// existing snippets would change color. The build limits them to this block
+// (tools/postcss-scope-hljs.js), so they do not touch other code on the page.
 import 'highlight.js/styles/github.css';
 import 'highlight.js/styles/atom-one-dark.css';
 import 'highlight.js/styles/monokai-sublime.css';
 
-import { verticalLineIcon, horizontalLineIcon } from './icons';
 import HeaderOne from '../../../Components/Common/Header/HeaderOne';
 import HeaderTwo from '../../../Components/Common/Header/HeaderTwo';
 
@@ -82,19 +84,6 @@ export const languageOpt = [
 	{ value: 'perl', label: __( 'Perl', 'code-snippets-block' ) },
 	{ value: 'c', label: __( 'C', 'code-snippets-block' ) },
 	{ value: 'cpp', label: __( 'C++', 'code-snippets-block' ) },
-];
-
-export const layouts = [
-	{
-		label: __( 'Vertical', 'code-snippets-block' ),
-		value: 'vertical',
-		icon: verticalLineIcon,
-	},
-	{
-		label: __( 'Horizontal', 'code-snippets-block' ),
-		value: 'horizontal',
-		icon: horizontalLineIcon,
-	},
 ];
 
 export const generalStyleTabs = [

@@ -1,0 +1,2 @@
+# Inlined into the build: the same bytes on Windows, Linux and macOS.
+*.svg text eol=lf

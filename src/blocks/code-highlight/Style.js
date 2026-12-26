@@ -11,8 +11,11 @@ import {
 	getMultiShadowCSS,
 	getTypoCSS,
 } from '../../../../bpl-tools/utils/getCSS';
-import { cleanCSS, cssSafe, cssValue } from './utils/functions';
+import { cleanCSS, cssSafe } from './utils/functions';
 
+// copyBtnPosition, copyBtnPadding, headerPadding, headerBg and codeBg have no control in this plugin, on
+// purpose: their defaults and the themes (utils/functions.js) draw the block, and blocks saved with
+// other values, by an older version for example, keep their look. Nothing here checks for Pro.
 const Style = ( { attributes, id } ) => {
 	const {
 		codeTypo,
@@ -71,14 +74,14 @@ const Style = ( { attributes, id } ) => {
 		}
 		
 		${ headerBgSl } .bchHeaderText{
-		  color: ${ cssValue( headerTextColor?.color ) };
+		  color: ${ cssSafe( headerTextColor?.color ) };
 		}
 		${ copyBtn }{
 		   padding: ${ cssSafe( getBoxCSS( copyBtnPadding?.desktop ) ) };
-		   top: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop.top ) ) };
-		   left: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop.left ) ) };
-		   bottom: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop.bottom ) ) };
-		   right: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop.right ) ) };
+		   top: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop?.top ) ) };
+		   left: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop?.left ) ) };
+		   bottom: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop?.bottom ) ) };
+		   right: ${ cssSafe( getBoxCSS( copyBtnPosition?.desktop?.right ) ) };
 		}
 		${ headerBgSl }{
 		   padding: ${ cssSafe( getBoxCSS( headerPadding?.desktop ) ) };
@@ -95,10 +98,10 @@ const Style = ( { attributes, id } ) => {
 		${ tabBreakpoint }{ 
 		    ${ copyBtn }{ 
 			   padding: ${ cssSafe( getBoxCSS( copyBtnPadding?.tablet ) ) };
-			   top: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet.top ) ) };
-		       left: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet.left ) ) };
-		       bottom: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet.bottom ) ) };
-		       right: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet.right ) ) };
+			   top: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet?.top ) ) };
+		       left: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet?.left ) ) };
+		       bottom: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet?.bottom ) ) };
+		       right: ${ cssSafe( getBoxCSS( copyBtnPosition?.tablet?.right ) ) };
 			} 
 			${ headerBgSl }{
 		      padding: ${ cssSafe( getBoxCSS( headerPadding?.tablet ) ) };
@@ -111,10 +114,10 @@ const Style = ( { attributes, id } ) => {
 		${ mobileBreakpoint }{ 
 		    ${ copyBtn }{ 
 			   padding: ${ cssSafe( getBoxCSS( copyBtnPadding?.mobile ) ) };
-			   top: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile.top ) ) };
-		       left: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile.left ) ) };
-		       bottom: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile.bottom ) ) };
-		       right: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile.right ) ) };
+			   top: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile?.top ) ) };
+		       left: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile?.left ) ) };
+		       bottom: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile?.bottom ) ) };
+		       right: ${ cssSafe( getBoxCSS( copyBtnPosition?.mobile?.right ) ) };
 			}
 			${ headerBgSl }{
 		       padding: ${ cssSafe( getBoxCSS( headerPadding?.mobile ) ) };
@@ -125,27 +128,27 @@ const Style = ( { attributes, id } ) => {
 		}
 		
 		${ copyIconBtn }{
-		   width: ${ cssValue( copyIconSize?.desktop ) }px;
-		   height: ${ cssValue( copyIconSize?.desktop ) }px;
+		   width: ${ cssSafe( copyIconSize?.desktop ) }px;
+		   height: ${ cssSafe( copyIconSize?.desktop ) }px;
 		}
 		${ tabBreakpoint }{ 
 		   ${ copyIconBtn }{
-		     width: ${ cssValue( copyIconSize?.tablet ) }px;
-		     height: ${ cssValue( copyIconSize?.tablet ) }px;
+		     width: ${ cssSafe( copyIconSize?.tablet ) }px;
+		     height: ${ cssSafe( copyIconSize?.tablet ) }px;
 		   }
 		}
 
 		${ mobileBreakpoint }{ 
 		   ${ copyIconBtn }{
-		      width: ${ cssValue( copyIconSize?.mobile ) }px;
-		      height: ${ cssValue( copyIconSize?.mobile ) }px;
+		      width: ${ cssSafe( copyIconSize?.mobile ) }px;
+		      height: ${ cssSafe( copyIconSize?.mobile ) }px;
 		   }
 		}
 		${ directorySl } {
 			padding: ${ cssSafe( getBoxValue( padding ) ) };
 			${ getBackgroundCSS( background ) }
-			width:${ cssValue( width?.desktop ) };
-			height: ${ cssValue( height?.desktop === '0px' ? 'auto' : height?.desktop ) };
+			width:${ cssSafe( width?.desktop ) };
+			height: ${ cssSafe( height?.desktop === '0px' ? 'auto' : height?.desktop ) };
 			box-shadow: ${ cssSafe( getMultiShadowCSS( shadow ) ) };
 			${ getBorderCSS( border ) };
 			${ ( () => {
@@ -162,8 +165,8 @@ const Style = ( { attributes, id } ) => {
 
 		@media (max-width: 768px) {
 			${ directorySl } {
-				width:${ cssValue( width?.tablet || width?.desktop ) };
-				height: ${ cssValue(
+				width:${ cssSafe( width?.tablet || width?.desktop ) };
+				height: ${ cssSafe(
 					( height?.tablet === '0px' ? 'auto' : height?.tablet ) ||
 						( height?.desktop === '0px' ? 'auto' : height?.desktop )
 				) };
@@ -172,8 +175,8 @@ const Style = ( { attributes, id } ) => {
 
 		@media (max-width: 576px) {
 			${ directorySl } {
-				width:${ cssValue( width?.mobile || width?.tablet || width?.desktop ) };
-				height: ${ cssValue(
+				width:${ cssSafe( width?.mobile || width?.tablet || width?.desktop ) };
+				height: ${ cssSafe(
 					( height?.mobile === '0px' ? 'auto' : height?.mobile ) ||
 						( height?.tablet === '0px'
 							? 'auto'
@@ -185,22 +188,22 @@ const Style = ( { attributes, id } ) => {
 		
 
 		${ directorySl } .theme pre code {
-  			white-space: ${ wordWrap && 'pre-wrap' };
+  			${ wordWrap ? 'white-space: pre-wrap;' : '' }
 		}
 
 		${ directorySl } .theme, ${ directorySl } .theme span {
-			font-size:${ cssValue( codeTypo?.desktop ) }px;
+			font-size:${ cssSafe( codeTypo?.desktop ) }px;
 		}
 
 		@media (max-width: 768px) {
 			${ directorySl } .theme, ${ directorySl } .theme span {
-				font-size:${ cssValue( codeTypo?.tablet || codeTypo?.desktop ) }px;
+				font-size:${ cssSafe( codeTypo?.tablet || codeTypo?.desktop ) }px;
 			}
 		}
 
 		@media (max-width: 576px) {
 			${ directorySl } .theme, ${ directorySl } .theme span {
-				font-size:${ cssValue(
+				font-size:${ cssSafe(
 					codeTypo?.mobile || codeTypo?.tablet || codeTypo?.desktop
 				) }px;
 			}
@@ -217,7 +220,7 @@ const Style = ( { attributes, id } ) => {
 
 		${ directorySl } .bchClickToCopy {
 			${ getColorsCSS( clipBoardColors ) };
-		   fill: ${ cssValue( clipBoardColors?.color ) } !important;
+		   fill: ${ cssSafe( clipBoardColors?.color ) } !important;
 		}
 		 
 	` ),

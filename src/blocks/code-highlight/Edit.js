@@ -1,4 +1,5 @@
 import { useEffect, useRef } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 import { RichText, useBlockProps } from '@wordpress/block-editor';
 
 // Settings Components
@@ -25,17 +26,16 @@ const Edit = ( props ) => {
 	const isFirstLoad = useRef( true );
 
 	useEffect( () => {
-		if ( isFirstLoad.current && headerPart === false ) {
+		// A new block (no code yet) starts with its header. In a saved block, a header that was turned
+		// off stays off.
+		if ( isFirstLoad.current && ! code && headerPart === false ) {
 			setAttributes( { headerPart: true } );
 		}
 		isFirstLoad.current = false;
-	}, [ headerPart, setAttributes ] );
+	}, [ code, headerPart, setAttributes ] );
 
-	useEffect( () => {
-		if ( clientId ) {
-			setAttributes( { cId: clientId.substring( 0, 10 ) } );
-		}
-	}, [ clientId, setAttributes ] ); // Set & Update clientId to cId
+	// Nothing writes the cId attribute any more: a new value on every load marked each post as
+	// changed. It stays declared in block.json, because saved blocks contain it.
 	useEffect( () => tabController(), [ isSelected ] );
 	const id = `bhcCodeHighlight-${ clientId }`;
 
@@ -85,7 +85,9 @@ const Edit = ( props ) => {
 					) }
 					{ attributes?.outputOption && (
 						<div className="csb-output">
-							<h4 className="csb-output-title">Output :</h4>
+							<h4 className="csb-output-title">
+								{ __( 'Output :', 'code-snippets-block' ) }
+							</h4>
 							<div className="output-content">
 								<RichText
 									tagName="div"

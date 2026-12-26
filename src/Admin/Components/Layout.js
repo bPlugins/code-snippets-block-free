@@ -1,21 +1,25 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { __ } from '@wordpress/i18n';
 
 import Header from './Header';
 
 const navigation = [
-	{ name: 'Welcome', href: '/welcome' },
-	{ name: 'Blocks', href: '/blocks' },
-	{ name: 'Demos', href: '/demos' },
-	{ name: 'Pricing', href: '/pricing' },
-	{ name: 'Feature Comparison', href: '/feature-comparison' },
-	{ name: 'Settings', href: '/settings' },
+	{ name: __( 'Welcome', 'code-snippets-block' ), href: '/welcome' },
+	{ name: __( 'Blocks', 'code-snippets-block' ), href: '/blocks' },
+	{ name: __( 'Demos', 'code-snippets-block' ), href: '/demos' },
+	{ name: __( 'Pricing', 'code-snippets-block' ), href: '/pricing' },
+	{
+		name: __( 'Feature Comparison', 'code-snippets-block' ),
+		href: '/feature-comparison',
+	},
+	{ name: __( 'Settings', 'code-snippets-block' ), href: '/settings' },
 ];
 
 const Layout = ( props ) => {
 	const location = useLocation();
 
 	return (
-		<div className="bPlDashboard bPlDashboardV4">
+		<div className="bPlDashboard">
 			<Header { ...props }>
 				<nav className="bPlDashboardNav">
 					{ navigation.map( ( item ) => (

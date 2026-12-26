@@ -32,6 +32,7 @@ import '../../../../bpl-tools/Components/style.scss';
 import Background from '../../../../bpl-tools/Components/Background/Background';
 import BButtonGroup from '../../../../bpl-tools/Components/BButtonGroup/BButtonGroup';
 import BoxControl from '../../../../bpl-tools/Components/BoxControl/BoxControl';
+import { ColorControl } from '../../../../bpl-tools/Components/ColorControl/ColorControl';
 import ColorsControl from '../../../../bpl-tools/Components/ColorsControl/ColorsControl';
 import Device from '../../../../bpl-tools/Components/Device/Device';
 import Label from '../../../../bpl-tools/Components/Label/Label';
@@ -39,7 +40,7 @@ import Typography from '../../../../bpl-tools/Components/Typography/Typography';
 import ShadowControl from '../../../../bpl-tools/Components/ShadowControl/ShadowControl';
 import { pxUnit, vhUnit } from '../../../../bpl-tools/utils/options';
 import { useEffect } from 'react';
-import { themeChanges } from './utils/functions';
+import { cssSafe, safeColors, themeChanges } from './utils/functions';
 import BorderControl from '../../../../bpl-tools/Components/Deprecated/BorderControl/BorderControl';
 import ThemeSwitcher from './utils/panel/ThemeSwitcher';
 
@@ -96,7 +97,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 		<>
 			<InspectorControls>
 				<TabPanel
-					className="bPlTabPanel pChTabPanel"
+					className="bPlTabPanel csbchTabPanel"
 					activeClass="activeTab"
 					tabs={ generalStyleTabs }
 					onSelect={ tabController }
@@ -492,16 +493,20 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 												} )
 											}
 										/>
-										<Background
-											className=""
+										<ColorControl
 											label={ __(
 												'Text Color',
 												'code-snippets-block'
 											) }
-											value={ headerTextColor }
+											value={ cssSafe(
+												headerTextColor?.color
+											) }
 											onChange={ ( val ) =>
 												setAttributes( {
-													headerTextColor: val,
+													headerTextColor: {
+														...headerTextColor,
+														color: val,
+													},
 												} )
 											}
 										/>
@@ -571,7 +576,9 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 
 										<ColorsControl
 											className="mt-10"
-											value={ clipBoardColors }
+											value={ safeColors(
+												clipBoardColors
+											) }
 											onChange={ ( val ) =>
 												setAttributes( {
 													clipBoardColors: val,
@@ -630,7 +637,9 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 
 											<ColorsControl
 												className="mt-10"
-												value={ outputColors }
+												value={ safeColors(
+													outputColors
+												) }
 												onChange={ ( val ) =>
 													setAttributes( {
 														outputColors: val,
@@ -651,8 +660,6 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 					themes={ toolTipPresets }
 					value={ theme }
 					isTooltip={ false }
-					visibleCount={ 7 }
-					buttonLabel="More Themes"
 					onChange={ ( val ) =>
 						setAttributes( themeChanges( val, attributes ) )
 					}
