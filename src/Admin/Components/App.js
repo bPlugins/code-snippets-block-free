@@ -6,12 +6,12 @@ import {
 } from 'react-router-dom';
 
 import Demos from './Demos';
+import OurPlugins from './OurPlugins';
 // These pages take the plan data from the plugin (productInfo), so the
 // free plugin makes no request to api.bplugins.com. Our Plugins uses the list
 // bundled in bpl-tools, so it makes no request to WordPress.org either.
 import Pricing from '../../../../bpl-tools/Admin/Pricing/Base';
 import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare/Base';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
 import Layout from './Layout';
 import Welcome from './Welcome';

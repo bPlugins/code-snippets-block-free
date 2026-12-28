@@ -1,10 +1,19 @@
+import { cls } from '../../../blocks/code-highlight/utils/classes';
+
 const HeaderTwo = ( { attributes } ) => {
 	const { language } = attributes;
 
 	return (
-		<div className="headerOne">
-			<span className="code-header headerTwo">
-				<span className="bchHeaderText">{ language }</span>
+		<div className={ cls( 'csbch-header-one', 'headerOne' ) }>
+			<span
+				className={ `${ cls( 'csbch-header', 'code-header' ) } ${ cls(
+					'csbch-header-two',
+					'headerTwo'
+				) }` }
+			>
+				<span className={ cls( 'csbch-header-text', 'bchHeaderText' ) }>
+					{ language }
+				</span>
 			</span>
 		</div>
 	);

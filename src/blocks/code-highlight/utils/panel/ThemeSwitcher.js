@@ -8,14 +8,14 @@ const ThemeSwitcher = ( {
 	value = 'default',
 	onChange = () => {},
 } ) => (
-	<div className="bpl_theme_picker" style={ { display: 'flex' } }>
+	<div className="csbch-theme-picker" style={ { display: 'flex' } }>
 		{ themes.map( ( theme ) => (
 			<Tooltip
 				key={ theme.value }
 				text={ isTooltip ? theme.tooltip : null }
 			>
 				<Button
-					className={ `bpl_theme_picker-btn ${
+					className={ `csbch-theme-picker-btn ${
 						value === theme.value ? 'active' : ''
 					}` }
 					onClick={ () => onChange( theme.value ) }

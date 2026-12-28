@@ -7,19 +7,13 @@
 		}
 	}
 
-	.bchSelectControl {
-		.css-1fdsijx-ValueContainer {
-			padding: 0px 8px;
+	// Spacing of the block's own settings; !important as before, the controls set their own margins.
+	.csbch-mt0 {
+		margin-top: 0 !important;
+	}
 
-			input {
-				box-shadow: 0 0 0 1px transparent;
-			}
-
-			.css-qbdosj-Input {
-				margin: 0px;
-				padding: 0px;
-			}
-		}
+	.csbch-mt10 {
+		margin-top: 10px !important;
 	}
 }
 

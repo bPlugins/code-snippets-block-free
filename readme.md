@@ -17,7 +17,7 @@ The plugin on WordPress.org ships compiled JavaScript and CSS in `build/`. This 
 | `build/admin-dashboard.js`, `admin-dashboard.css` | `src/Admin/`, `src/Components/` | The Code Snippets → Demo & Help dashboard |
 | `build/shortcode.js`, `shortcode.css` | `src/shortcode/` | The shortcode copy helper on the Code Snippets list |
 
-`tools/` holds the build steps: `svg-lf-loader.js` gives inlined SVG files the same line endings on every system, `postcss-scope-hljs.js` limits the highlight.js themes to this block, `babel-plugin-pure-icons.js` lets the build drop shared icons this plugin does not use, `postcss-scope-bpl-editor.js` keeps the editor styles of the shared components scoped inside this block, and `regex-bracket-escape-plugin.js` writes lone `]`, `{` and `}` in regular expressions as `\]`, `\{` and `\}` (same meaning) so `wp i18n make-pot` can parse the bundles and extract every string.
+`tools/` holds the build steps: `svg-lf-loader.js` gives inlined SVG files the same line endings on every system, `postcss-scope-hljs.js` limits the highlight.js themes to this block, `babel-plugin-pure-icons.js` lets the build drop shared icons this plugin does not use, `babel-plugin-drop-unused-bpl.js` leaves out three parts of the shared components this plugin does not use, `postcss-scope-bpl-editor.js` keeps the editor styles of the shared components scoped inside this block, and `regex-bracket-escape-plugin.js` writes lone `]`, `{` and `}` in regular expressions as `\]`, `\{` and `\}` (same meaning) so `wp i18n make-pot` can parse the bundles and extract every string.
 
 The source also imports **bpl-tools**, the bPlugins component library. It provides the block controls and the dashboard's Header, Welcome, Demos, Settings, Pricing, Feature Comparison and Our Plugins pages. It is GPL-2.0-or-later and compiled into `build/`. Source: [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools).
 
@@ -57,7 +57,8 @@ The build runs on [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/
 | `npm run build` | Production build into `build/` |
 | `npm run lint` | ESLint on `src/` |
 | `npm run i18n` | Regenerates `languages/code-snippets-block.pot` (needs WP-CLI) |
-| `npm run bundle` | Lint, clean cache, production build and `.pot` in one go |
+| `npm run check` | Looks for problems found in earlier plugin reviews. Run it after `npm run build`; add `-- --release` after pushing the tag |
+| `npm run bundle` | Lint, clean cache, production build, `.pot` and `npm run check` in one go |
 
 ## Release package
 

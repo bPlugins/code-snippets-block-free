@@ -1,7 +1,9 @@
+import { cls } from '../../../blocks/code-highlight/utils/classes';
+
 const HeaderOne = () => {
 	return (
-		<div className="headerOne">
-			<span className="code-header">
+		<div className={ cls( 'csbch-header-one', 'headerOne' ) }>
+			<span className={ cls( 'csbch-header', 'code-header' ) }>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="54"

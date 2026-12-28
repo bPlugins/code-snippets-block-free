@@ -115,7 +115,6 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 										initialOpen={ true }
 									>
 										<Select
-											className="bchSelectControl"
 											value={ languageOpt.find(
 												( option ) =>
 													option.value === language
@@ -129,11 +128,8 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 											}
 										/>
 
-										{ /* <div className="my-div">
-
-						</div> */ }
 										<TextareaControl
-											className="mt10"
+											className="csbch-mt10"
 											label={ __(
 												'Code',
 												'code-snippets-block'
@@ -150,7 +146,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 												'Line Number',
 												'code-snippets-block'
 											) }
-											className="mt10"
+											className="csbch-mt10"
 											checked={ lineNumbers }
 											onChange={ ( val ) =>
 												setAttributes( {
@@ -164,7 +160,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 												'Hide/Show Copy Button',
 												'code-snippets-block'
 											) }
-											className="mt10"
+											className="csbch-mt10"
 											checked={ clipBoard }
 											onChange={ ( val ) =>
 												setAttributes( {
@@ -175,9 +171,12 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 										{ clipBoard === true && (
 											<>
 												<BButtonGroup
-													label="Copy Button Type : "
+													label={ __(
+														'Copy Button Type : ',
+														'code-snippets-block'
+													) }
 													value={ copyBtnOption }
-													className="mt10"
+													className="csbch-mt10"
 													onChange={ ( val ) =>
 														setAttributes( {
 															copyBtnOption: val,
@@ -193,7 +192,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 												'Word Wrap',
 												'code-snippets-block'
 											) }
-											className="mt10"
+											className="csbch-mt10"
 											checked={ wordWrap }
 											onChange={ ( val ) =>
 												setAttributes( {
@@ -212,7 +211,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 										initialOpen={ false }
 									>
 										<PanelRow>
-											<Label className="mt0">
+											<Label className="csbch-mt0">
 												{ __(
 													'Select',
 													'code-snippets-block'
@@ -220,7 +219,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 											</Label>
 											<SelectControl
 												options={ themeOpt }
-												className="mt10"
+												className="csbch-mt10"
 												value={ theme }
 												onChange={ ( val ) => {
 													const newAttrs =
@@ -246,7 +245,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 												'Header Option',
 												'code-snippets-block'
 											) }
-											className="mt10"
+											className="csbch-mt10"
 											checked={ headerPart }
 											onChange={ ( val ) =>
 												setAttributes( {
@@ -257,7 +256,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 										{ headerPart === true && (
 											<>
 												<PanelRow>
-													<Label className="mt0">
+													<Label className="csbch-mt0">
 														{ __(
 															'Header Theme',
 															'code-snippets-block'
@@ -265,7 +264,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 													</Label>
 													<SelectControl
 														options={ headerThemes }
-														className="mt10"
+														className="csbch-mt10"
 														value={ headerThemeOpt }
 														onChange={ ( val ) =>
 															setAttributes( {
@@ -291,7 +290,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 												'Output Option',
 												'code-snippets-block'
 											) }
-											className="mt10"
+											className="csbch-mt10"
 											checked={ outputOption }
 											onChange={ ( val ) =>
 												setAttributes( {
@@ -344,7 +343,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 											/>
 										</PanelRow>
 										<UnitControl
-											className="mt0"
+											className="csbch-mt0"
 											label={ __(
 												'Width',
 												'code-snippets-block'
@@ -401,14 +400,14 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 											beforeIcon="grid-view"
 										/>
 										<PanelRow>
-											<Label className="mt0">
+											<Label className="csbch-mt0">
 												{ __(
 													'Align',
 													'code-snippets-block'
 												) }
 											</Label>
 											<SelectControl
-												className="mt10"
+												className="csbch-mt10"
 												options={ align }
 												value={ layout?.align }
 												onChange={ ( val ) =>
@@ -575,7 +574,6 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 										) }
 
 										<ColorsControl
-											className="mt-10"
 											value={ safeColors(
 												clipBoardColors
 											) }
@@ -589,8 +587,11 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 										{ copyBtnOption !== 'Text' && (
 											<>
 												<PanelRow>
-													<Label className="mt-10">
-														Icon Size
+													<Label className="">
+														{ __(
+															'Icon Size',
+															'code-snippets-block'
+														) }
 													</Label>{ ' ' }
 													<Device />{ ' ' }
 												</PanelRow>
@@ -636,7 +637,6 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 											/>
 
 											<ColorsControl
-												className="mt-10"
 												value={ safeColors(
 													outputColors
 												) }

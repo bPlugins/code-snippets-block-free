@@ -93,37 +93,37 @@ export const generalStyleTabs = [
 
 export const toolTipPresets = [
 	{
-		label: 'Default',
+		label: __( 'Default', 'code-snippets-block' ),
 		value: 'default',
 		height: 'auto',
 		width: '160px',
 	},
 	{
-		label: 'Dark',
+		label: __( 'Dark', 'code-snippets-block' ),
 		value: 'dark',
 		height: 'auto',
 		width: '160px',
 	},
 	{
-		label: 'Tomorrow',
+		label: __( 'Tomorrow', 'code-snippets-block' ),
 		value: 'tomorrow',
 		height: 'auto',
 		width: '160px',
 	},
 	{
-		label: 'Solarized-Light',
+		label: __( 'Solarized-Light', 'code-snippets-block' ),
 		value: 'solarizedLight',
 		height: 'auto',
 		width: '160px',
 	},
 	{
-		label: 'Twilight',
+		label: __( 'Twilight', 'code-snippets-block' ),
 		value: 'twilight',
 		height: 'auto',
 		width: '160px',
 	},
 	{
-		label: 'Porple',
+		label: __( 'Porple', 'code-snippets-block' ),
 		value: 'porple',
 		height: 'auto',
 		width: '160px',

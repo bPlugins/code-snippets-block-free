@@ -17,9 +17,9 @@ $primaryColor: #4527a4;
 		text-transform: initial;
 	}
 
-	.bhcCodeHighlight {
+	.csbch-code {
 
-		.theme {
+		.csbch-theme {
 			position: relative;
 			height: 100%;
 
@@ -57,7 +57,7 @@ $primaryColor: #4527a4;
 
 			}
 
-			&.default {
+			&.csbch-theme-default {
 				pre code.hljs {
 					display: block;
 					overflow-x: auto;
@@ -172,7 +172,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.dark {
+			&.csbch-theme-dark {
 				pre code.hljs {
 					display: block;
 					overflow-x: auto;
@@ -235,7 +235,7 @@ $primaryColor: #4527a4;
 
 			}
 
-			&.tomorrow {
+			&.csbch-theme-tomorrow {
 				code.hljs {
 					display: block;
 					overflow-x: auto;
@@ -350,7 +350,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.solarizedLight {
+			&.csbch-theme-solarizedLight {
 				pre code.hljs {
 					display: block;
 					overflow-x: auto;
@@ -490,7 +490,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.twilight {
+			&.csbch-theme-twilight {
 				pre code.hljs {
 					display: block;
 					overflow-x: auto;
@@ -630,7 +630,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			&.porple {
+			&.csbch-theme-porple {
 				pre code.hljs {
 					display: block;
 					overflow-x: auto;
@@ -770,7 +770,7 @@ $primaryColor: #4527a4;
 				}
 			}
 
-			.bchClickToCopy {
+			.csbch-copy {
 				position: absolute;
 				top: 5px;
 				right: 15px;
@@ -789,22 +789,22 @@ $primaryColor: #4527a4;
 				padding: 2px 5px;
 			}
 
-			.bchIcon {
+			.csbch-copied-icon {
 				transform: translateY(3px);
 			}
 		}
 	}
 
 	//headerOne
-	.headerOne {
-		.code-header {
+	.csbch-header-one {
+		.csbch-header {
 			margin-bottom: -1px;
 			width: 100%;
 			text-align: left;
 		}
 	}
 
-	.csb-output-title {
+	.csbch-output-title {
 		margin: 14px 0px;
 	}
 

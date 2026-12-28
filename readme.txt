@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, prosanta10
 Tags: code snippets, code block, syntax highlighting, code highlight, gutenberg block
 Tested up to: 7.2
-Stable tag: 1.1.10
+Stable tag: 1.1.11
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -19,9 +19,9 @@ Create syntax-highlighted, copy-ready code snippets in Gutenberg with responsive
 
 Code Snippets Block shows programming code with syntax highlighting, visual themes and a copy-to-clipboard button. Use it for technical tutorials, API examples, documentation, knowledge bases and developer portfolios, without writing custom code.
 
-It works in the WordPress block editor and highlights all major languages, including PHP, JavaScript, Python, HTML, CSS, JSON and SQL.
+It works in the WordPress block editor and highlights 25 languages, including PHP, JavaScript, Python, HTML, CSS, JSON and SQL.
 
-### Free Features
+### Free Features 
 
 - **One-Click Copy Button:** Readers copy the whole snippet in one click. The button shows text or an icon, and you can style it.
 - **6 Syntax Themes:** Solid, Dark, Tomorrow, Solarized Light, Twilight and Porple, plus two header styles.
@@ -32,7 +32,7 @@ It works in the WordPress block editor and highlights all major languages, inclu
 - **Responsive:** Snippets wrap and resize on mobile, tablet and desktop.
 - **Shortcode:** Save a snippet once under Code Snippets and show it anywhere with `[csb_code id="123"]`, including Elementor and theme templates.
 - **Duplicate:** Copy a saved snippet, with all its settings, as a new draft.
-- **Loads Only Where Needed:** Scripts and styles load only on pages that show the block.
+- **Loads Only Where Needed:** The script loads only on pages that show the block. So does the stylesheet, with a block theme or on WordPress 6.9 and later.
 
 ### Pro Version
 
@@ -115,7 +115,7 @@ Yes, it will work with any standard WordPress theme.
 
 = Which programming languages does it support? =
 
-The block highlights all major languages, including PHP, JavaScript, Python, HTML, CSS, JSON, and SQL.
+The block highlights 25 languages: HTML, CSS, SCSS, Less, JavaScript, TypeScript, PHP, Ruby, JSON, HTTP, XML, Rust, Dart, Java, SQL, Go, Kotlin, Julia, Python, Swift, Scala, Haskell, Perl, C and C++.
 
 = Can visitors copy the code from my site? =
 
@@ -133,9 +133,13 @@ Yes, with the Code Diff / Comparison block of the separate Pro plugin, which pro
 
 Yes. Choose one of 6 themes and change colors, fonts, spacing and more in the block sidebar.
 
+= Which class names can I use in custom CSS? =
+
+The ones that start with `csbch-`, for example `.csbch-header`, `.csbch-copy` and `.csbch-output`. Sites that used the plugin before version 1.1.11 also keep the older names (`.code-header`, `.bchClickToCopy`, `.csb-output` and so on). A developer can turn the older names on or off with the `csbch_legacy_classes` filter.
+
 = Will this plugin slow down my site? =
 
-Pages without the block load nothing from this plugin. A page with it loads one script with the highlighter (about 50 KB compressed) and one stylesheet from your own site.
+With a block theme, or on WordPress 6.9 and later, pages without the block load nothing from this plugin. With a classic theme on WordPress 6.5 to 6.8, WordPress loads the block's small stylesheet on every page. A page with it loads one script with the highlighter (about 50 KB compressed) and one stylesheet from your own site.
 
 = Why does part of my code disappear after I save the post? =
 
@@ -169,8 +173,8 @@ You can post your questions on the [support forum](https://wordpress.org/support
 
 The JavaScript and CSS in the `build/` folder are compiled. The non-minified source code is public on GitHub, where you can report bugs and contribute:
 
-* **Plugin source:** https://github.com/bPlugins/code-snippets-block-free – tag `v1.1.10`
-* **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v3.1.2` (commit 0a9d0dc)
+* **Plugin source:** https://github.com/bPlugins/code-snippets-block-free – tag `v1.1.11`
+* **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v3.1.2`
 
 To build: clone both into one folder (`wp-content/plugins/code-snippets-block` and
 `wp-content/plugins/bpl-tools`), check out the tags above, then run `npm ci` and
@@ -190,12 +194,13 @@ Off by default on every site, including sites updated from earlier versions.
 = Plugin dashboard (Demo & Help) =
 The Demo & Help pages are shown only to users who can manage options (administrators). Nothing on them loads from another server. The services below are reached only when you click a link, and they open in a new browser tab.
 
+* **Help links** (`https://bplugins.com`, `https://facebook.com` and `https://wordpress.org`): only when an administrator clicks Documentation, Support, Community, Feature request, Leave a review, the changelog or a product page link. Your browser opens that site and sends it your IP address and browser details, as on any visit. Nothing from your site is sent. bPlugins: [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/). Facebook: [Terms](https://www.facebook.com/terms.php) | [Privacy Policy](https://www.facebook.com/privacy/policy/). WordPress.org: [Privacy Policy](https://wordpress.org/about/privacy/).
 * **Live demos** (`https://bblockswp.com`): only after you click a live demo on the **Demos** or **Blocks** page. The demo page opens on bPlugins' demo site. Your browser sends its IP address and browser details to that site. Nothing from your site is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only after you click a Buy button on the **Pricing** or **Feature Comparison** page, to buy the separate Code Snippets Block Pro plugin. The link carries only the product, plan, number of sites and billing cycle. The checkout is Freemius' own page: what you enter there goes to Freemius, and it loads Freemius scripts and may use Google Analytics, set by Freemius. The plugin itself loads no Freemius script. [Terms](https://freemius.com/terms/) | [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
 
-Code Snippets Block bundles the libraries below.
+Code Snippets Block bundles the libraries below. Their copyright notices and full licence texts are in `licenses.txt`.
 
 = highlight.js 11.12.0 =
 
@@ -203,6 +208,7 @@ Code Snippets Block bundles the libraries below.
 * **Source:** [https://github.com/highlightjs/highlight.js](https://github.com/highlightjs/highlight.js)
 * **License:** BSD-3-Clause – [https://github.com/highlightjs/highlight.js/blob/main/LICENSE](https://github.com/highlightjs/highlight.js/blob/main/LICENSE)
 * **Purpose:** Syntax highlighting in the block, in the editor and on your site.
+* **Version:** kept at 11.12.0 on purpose. 11.13.0 colors some existing CSS, SCSS, PHP, TypeScript and HTTP snippets differently, so an update would change how published code looks.
 
 = highlightjs-line-numbers.js 2.9.1 =
 
@@ -213,9 +219,10 @@ Code Snippets Block bundles the libraries below.
 
 = Also compiled into build/ =
 
-* react-select 5.10.2 – MIT – [https://github.com/JedWatson/react-select](https://github.com/JedWatson/react-select) – the language picker in the block's settings. It brings Emotion 11.14.0 (MIT – [https://github.com/emotion-js/emotion](https://github.com/emotion-js/emotion)), Stylis 4.2.0 (MIT – [https://github.com/thysultan/stylis](https://github.com/thysultan/stylis)), Floating UI 1.7.6 (MIT – [https://github.com/floating-ui/floating-ui](https://github.com/floating-ui/floating-ui)), memoize-one 6.0.0 (MIT – [https://github.com/alexreardon/memoize-one](https://github.com/alexreardon/memoize-one)), react-is 16.13.1 (MIT – [https://github.com/facebook/react](https://github.com/facebook/react)) and hoist-non-react-statics 3.3.2 (BSD-3-Clause – [https://github.com/mridgway/hoist-non-react-statics](https://github.com/mridgway/hoist-non-react-statics))
+* react-select 5.10.2 – MIT – [https://github.com/JedWatson/react-select](https://github.com/JedWatson/react-select) – the language picker in the block's settings. It brings Emotion 11.14.0 (MIT – [https://github.com/emotion-js/emotion](https://github.com/emotion-js/emotion)), Stylis 4.2.0 (MIT – [https://github.com/thysultan/stylis](https://github.com/thysultan/stylis)), Floating UI 1.7.6 (MIT – [https://github.com/floating-ui/floating-ui](https://github.com/floating-ui/floating-ui)), memoize-one 6.0.0 (MIT – [https://github.com/alexreardon/memoize-one](https://github.com/alexreardon/memoize-one)), react-is 16.13.1 (MIT – [https://github.com/facebook/react](https://github.com/facebook/react)), hoist-non-react-statics 3.3.2 (BSD-3-Clause – [https://github.com/mridgway/hoist-non-react-statics](https://github.com/mridgway/hoist-non-react-statics)), use-isomorphic-layout-effect 1.2.1 (MIT – [https://github.com/Andarist/use-isomorphic-layout-effect](https://github.com/Andarist/use-isomorphic-layout-effect)) and the Babel runtime helpers 7.28.4 (MIT – [https://github.com/babel/babel](https://github.com/babel/babel))
 * immer 11.2.26 – MIT – [https://github.com/immerjs/immer](https://github.com/immerjs/immer) – updates the block's settings
 * React Router 7.18.8 – MIT – [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router) – Demo & Help navigation
+* react-dom 18.3.1 – MIT – [https://github.com/facebook/react](https://github.com/facebook/react) – only its small `client.js` file; React itself comes from WordPress
 * bpl-tools 3.1.2 – GPL-2.0-or-later – [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools) – block controls and dashboard pages (see Source Code)
 
 = Images =
@@ -226,97 +233,44 @@ Code Snippets Block bundles the libraries below.
 
 == Changelog ==
 
+= 1.1.11 - 28 December, 2026 =
+* Fix: Code that contains HTML entities (such as &amp;lt; or &amp;nbsp;), quotes or [shortcodes] is shown and copied exactly as it was typed. Before, entities were decoded, shortcodes ran, and some snippets stayed empty.
+* Security: A typed copy of the block's markup can no longer cover the page with styled output text or change the look of another block (Contributor role and above).
+* Security: The alignment, language, font and color values saved in a block are checked before they are used. A quote in a font setting no longer removes the block's styles, and a color can no longer load a file in the editor (Contributor role and above).
+* Security: The "Getting Started" steps of the dashboard are no longer printed as raw HTML, so a translation cannot add markup to them.
+* Update: The block's class names on the page start with "csbch-". Sites that already use the plugin keep the old names next to the new ones, so custom CSS keeps working. New sites get only the new names; the "csbch_legacy_classes" filter changes this.
+* Update: The Pricing page of the dashboard has a check mark instead of a padlock.
+* Update: The links on the "Our Plugins" page use the site's own admin address.
+* Update: The editor styles of the block apply only to its own settings, and more unused code and styles are left out of the build.
+* Update: "External Services" names the help links of the dashboard.
+* Update: The licence texts of the bundled libraries are in licenses.txt, and the readme lists all of them.
+* Update: The names of the blocks, demos, features and plans in the dashboard can be translated.
+* Fix: The theme buttons, "Copy Button Type" and "Icon Size" in the block's settings can be translated.
+
 = 1.1.10 - 26 December, 2026 =
 * Security: The block's output text is printed as filtered HTML and no longer through a data attribute, where text typed as "&lt;img …&gt;" could turn into a real tag and run a script (stored XSS, Contributor role and above).
-* Security: Colors, sizes and shadows saved in a block can no longer load a file from another site, and a typed copy of the block can no longer add styles to the whole page (Contributor role and above). Values that are saved normally look the same.
+* Security: Colors, sizes and shadows saved in a block no longer load a file from another site on the page, and the id of a typed copy of the block can no longer add styles to the whole page (Contributor role and above). Values that are saved normally look the same.
 * Security: The REST API lists code snippets only to users who can edit posts. Pages, blocks and the [csb_code] shortcode are not affected; a site that reads snippets from outside can turn the public list back on with the "csbch_public_rest" filter.
 * Fix: The "Demo & Help" pages are no longer blank on WordPress versions such as 6.5.
-* Fix: Code keeps its indentation on the page, and the copy button copies it exactly as it was typed.
+* Fix: Code keeps its indentation on the page and when it is copied.
 * Fix: Opening a post with the block no longer marks it as changed, and a header that was turned off stays off.
 * Fix: The header's Text Color setting is a plain color picker; gradients and images never worked there.
 * Fix: "Copy", "Copied" and "Output" on the page and the shortcode box in the editor can be translated.
 * Fix: The block's code colors apply only inside the block, not to other code on the page or in the editor.
 * Fix: Line numbers are shown in the editor too, not only on the page.
 * Update: highlight.js is loaded once, inside the block's own script, instead of twice.
-* Update: The dashboard has a new layout. The Blocks and Demos pages list what belongs to the separate Pro plugin under its own heading, and the dashboard texts can be translated.
-* Update: The upgrade links in the dashboard have a plain arrow instead of a padlock or a crown.
-* Update: Styles the plugin does not use are left out of the build.
+* Update: The dashboard has a new layout. The Blocks and Demos pages list what belongs to the separate Pro plugin under its own heading, and most of the dashboard texts can be translated.
+* Update: The upgrade links in the dashboard header and on the Welcome page have a plain arrow instead of a padlock or a crown.
+* Update: Many styles the plugin does not use are left out of the build.
 * Update: The "Code Snippets" block category comes after WordPress's own categories.
 * Update: bpl-tools 3.1.2, React Router 7.18.8 and immer 11.2.26.
 
-= 1.1.9 - 12 December, 2026 =
-* Update: This plugin now contains only its free features. Themes, header styles, settings and blocks that belong to the separate Pro plugin were removed, together with every license check.
-* Update: Blocks saved with a theme or header style from the Pro plugin keep working and show the default free style.
-* Update: The "Demo & Help" dashboard keeps its Welcome, Blocks, Demos, Pricing and Feature Comparison pages. There is no license screen. Blocks of the separate Pro plugin are only listed, with a link to their demo and no switch. Theme preview images ship with the plugin, buy buttons and demos open in a new tab, and every remote request the dashboard makes is listed under "External Services".
-* New: "Load Google Fonts" on the Settings page, off by default on every site. Earlier versions loaded the block's fonts (Aleo by default) from Google on every page with the block; now nothing is requested from Google until an administrator turns it on, and until then the text uses your theme's font. Turn it on to get the earlier look back.
-* New: "Delete plugin data on uninstall" on the Settings page, off by default. While it is off, deleting the plugin keeps your code snippets and settings; while it is on, it also removes the Code Analytics data stored up to 1.1.8. Nothing is deleted while Code Snippets Block Pro is installed.
-* Fix: The block's editor styles no longer change the WordPress editor outside the block.
-* Update: The "Our Plugins" page only links to WordPress's own plugin screens; it no longer installs or activates plugins itself. Its list and icons ship with the plugin, so it requests nothing from WordPress.org.
-* Update: The Pricing and Feature Comparison pages show plans and prices that ship with the plugin, so they request nothing from api.bplugins.com.
-* Update: Code Snippets posts start with the Code block and can now hold other blocks too.
-* Update: React Router 7.18.7 and immer 11.2.14.
-* Update: The block is now named "Code Snippets" (WordPress has its own "Code" block) and is listed in its own "Code Snippets" category. Existing blocks are unchanged.
-* Security: A password-protected snippet is shown by the shortcode only after its password is entered.
-* Security: Style values saved in a block are cleaned before they are printed.
-* Security: The block's output text is filtered with wp_kses_post() before it is printed (formatting and links are kept), and a snippet that contains its own shortcode is printed only once.
-* Removed: Code Analytics, the sale page and the promo banner.
-* Update: highlight.js 11.12.0 and highlightjs-line-numbers.js 2.9.1.
-* Update: The full source code is in a public GitHub repository, and the bpl-tools library is linked at the exact version used (see "Source Code").
-* Fix: The plugin header declares "Requires PHP: 7.4".
-* Fix: Every translatable text uses the code-snippets-block text domain (the shortcode copy tooltip and the "Shadow:" label used other plugins' domains), and the block's editor and front-end texts can now be translated.
-* Update: Script and style handles, the block category, the Demo & Help page and the Duplicate action use the plugin's own "csbch" prefix. Old links to the Demo & Help page still open it. Snippets, blocks and the [csb_code] shortcode keep their names.
-* Removed: The usage-data opt-in SDK (freemius-lite). The plugin sends no usage data and shows no opt-in notice.
-* Security: The [csb_code] shortcode shows only published snippets to visitors.
-* Removed: Outdated translation files (translations are served by WordPress.org).
-* Removed: An unused bundled copy of CodeMirror (WordPress core already includes it); less JavaScript and CSS on pages with the block.
-
-= 1.1.8 - 2 December, 2026 =
-* Added: A seasonal sale page in the admin menu (removed in 1.1.9).
-
-= 1.1.7 - 17 November, 2026 =
-* Added: A sale banner on the plugin dashboard (removed in 1.1.9).
-
-= 1.1.6 - 15 November, 2026 =
-* New: Duplicate action for code snippets – creates a draft copy with all settings in one click.
-* New: Copy statistics for code snippets ("Copies (30 days)" and "Used in" columns) (removed in 1.1.9).
-
-= 1.1.5 - 13 July, 2026 =
-* Fixed plugin editor page install issue.
-* Some Assets optimization and performance issue fixed.
-
-= 1.1.4 - 12 July, 2026 =
-* Added dynamic assets loading.
-* Fixed assets loading issues.
-
-= 1.1.3 - 5 July, 2026 =
-* Updated all code blocks.
-* Fixed plugin register issue.
-
-= 1.1.2 - 29 June, 2026 =
-* Updated Dashboard for showcase blocks
-* (Pro) Run Python (WASM) block and JSON Explorer block responsive issues fixed
-
-= 1.1.0 - 23 June, 2026 =
-* (Pro) Added new 16 blocks, now part of the separate Pro plugin - Run Python (WASM), Code Screencast (Self-Typing), JSON Explorer, Regex Tester, Spotlight Code, Code Snapshot, API Try-It Console, Annotated Code, AI Code Explainer, Diagram as Code, Live Code Playground, Code Walkthrough / Steps, Code Diff / Comparison, Multi-Tab Code Switcher, Terminal / Command Line, Remote Code Embed.
-* Plugin title change and updated block title
-* Updated Dashboard for showcase blocks
-* performance issue fixed
-
-= 1.0.3 - 14 Oct, 2025 =
-* remove extra double
-
-= 1.0.2 - 27 April, 2025 =
-* border issues fixed;
-* Plugin title change, block title change and some assets updated
-
-= 1.0.1 - 22 April, 2025 =
-* Some issues fixed;
-* assets added;
-
-= 1.0.0 =
-* Initial Release
+The changes of older versions are in `changelog.txt`, inside the plugin folder.
 
 == Upgrade Notice ==
+
+= 1.1.11 =
+Code with HTML entities, quotes or [shortcodes] is shown and copied exactly as typed, plus security hardening. Existing blocks, shortcodes and custom CSS keep working.
 
 = 1.1.10 =
 Security release: fixes a stored XSS (Contributor role and above) in the block's output text. Please update. Existing blocks and shortcodes keep working.

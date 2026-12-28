@@ -141,6 +141,75 @@ export const cssSafe = ( value ) =>
 		? ''
 		: sanitizeCSSValue( String( value ) );
 
+const isColorText = ( value ) =>
+	'string' === typeof value && ( ! value || !! cssSafe( value ) );
+
+/**
+ * The saved attributes without quotes and backslashes in the values that go into the stylesheet.
+ *
+ * No setting of the block needs them, but a single open quote in a font category, a color or an image
+ * address makes the browser read the rest of the block's stylesheet as text, so its styles are lost.
+ * In an image address ("url") they are encoded, everywhere else removed. Saved posts are not changed.
+ *
+ * @param {*}      value Attributes, or a value inside them.
+ * @param {string} key   Its name.
+ * @return {*} The same shape, with clean text.
+ */
+export const cleanStyleValues = ( value, key = '' ) => {
+	if ( 'string' === typeof value ) {
+		return 'url' === key
+			? value.replace( /[\\"']/g, encodeQuote )
+			: value.replace( /[\\"']/g, '' );
+	}
+	if ( Array.isArray( value ) ) {
+		return value.map( ( item ) => cleanStyleValues( item ) );
+	}
+	if ( value && 'object' === typeof value ) {
+		return Object.fromEntries(
+			Object.entries( value ).map( ( [ name, item ] ) => [
+				name,
+				cleanStyleValues( item, name ),
+			] )
+		);
+	}
+	return value;
+};
+
+const encodeQuote = ( char ) =>
+	( { '\\': '%5C', '"': '%22', "'": '%27' } )[ char ];
+
+// Words (sans-serif, italic, line-through …) or a font weight.
+const TYPO_VALUE = /^(?:[a-z][a-z -]*|[1-9]\d{0,3})$/i;
+
+/**
+ * Typography for getTypoCSS() of bpl-tools: the settings that are picked from a list keep only a value
+ * such a list can hold. Anything else is left out, so the default applies.
+ *
+ * @param {Object} typo Saved typography.
+ * @return {Object} Typography.
+ */
+export const cleanTypo = ( typo ) => {
+	if ( ! typo || 'object' !== typeof typo ) {
+		return {};
+	}
+	const clean = { ...typo };
+	[
+		'fontCategory',
+		'fontWeight',
+		'fontStyle',
+		'textTransform',
+		'textDecoration',
+	].forEach( ( name ) => {
+		if ( clean[ name ] && ! TYPO_VALUE.test( String( clean[ name ] ) ) ) {
+			delete clean[ name ];
+		}
+	} );
+	if ( clean.fontFamily && 'string' !== typeof clean.fontFamily ) {
+		delete clean.fontFamily;
+	}
+	return clean;
+};
+
 /**
  * The colors of a ColorsControl (color, bg, gradient …) for the block sidebar.
  *
@@ -149,7 +218,8 @@ export const cssSafe = ( value ) =>
  * whoever opens the panel. Normal colors come back unchanged.
  *
  * @param {Object} colors Saved colors.
- * @return {Object} The same colors, without the ones that would load something.
+ * @return {Object} The same colors, without the ones that would load something. A color is always text:
+ *                  anything else (a list with a "url(…)" in it, for example) is dropped too.
  */
 export const safeColors = ( colors ) => {
 	if ( ! colors || 'object' !== typeof colors ) {
@@ -158,7 +228,9 @@ export const safeColors = ( colors ) => {
 	return Object.fromEntries(
 		Object.entries( colors ).map( ( [ key, value ] ) => [
 			key,
-			'string' === typeof value && ! cssSafe( value ) ? '' : value,
+			null === value || undefined === value || isColorText( value )
+				? value
+				: '',
 		] )
 	);
 };

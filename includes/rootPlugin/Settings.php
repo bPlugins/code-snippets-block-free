@@ -16,6 +16,8 @@
  * Delete plugin data on uninstall: off by default, so deleting the plugin keeps
  * every snippet and setting. uninstall.php reads it.
  *
+ * Old class names (no control on the page): see legacy_classes().
+ *
  * @package CodeSnippetsBlock
  */
 
@@ -34,6 +36,8 @@ class Settings {
 	const UNINSTALL_ACTION = 'csbch_save_uninstall_option';
 	const UNINSTALL_NONCE  = 'csbch_delete_data';
 
+	const LEGACY_OPTION = 'csbch_legacy_classes';
+
 	function __construct() {
 		add_action( 'wp_ajax_' . self::AJAX_ACTION, [ $this, 'save' ] );
 		add_action( 'wp_ajax_' . self::UNINSTALL_ACTION, [ $this, 'save_uninstall' ] );
@@ -48,6 +52,60 @@ class Settings {
 	 */
 	public static function google_fonts() {
 		return '1' === (string) get_option( self::OPTION, '0' );
+	}
+
+	/**
+	 * Whether the block also prints its class names of 1.1.10 and older (theme, code-header,
+	 * bchClickToCopy, csb-output …) next to the csbch- ones.
+	 *
+	 * On for every site that already had the plugin, because its custom CSS may use them. Only a site
+	 * that starts with 1.1.11 or newer stores "0", see on_activate(). To decide yourself:
+	 * add_filter( 'csbch_legacy_classes', '__return_false' ); // or '__return_true'
+	 *
+	 * @return bool
+	 */
+	public static function legacy_classes() {
+		return (bool) apply_filters( 'csbch_legacy_classes', '0' !== (string) get_option( self::LEGACY_OPTION, '1' ) );
+	}
+
+	/**
+	 * Activation: a site without any Code Snippets content is new, so it gets the new class names only.
+	 * An update does not run this, and a site with content is left alone: both keep the old names.
+	 *
+	 * @return void
+	 */
+	public static function on_activate() {
+		if ( false === get_option( self::LEGACY_OPTION ) && ! self::has_content() ) {
+			add_option( self::LEGACY_OPTION, '0' );
+		}
+	}
+
+	/**
+	 * Whether this site has a saved snippet, or the block in a post, template or widget.
+	 *
+	 * @return bool
+	 */
+	private static function has_content() {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one read when the plugin is activated; no API searches every post type and status.
+		$found = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'bch_block' OR post_content LIKE %s LIMIT 1",
+				'%' . $wpdb->esc_like( '<!-- wp:' . self::BLOCK ) . '%'
+			)
+		);
+
+		return $found || false !== strpos( (string) wp_json_encode( get_option( 'widget_block', [] ), JSON_UNESCAPED_SLASHES ), 'wp:' . self::BLOCK );
+	}
+
+	/**
+	 * window.csbchBlock for the block's scripts (utils/classes.js).
+	 *
+	 * @return string
+	 */
+	private static function block_data() {
+		return 'window.csbchBlock = ' . wp_json_encode( [ 'legacyClasses' => self::legacy_classes() ] ) . ';';
 	}
 
 	/**
@@ -137,20 +195,20 @@ class Settings {
 			'window.csbchGoogleFonts = ' . wp_json_encode( [
 				'enabled'     => $on,
 				'settingsUrl' => $on ? '' : self::settings_url(),
-			] ) . ';',
+			] ) . ';' . self::block_data(),
 			'before'
 		);
 	}
 
 	/**
-	 * The block's front-end script gets the flag only.
+	 * The block's front-end script gets the flags only.
 	 *
 	 * @return void
 	 */
 	public function view_data() {
 		wp_add_inline_script(
 			generate_block_asset_handle( self::BLOCK, 'viewScript' ),
-			'window.csbchGoogleFonts = ' . wp_json_encode( [ 'enabled' => self::google_fonts() ] ) . ';',
+			'window.csbchGoogleFonts = ' . wp_json_encode( [ 'enabled' => self::google_fonts() ] ) . ';' . self::block_data(),
 			'before'
 		);
 	}

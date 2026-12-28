@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Style';
 import MainArea from './MainArea';
+import { cls } from './utils/classes';
 import { RawHTML } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { setGoogleFonts } from '../../../../bpl-tools/utils/googleFonts';
@@ -15,7 +16,8 @@ setGoogleFonts( true === window.csbchGoogleFonts?.enabled );
  *
  * render.php prints it as markup, so WordPress has filtered it (wp_kses_post), also when somebody
  * typed a copy of the block's markup into a post. data-attributes is not filtered that way: its
- * outputText is only there on pages cached before the update, and is cleaned before use.
+ * outputText is only there on pages cached before 1.1.10 (or in such a typed copy), so only simple
+ * tags are kept, without inline styles: a styled <span> could cover the whole page.
  *
  * @param {Element} el         Block wrapper.
  * @param {Object}  attributes Parsed data-attributes.
@@ -26,8 +28,17 @@ const getOutputHTML = ( el, attributes ) => {
 	if ( data ) {
 		return ( data.querySelector( 'template' ) || data ).innerHTML;
 	}
-	return sanitizeHTML( attributes?.outputText );
+	return sanitizeHTML( attributes?.outputText, { style: false } );
 };
+
+/**
+ * The element render.php prints the code into. The second name is the one up to 1.1.10, for cached pages.
+ *
+ * @param {Element} el Block wrapper.
+ * @return {Element|null} The element, or null when this is not a block that render.php printed.
+ */
+const getCodeData = ( el ) =>
+	el.querySelector( 'pre.csbch-code-data, pre.bchCodeData' );
 
 /**
  * The code, as it was typed: its indentation and spaces are part of it.
@@ -39,7 +50,7 @@ const getOutputHTML = ( el, attributes ) => {
  * @return {string|Array} Code, or an empty list without one.
  */
 const getCode = ( el ) => {
-	const json = el.querySelector( 'pre.bchCodeData' )?.textContent?.trim();
+	const json = getCodeData( el )?.textContent?.trim();
 	if ( ! json ) {
 		return [];
 	}
@@ -51,32 +62,27 @@ const getCode = ( el ) => {
 };
 
 /**
- * The wrapper's id, which Style.js puts into its CSS selectors.
+ * The id the block's styles are written for. It goes on an element inside the wrapper.
  *
- * render.php always prints "bhcCodeHighlight-<number>", but somebody can type a copy of the block
- * into a post with an id such as "x{}body{…}", which would add rules for the whole page. An id that
- * is not a plain name is replaced, so the block still shows and its styles stay its own.
+ * It is new on every page view and never read from the page: somebody can type a copy of the block
+ * into a post with the id of another block or of a part of the theme, and its colors and sizes would
+ * then apply there. The wrapper keeps the id that render.php printed, so links to it still work.
  *
- * @param {Element} el    Block wrapper.
- * @param {number}  index Position of the block on the page.
- * @return {string} An id that is safe in a selector.
+ * @param {number} index Position of the block on the page.
+ * @return {string} An id nobody can know beforehand.
  */
-const getSafeId = ( el, index ) => {
-	if ( ! /^[a-z][\w-]*$/i.test( el.id ) ) {
-		el.id = `csbch-code-${ index }`;
-	}
-	return el.id;
-};
+const getStyleId = ( index ) =>
+	`csbch-code-${ index }-${ Math.random().toString( 36 ).slice( 2, 10 ) }`;
 
-// Class names on the page (bhcCodeHighlight, theme, code-header, headerOne, bchClickToCopy, csb-output,
-// output-content …) are generic, but kept on purpose: site owners may have custom CSS that targets
-// them, and renaming would break it. Their styles are scoped to the block, so they affect nothing
-// else. New class names use the csbch prefix.
 document.addEventListener( 'DOMContentLoaded', () => {
 	const codeHighLightEles = document.querySelectorAll(
 		'.wp-block-bch-code-highlight'
 	);
 	codeHighLightEles?.forEach( ( codeHighlightEle, index ) => {
+		if ( ! getCodeData( codeHighlightEle ) ) {
+			return;
+		}
+
 		let attributes = {};
 		let codeContent = [];
 		try {
@@ -95,24 +101,38 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			? getOutputHTML( codeHighlightEle, attributes )
 			: '';
 
+		const styleId = getStyleId( index );
+
 		createRoot( codeHighlightEle ).render(
 			<>
-				<Style
-					attributes={ attributes }
-					id={ getSafeId( codeHighlightEle, index ) }
-				/>
-				<div>
+				<Style attributes={ attributes } id={ styleId } />
+				<div id={ styleId }>
 					<Directory
 						attributes={ attributes }
 						codeContent={ codeContent }
 					/>
 					{ attributes?.outputOption && (
-						<div className="csb-output">
-							<h4 className="csb-output-title">
+						<div className={ cls( 'csbch-output', 'csb-output' ) }>
+							<h4
+								className={ cls(
+									'csbch-output-title',
+									'csb-output-title'
+								) }
+							>
 								{ __( 'Output :', 'code-snippets-block' ) }
 							</h4>
-							<div className="output-content">
-								<div className="csb-output-content">
+							<div
+								className={ cls(
+									'csbch-output-box',
+									'output-content'
+								) }
+							>
+								<div
+									className={ cls(
+										'csbch-output-content',
+										'csb-output-content'
+									) }
+								>
 									<RawHTML>{ outputHTML }</RawHTML>
 								</div>
 							</div>
@@ -132,7 +152,7 @@ const Directory = ( { attributes, codeContent } ) => {
 	}
 
 	return (
-		<div className="bhcCodeHighlight">
+		<div className={ cls( 'csbch-code', 'bhcCodeHighlight' ) }>
 			<MainArea attributes={ attributes } codeContent={ codeContent } />
 		</div>
 	);

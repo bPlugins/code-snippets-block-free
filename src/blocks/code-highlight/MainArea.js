@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import hljs from './utils/hljs';
+import { cls } from './utils/classes';
 import { CopyDoneIcon, headerIcon } from './utils/icons';
 import { HeaderThemeChange, safeHeader, safeTheme } from './utils/options';
 
@@ -17,6 +18,13 @@ const MainArea = ( { attributes, codeContent } ) => {
 	// Values saved by another edition of the block fall back to the default look.
 	const theme = safeTheme( attributes?.theme );
 	const headerThemeOpt = safeHeader( attributes?.headerThemeOpt );
+
+	// The language becomes a class name, so only one that highlight.js knows is used (aliases such as
+	// "js" too). Anything else was shown without colors before, and still is.
+	const codeLanguage =
+		'string' === typeof language && hljs.getLanguage( language )
+			? language
+			: 'plaintext';
 
 	const codeString = `${ codeContent }`;
 
@@ -85,12 +93,17 @@ const MainArea = ( { attributes, codeContent } ) => {
 				/>
 			) }
 
-			<div className={ `theme ${ theme }` }>
+			<div
+				className={ `${ cls( 'csbch-theme', 'theme' ) } ${ cls(
+					`csbch-theme-${ theme }`,
+					theme
+				) }` }
+			>
 				<pre>
 					<code
 						ref={ codeRef }
 						key={ key }
-						className={ `language-${ language } hljs` }
+						className={ `language-${ codeLanguage } hljs` }
 					>
 						{ codeString }
 					</code>
@@ -102,8 +115,13 @@ const MainArea = ( { attributes, codeContent } ) => {
 					if ( copyBtnOption === 'Text' ) {
 						return (
 							<button
-								className={ `bchClickToCopy ${
-									copied ? 'disable' : ''
+								className={ `${ cls(
+									'csbch-copy',
+									'bchClickToCopy'
+								) } ${
+									copied
+										? cls( 'csbch-copied', 'disable' )
+										: ''
 								}` }
 								onClick={ handleCopy }
 								disabled={ copied }
@@ -114,8 +132,19 @@ const MainArea = ( { attributes, codeContent } ) => {
 					}
 					return (
 						<span
-							className={ `bchClickToCopy  ${
-								copied ? 'disable bchIcon' : ''
+							className={ `${ cls(
+								'csbch-copy',
+								'bchClickToCopy'
+							) } ${
+								copied
+									? `${ cls(
+											'csbch-copied',
+											'disable'
+									  ) } ${ cls(
+											'csbch-copied-icon',
+											'bchIcon'
+									  ) }`
+									: ''
 							}` }
 							onClick={ handleCopy }
 							onKeyDown={ ( e ) => {

@@ -21,7 +21,6 @@ import {
 	searchIcon,
 	externalIcon,
 } from '../../../../bpl-tools/Admin/utils/icons';
-import { sanitizeSVG } from '../../../../bpl-tools/utils/common';
 
 import '../../../../bpl-tools/Admin/Demos/style.scss';
 
@@ -181,19 +180,7 @@ const Demos = ( { name, demoInfo } ) => {
 					rel="noopener noreferrer"
 				>
 					{ card.categoryIcon && (
-						<div className="cardIcon">
-							{ 'string' === typeof card.categoryIcon ? (
-								<span
-									dangerouslySetInnerHTML={ {
-										__html: sanitizeSVG(
-											card.categoryIcon
-										),
-									} }
-								/>
-							) : (
-								card.categoryIcon
-							) }
-						</div>
+						<div className="cardIcon">{ card.categoryIcon }</div>
 					) }
 					<span className="cardCat">{ card.category }</span>
 					<h3 className="cardTitle">{ card.title }</h3>

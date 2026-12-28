@@ -9,6 +9,7 @@ import Settings from './Settings';
 import Style from './Style';
 
 import MainArea from './MainArea';
+import { cls } from './utils/classes';
 import FrontShortCode from '../../shortcode/FrontendShortCode';
 
 const Edit = ( props ) => {
@@ -37,7 +38,7 @@ const Edit = ( props ) => {
 	// Nothing writes the cId attribute any more: a new value on every load marked each post as
 	// changed. It stays declared in block.json, because saved blocks contain it.
 	useEffect( () => tabController(), [ isSelected ] );
-	const id = `bhcCodeHighlight-${ clientId }`;
+	const id = `csbch-code-${ clientId }`;
 
 	const codes = `<!DOCTYPE html>
 <html>
@@ -67,7 +68,12 @@ const Edit = ( props ) => {
 						/>
 					) }
 					{ ! code ? (
-						<div className="bhcCodeHighlight">
+						<div
+							className={ cls(
+								'csbch-code',
+								'bhcCodeHighlight'
+							) }
+						>
 							<MainArea
 								attributes={ attributes }
 								setAttributes={ setAttributes }
@@ -75,7 +81,12 @@ const Edit = ( props ) => {
 							/>
 						</div>
 					) : (
-						<div className="bhcCodeHighlight">
+						<div
+							className={ cls(
+								'csbch-code',
+								'bhcCodeHighlight'
+							) }
+						>
 							<MainArea
 								attributes={ attributes }
 								setAttributes={ setAttributes }
@@ -84,14 +95,27 @@ const Edit = ( props ) => {
 						</div>
 					) }
 					{ attributes?.outputOption && (
-						<div className="csb-output">
-							<h4 className="csb-output-title">
+						<div className={ cls( 'csbch-output', 'csb-output' ) }>
+							<h4
+								className={ cls(
+									'csbch-output-title',
+									'csb-output-title'
+								) }
+							>
 								{ __( 'Output :', 'code-snippets-block' ) }
 							</h4>
-							<div className="output-content">
+							<div
+								className={ cls(
+									'csbch-output-box',
+									'output-content'
+								) }
+							>
 								<RichText
 									tagName="div"
-									className="csb-output-content"
+									className={ cls(
+										'csbch-output-content',
+										'csb-output-content'
+									) }
 									value={ attributes.outputText }
 									onChange={ ( value ) =>
 										setAttributes( { outputText: value } )

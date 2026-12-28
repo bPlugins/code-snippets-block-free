@@ -11,13 +11,13 @@
  *   full-align width (WordPress already sets it), the dashicon margin on every
  *   icon button, the sale notice (.onSale), the block icon color
  *   (svg.bPlBlockIcon), which this plugin's icon does not use but which recolored
- *   the icons of other bPlugins blocks, and the calendar of a date picker
- *   (.CalendarDay).
- * - Editor, scoped: the spacing helpers (.mt10, .gap5, ...) apply only inside the
- *   block sidebar, popovers and modals, where the bpl-tools controls use them.
- *   Not narrowed further on purpose: WordPress prints popovers and modals outside
- *   the block sidebar, with no class of this plugin around them, so a tighter
- *   scope would take the spacing away from the controls in existing blocks.
+ *   the icons of other bPlugins blocks, the calendar of a date picker
+ *   (.CalendarDay), and the rules for controls this block does not have.
+ * - Editor, scoped: the spacing helpers (.mt10, .mb5, ...) apply only inside this
+ *   plugin's settings (.csbchTabPanel) and the popovers its bpl-tools controls
+ *   open (.bPlDropdownPopover), which WordPress prints outside the sidebar.
+ * - Editor, renamed: the animation of the device switcher, so it cannot clash
+ *   with the one of another plugin that bundles bpl-tools.
  * - Dashboard (Admin/): the on/off switches, "Activate All" buttons and save
  *   messages of the block manager, the Blocks card, the Pro ad, the video window, the demo gallery, and the
  *   loading states and license switcher of the pages that request their plans.
@@ -27,11 +27,11 @@
  * or it shows unstyled. bpl-tools itself is not changed.
  */
 
-const EDITOR = /bpl-tools[\\/]Components[\\/]style\.scss$/;
+const EDITOR = /bpl-tools[\\/]Components[\\/](?!Button[\\/]).+\.scss$/;
 
-// Sass has already merged bpl-tools' Admin/style.scss into dashboard.scss.
+// Sass has already merged bpl-tools' Admin/style.scss into dashboard.scss. Only the dashboard uses Button.
 const DASHBOARD =
-	/(?:bpl-tools[\\/]Admin[\\/].+|src[\\/]Admin[\\/]dashboard)\.scss$/;
+	/(?:bpl-tools[\\/](?:Admin|Components[\\/]Button)[\\/].+|src[\\/]Admin[\\/]dashboard)\.scss$/;
 
 const EDITOR_DROP = new RegExp(
 	[
@@ -42,15 +42,43 @@ const EDITOR_DROP = new RegExp(
 		'^\\.bPlInspectorInfo\\s+\\.onSale(\\s|$)',
 		'svg\\.bPlBlockIcon$',
 		'\\.CalendarDay',
+		// Sizes of the settings tabs this block does not use.
+		'\\.bPlTabPanel\\.(?:small|mini)(?![\\w-])',
+		// Parts of bpl-tools, or of WordPress inside them, that no setting of this block shows.
+		`\\.(?:${ [
+			'components-datetime[\\w-]*',
+			'components-checkbox-control[\\w-]*',
+			'components-radio-control[\\w-]*',
+			'components-toggle-group-control[\\w-]*',
+			'components-form-token-field[\\w-]*',
+			'components-notice[\\w-]*',
+			// Class names WordPress generates in its development build only.
+			'css-[a-z0-9]+-[A-Za-z]+',
+			'bPlNowEditing',
+			'bPlInspectorInfo',
+			'bPlAutoTab',
+			'bPlToolbar',
+			'bPlCustomPopover[A-Za-z]*',
+			'bPlColorPopover',
+			'bPlMediaPlaceholder',
+			'bPlMediaArea',
+			'bplItemTitle',
+			'helpTooltip',
+			'helpItem',
+			'rateUs',
+			'flex[1-6]',
+		].join( '|' ) })(?![\\w-])`,
 	].join( '|' )
 );
 
 const UTILITY = /^\.(gap|mt|mb|ml|mr)\d+$/;
 
+// The spacing helpers the controls of this block use; the others are dropped.
+const UTILITY_USED = [ '.mt5', '.mt10', '.mt20', '.mb5' ];
+
 const SCOPES = [
-	'.block-editor-block-inspector',
-	'.components-popover',
-	'.components-modal__frame',
+	'.csbchTabPanel',
+	'.bPlDropdownPopover',
 ];
 
 const DASHBOARD_DROP = new RegExp(
@@ -75,12 +103,27 @@ const DASHBOARD_DROP = new RegExp(
 		'pricingFeatureCheck',
 		'bPlDashboardFeatureCompareLoading',
 		'fcSpinner',
+		// Billing cycle tabs: every plan is a one-time payment.
+		'pricingCycle(?:Wrap)?',
+		'pricingSave',
+		'videoBtn',
+		// The play button on the Welcome picture: this dashboard has no video.
+		'playBtn',
+		'bannerCaption',
+		// Button looks no page of this dashboard uses.
+		'variant-danger',
+		'variant-secondary',
+		'bPlButton[\\w.-]*\\.(?:white|outline)',
+		'size-(?:small|medium)',
 	].join( '|' ) })(?![\\w-])`
 );
 
 // Animations used only by the rules above.
 const KEYFRAMES_DROP =
-	/^(?:bPlToastSlideInUp|bPlVideoFadeIn|bPlVideoPop|bplPricingSpin|bplFeatureCompareSpin)$/;
+	/^(?:bPlToastSlideInUp|bPlVideoFadeIn|bPlVideoPop|bplPricingSpin|bPlVideoBtnSlideInRight|bPlVideoBtnSlideInLeft|bplFeatureCompareSpin)$/;
+
+// Old name => new name, in the editor stylesheet.
+const KEYFRAMES_RENAME = { bPlDeviceControlReveal: 'csbchDeviceReveal' };
 
 const isKeyframes = ( node ) =>
 	'atrule' === node?.type && /keyframes$/i.test( node.name );
@@ -104,6 +147,9 @@ const plugin = () => ( {
 			// A :where( .a, .b ) list also names parts that are used: look past it.
 			const selectors = rule.selectors.filter(
 				( s ) =>
+					( isDashboard ||
+						! UTILITY.test( s ) ||
+						UTILITY_USED.includes( s ) ) &&
 					! drop.test(
 						s.trim().replace( /:where\([^)]*\)/g, '' )
 					)
@@ -124,6 +170,21 @@ const plugin = () => ( {
 				rule.selectors = selectors;
 			}
 		} );
+
+		if ( ! isDashboard ) {
+			Object.entries( KEYFRAMES_RENAME ).forEach( ( [ from, to ] ) => {
+				const name = new RegExp( `\\b${ from }\\b`, 'g' );
+
+				root.walkAtRules( ( rule ) => {
+					if ( isKeyframes( rule ) ) {
+						rule.params = rule.params.replace( name, to );
+					}
+				} );
+				root.walkDecls( /^(-webkit-)?animation(-name)?$/, ( decl ) => {
+					decl.value = decl.value.replace( name, to );
+				} );
+			} );
+		}
 
 		if ( isDashboard ) {
 			root.walkAtRules( ( rule ) => {

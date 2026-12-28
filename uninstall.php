@@ -3,9 +3,10 @@
  * Runs when the plugin is deleted from the Plugins screen.
  *
  * Always removes what the old versions left that nothing uses any more: the
- * options of the removed Freemius Lite SDK and the "sale banner dismissed"
- * user meta. Code snippets (the bch_block post type), the settings and the
- * analytics data stored up to version 1.1.8 are deleted only when an
+ * options of the removed Freemius Lite SDK, the daily event of the removed
+ * analytics and the "sale banner dismissed" user meta. Code snippets (the
+ * bch_block post type), the settings and the analytics data stored up to
+ * version 1.1.8 are deleted only when an
  * administrator turned on "Delete plugin data on uninstall" on the dashboard's
  * Settings page (off by default), so by default reinstalling the plugin brings
  * every snippet back. On multisite each site follows its own setting.
@@ -51,6 +52,9 @@ $csbch_uninstall_site = function () {
 		delete_option( $csbch_option );
 	}
 
+	// The daily event of the removed analytics. An active plugin clears it itself (includes/plugin.php).
+	wp_clear_scheduled_hook( 'csb_insights_prune' );
+
 	if ( '1' !== (string) get_option( 'csbch_delete_data', '0' ) ) {
 		return;
 	}
@@ -71,6 +75,7 @@ $csbch_uninstall_site = function () {
 
 	// Settings.
 	delete_option( 'csbch_google_fonts' );
+	delete_option( 'csbch_legacy_classes' );
 	delete_option( 'csbDisabledBlocks' );
 
 	// Code Analytics data stored by versions up to 1.1.8.

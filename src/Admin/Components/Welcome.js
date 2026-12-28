@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import '../../../../bpl-tools/Admin/Welcome/style.scss';
 
 import Overview from '../../../../bpl-tools/Admin/Welcome/Overview/Base';
-import GettingStarted from '../../../../bpl-tools/Admin/Welcome/GettingStarted';
+import GettingStarted from './GettingStarted';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
 import Info from '../../../../bpl-tools/Admin/Welcome/Info';
 import { arrowRightIcon } from '../../../../bpl-tools/Admin/utils/icons';

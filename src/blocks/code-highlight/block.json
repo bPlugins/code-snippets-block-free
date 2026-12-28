@@ -10,12 +10,9 @@
 		"snippet",
 		"syntax highlighter"
 	],
-	"version": "1.1.10",
+	"version": "1.1.11",
 	"textdomain": "code-snippets-block",
 	"attributes": {
-		"align": {
-			"type": "string"
-		},
 		"cId": {
 			"type": "string",
 			"default": ""
