@@ -39,7 +39,6 @@ import Label from '../../../../bpl-tools/Components/Label/Label';
 import Typography from '../../../../bpl-tools/Components/Typography/Typography';
 import ShadowControl from '../../../../bpl-tools/Components/ShadowControl/ShadowControl';
 import { pxUnit, vhUnit } from '../../../../bpl-tools/utils/options';
-import { useEffect } from 'react';
 import { cssSafe, safeColors, themeChanges } from './utils/functions';
 import BorderControl from '../../../../bpl-tools/Components/Deprecated/BorderControl/BorderControl';
 import ThemeSwitcher from './utils/panel/ThemeSwitcher';
@@ -76,22 +75,6 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 	const [ DWidth, setDWidth ] = useState( 'tablet' );
 	const [ DHeight, setDHeight ] = useState( 'desktop' );
 	const [ typo, setTypo ] = useState( 'desktop' );
-
-	// ✅ Default Code
-	const defaultCode = `<!DOCTYPE html>
-<html>
-<body>
-  <script>
-    console.log("Hello World!");
-  </script>
-</body>
-</html>`;
-
-	useEffect( () => {
-		if ( ! code || code.trim() === '' ) {
-			setAttributes( { code: defaultCode } );
-		}
-	}, [ code, defaultCode, setAttributes ] );
 
 	return (
 		<>
@@ -659,7 +642,6 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 				<ThemeSwitcher
 					themes={ toolTipPresets }
 					value={ theme }
-					isTooltip={ false }
 					onChange={ ( val ) =>
 						setAttributes( themeChanges( val, attributes ) )
 					}

@@ -9,7 +9,7 @@ class Enqueue {
 		add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
 	}
 
-	function adminEnqueueScripts( $screen ) {
+	function adminEnqueueScripts() {
 		global $typenow;
 
 		// bch_block is the stored post type name: kept, see Init.php.

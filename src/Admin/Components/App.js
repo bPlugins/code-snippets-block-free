@@ -31,9 +31,8 @@ import {
 /**
  * Demo & Help dashboard of the free plugin.
  *
- * This plugin has no license screen. The Blocks page only lists the block
- * included here and names the blocks of the separate Pro plugin, with no
- * switches. Settings (bpl-tools Admin/Settings) holds the Google Fonts card
+ * This plugin has no license screen. The Blocks and Demos pages list only the
+ * block and the themes included here, with no switches. Settings (bpl-tools Admin/Settings) holds the Google Fonts card
  * and the Danger Zone toggle that uninstall.php reads.
  */
 const App = ( props ) => (

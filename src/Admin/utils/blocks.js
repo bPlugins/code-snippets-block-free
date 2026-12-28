@@ -1,30 +1,11 @@
 import { __ } from '@wordpress/i18n';
-import {
-	codeIcon,
-	codeTabsIcon,
-	terminalIcon,
-	remoteEmbedIcon,
-	codeStepsIcon,
-	codeDiffIcon,
-	playgroundIcon,
-	diagramIcon,
-	snapshotIcon,
-	apiTryitIcon,
-	annotationsIcon,
-	explainIcon,
-	pythonIcon,
-	screencastIcon,
-	jsonViewerIcon,
-	regexIcon,
-	spotlightIcon,
-} from './icons';
+import { codeIcon } from './icons';
 
 /**
  * The blocks this plugin ships, shown on the dashboard Blocks page.
  *
- * - `bch/code-highlight` is the free, required base block (always on).
- * - The other entries are blocks of the separate Pro plugin. They are not part of this
- *   plugin; the dashboard only lists them with a link to their demo.
+ * Only blocks of this plugin: `bch/code-highlight` is the required base block (always on).
+ * The blocks of the separate Pro plugin are not listed here.
  *
  * `name` MUST match the registered block name (see each block's block.json).
  */
@@ -36,133 +17,5 @@ export default [
 		demo: `https://bblockswp.com/demo/code-snippets-block-all-demo/`,
 		status: 'published',
 		required: true,
-	},
-	{
-		name: 'bch/code-tabs',
-		title: __( 'Multi-Tab Code Switcher', 'code-snippets-block' ),
-		icon: codeTabsIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-multi-tab-code-switcher/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/terminal',
-		title: __( 'Terminal / Command Line', 'code-snippets-block' ),
-		icon: terminalIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-terminal-command-line/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/remote-embed',
-		title: __( 'Remote Code Embed', 'code-snippets-block' ),
-		icon: remoteEmbedIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-remote-code-embed/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/code-steps',
-		title: __( 'Code Walkthrough / Steps', 'code-snippets-block' ),
-		icon: codeStepsIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-code-walkthrough-steps/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/code-diff',
-		title: __( 'Code Diff / Comparison', 'code-snippets-block' ),
-		icon: codeDiffIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-code-diff-comparison/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/playground',
-		title: __( 'Live Code Playground', 'code-snippets-block' ),
-		icon: playgroundIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-live-code-playground/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/diagram',
-		title: __( 'Diagram as Code', 'code-snippets-block' ),
-		icon: diagramIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-diagram-as-code/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/snapshot',
-		title: __( 'Code Snapshot', 'code-snippets-block' ),
-		icon: snapshotIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-code-snapshot/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/api-tryit',
-		title: __( 'API Try-It Console', 'code-snippets-block' ),
-		icon: apiTryitIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-api-try-it-console/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/annotations',
-		title: __( 'Annotated Code', 'code-snippets-block' ),
-		icon: annotationsIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-annotated-code/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/explain',
-		title: __( 'AI Code Explainer', 'code-snippets-block' ),
-		icon: explainIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-ai-code-explainer/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/python',
-		title: __( 'Run Python', 'code-snippets-block' ),
-		icon: pythonIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-run-python/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/screencast',
-		title: __( 'Code Screencast', 'code-snippets-block' ),
-		icon: screencastIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-code-screencast/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/json-viewer',
-		title: __( 'JSON Explorer', 'code-snippets-block' ),
-		icon: jsonViewerIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-json-explorer/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/regex',
-		title: __( 'Regex Tester', 'code-snippets-block' ),
-		icon: regexIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-regex-tester/`,
-		status: 'published',
-		pro: true,
-	},
-	{
-		name: 'bch/spotlight',
-		title: __( 'Spotlight Code', 'code-snippets-block' ),
-		icon: spotlightIcon,
-		demo: `https://bblockswp.com/demo/code-snippets-block-spotlight-code/`,
-		status: 'published',
-		pro: true,
 	},
 ];

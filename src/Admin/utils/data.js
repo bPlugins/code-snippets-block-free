@@ -17,30 +17,8 @@ import theme3 from '../../../assets/image/demos/theme-3.png';
 import theme4 from '../../../assets/image/demos/theme-4.png';
 import theme5 from '../../../assets/image/demos/theme-5.png';
 import theme6 from '../../../assets/image/demos/theme-6.png';
-import theme7 from '../../../assets/image/demos/theme-7.png';
-import theme8 from '../../../assets/image/demos/theme-8.png';
-import theme9 from '../../../assets/image/demos/theme-9.png';
-import theme10 from '../../../assets/image/demos/theme-10.png';
-import theme11 from '../../../assets/image/demos/theme-11.png';
-import theme12 from '../../../assets/image/demos/theme-12.png';
 import {
 	codeIcon,
-	codeTabsIcon,
-	terminalIcon,
-	remoteEmbedIcon,
-	codeStepsIcon,
-	codeDiffIcon,
-	playgroundIcon,
-	diagramIcon,
-	snapshotIcon,
-	apiTryitIcon,
-	annotationsIcon,
-	explainIcon,
-	pythonIcon,
-	screencastIcon,
-	jsonViewerIcon,
-	regexIcon,
-	spotlightIcon,
 	shortcodeTabIcon,
 	gutenbergTabIcon,
 	elementorTabIcon,
@@ -93,14 +71,14 @@ export const dashboardInfo = ( info ) => {
 		},
 		changelogs: [
 			{
-				version: '1.1.11 – 28 December, 2026',
+				version: '1.1.11 – 29 December, 2026',
 				type: 'update',
 				list: [
-					'<strong>Fixed:</strong> Code with HTML entities (&amp;lt;), quotes or [shortcodes] is shown and copied exactly as it was typed.',
-					'<strong>Security:</strong> A typed copy of the block can no longer cover the page or change another block.',
-					'<strong>Security:</strong> Alignment, language, fonts and colors saved in a block are checked before they are used, on the page and in the editor.',
-					'<strong>Update:</strong> The class names of the block start with "csbch-". Sites that already use the plugin keep the old names too, so custom CSS keeps working.',
-					'<strong>Update:</strong> The Pricing page has a check mark instead of a padlock.',
+					'<strong>Fixed:</strong> Code with HTML entities, quotes or [shortcodes] is shown and copied exactly as it was typed.',
+					'<strong>Fixed:</strong> The code field can be emptied, and the copy button also works when the browser refuses the clipboard.',
+					'<strong>Security:</strong> Values saved in a block can no longer affect the rest of the page or load a file in the editor.',
+					'<strong>Update:</strong> The class names of the block start with "csbch-". Sites that already use the plugin keep the old names too.',
+					'<strong>Update:</strong> The dashboard lists only the block and the themes of this plugin.',
 				],
 			},
 			{
@@ -457,261 +435,28 @@ export const demoInfo = {
 			title: __( 'Code Block Theme', 'code-snippets-block' ),
 			children: [
 				{
-					title: __( 'Default', 'code-snippets-block' ),
+					title: themeNames[ 0 ],
 					url: theme1,
 				},
 				{
-					title: __( 'Dark', 'code-snippets-block' ),
+					title: themeNames[ 1 ],
 					url: theme2,
 				},
 				{
-					title: __( 'Tomorrow', 'code-snippets-block' ),
+					title: themeNames[ 2 ],
 					url: theme3,
 				},
 				{
-					title: __( 'SolarizedLight', 'code-snippets-block' ),
+					title: themeNames[ 3 ],
 					url: theme4,
 				},
 				{
-					title: __( 'Twilight', 'code-snippets-block' ),
+					title: themeNames[ 4 ],
 					url: theme5,
 				},
 				{
-					title: __( 'Porple', 'code-snippets-block' ),
+					title: themeNames[ 5 ],
 					url: theme6,
-				},
-				{
-					title: __( 'White (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: theme7,
-				},
-				{
-					title: __( 'Github (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: theme8,
-				},
-				{
-					title: __( 'Gradient Light (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: theme9,
-				},
-				{
-					title: __( 'Vs Code-Dark (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: theme10,
-				},
-				{
-					title: __( 'Codepen Embed (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: theme11,
-				},
-				{
-					title: __( 'Far (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: theme12,
-				},
-			],
-		},
-		{
-			icon: codeTabsIcon,
-			title: __( 'Multi-Tab Code Switcher (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __(
-						'Multi-Tab Code Switcher (Pro)',
-						'code-snippets-block'
-					),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-multi-tab-code-switcher/',
-				},
-			],
-		},
-		{
-			icon: terminalIcon,
-			title: __( 'Terminal / Command Line (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __(
-						'Terminal / Command Line (Pro)',
-						'code-snippets-block'
-					),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-terminal-command-line/',
-				},
-			],
-		},
-		{
-			icon: remoteEmbedIcon,
-			title: __( 'Remote Code Embed (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __(
-						'Remote Code Embed (Pro)',
-						'code-snippets-block'
-					),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-remote-code-embed/',
-				},
-			],
-		},
-		{
-			icon: codeStepsIcon,
-			title: __(
-				'Code Walkthrough / Steps (Pro)',
-				'code-snippets-block'
-			),
-			children: [
-				{
-					title: __(
-						'Code Walkthrough / Steps (Pro)',
-						'code-snippets-block'
-					),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-code-walkthrough-steps/',
-				},
-			],
-		},
-		{
-			icon: codeDiffIcon,
-			title: __( 'Code Diff / Comparison (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __(
-						'Code Diff / Comparison (Pro)',
-						'code-snippets-block'
-					),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-code-diff-comparison/',
-				},
-			],
-		},
-		{
-			icon: playgroundIcon,
-			title: __( 'Live Code Playground (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __(
-						'Live Code Playground (Pro)',
-						'code-snippets-block'
-					),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-live-code-playground/',
-				},
-			],
-		},
-		{
-			icon: diagramIcon,
-			title: __( 'Diagram as Code (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __( 'Diagram as Code (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-diagram-as-code/',
-				},
-			],
-		},
-		{
-			icon: snapshotIcon,
-			title: __( 'Code Snapshot (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __( 'Code Snapshot (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-code-snapshot/',
-				},
-			],
-		},
-		{
-			icon: apiTryitIcon,
-			title: __( 'API Try-It Console (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __(
-						'API Try-It Console (Pro)',
-						'code-snippets-block'
-					),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-api-try-it-console/',
-				},
-			],
-		},
-		{
-			icon: annotationsIcon,
-			title: __( 'Annotated Code (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __( 'Annotated Code (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-annotated-code/',
-				},
-			],
-		},
-		{
-			icon: explainIcon,
-			title: __( 'AI Code Explainer (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __(
-						'AI Code Explainer (Pro)',
-						'code-snippets-block'
-					),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-ai-code-explainer/',
-				},
-			],
-		},
-		{
-			icon: pythonIcon,
-			title: __( 'Run Python (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __( 'Run Python (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-run-python/',
-				},
-			],
-		},
-		{
-			icon: screencastIcon,
-			title: __( 'Code Screencast (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __( 'Code Screencast (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-code-screencast/',
-				},
-			],
-		},
-		{
-			icon: jsonViewerIcon,
-			title: __( 'JSON Explorer (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __( 'JSON Explorer (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-json-explorer/',
-				},
-			],
-		},
-		{
-			icon: regexIcon,
-			title: __( 'Regex Tester (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __( 'Regex Tester (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-regex-tester/',
-				},
-			],
-		},
-		{
-			icon: spotlightIcon,
-			title: __( 'Spotlight Code (Pro)', 'code-snippets-block' ),
-			children: [
-				{
-					title: __( 'Spotlight Code (Pro)', 'code-snippets-block' ),
-					pro: true,
-					url: 'https://bblockswp.com/demo/code-snippets-block-spotlight-code/',
 				},
 			],
 		},

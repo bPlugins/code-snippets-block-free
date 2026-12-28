@@ -118,6 +118,11 @@ class Duplicate {
 			}
 		}
 
+		// The copy belongs to the current user, who may be an Administrator; its code is still the filtered one.
+		if ( SavedCode::is_filtered( $source ) ) {
+			update_post_meta( $new_id, SavedCode::META, '1' );
+		}
+
 		foreach ( get_object_taxonomies( self::POST_TYPE ) as $taxonomy ) {
 			$terms = wp_get_object_terms( $source->ID, $taxonomy, [ 'fields' => 'ids' ] );
 

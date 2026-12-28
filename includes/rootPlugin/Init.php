@@ -29,6 +29,8 @@ class Init {
 					'item_updated'   => __( 'Code Snippets Updated', 'code-snippets-block' ),
 				],
 				'public'        => false,
+				// Snippets have no page of their own, so no permalink rules either.
+				'rewrite'       => false,
 				'show_ui'       => true,
 				'show_in_rest'  => true,
 				'menu_icon'     => 'dashicons-media-code',

@@ -154,7 +154,7 @@ const Style = ( { attributes, id } ) => {
 		   }
 		}
 		${ directorySl } {
-			padding: ${ cssSafe( getBoxValue( padding ) ) };
+			padding: ${ cssSafe( getBoxValue( padding || {} ) ) };
 			${ getBackgroundCSS( background ) }
 			width:${ cssSafe( width?.desktop ) };
 			height: ${ cssSafe( height?.desktop === '0px' ? 'auto' : height?.desktop ) };

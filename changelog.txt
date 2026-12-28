@@ -1,18 +1,25 @@
 == Changelog ==
 
 = 1.1.11 - 28 December, 2026 =
-* Fix: Code that contains HTML entities (such as &amp;lt; or &amp;nbsp;), quotes or [shortcodes] is shown and copied exactly as it was typed. Before, entities were decoded, shortcodes ran, and some snippets stayed empty.
+* Fix: Code that contains HTML entities (such as &amp;lt; or &amp;nbsp;), quotes or [shortcodes] is shown and copied exactly as it was typed. Before, entities were decoded, shortcodes ran, and some snippets stayed empty. In snippets saved by Authors and Contributors, where WordPress stores < > & as entities, readers still see < > &.
 * Security: A typed copy of the block's markup can no longer cover the page with styled output text or change the look of another block (Contributor role and above).
 * Security: The alignment, language, font and color values saved in a block are checked before they are used. A quote in a font setting no longer removes the block's styles, and a color can no longer load a file in the editor (Contributor role and above).
 * Security: The "Getting Started" steps of the dashboard are no longer printed as raw HTML, so a translation cannot add markup to them.
 * Update: The block's class names on the page start with "csbch-". Sites that already use the plugin keep the old names next to the new ones, so custom CSS keeps working. New sites get only the new names; the "csbch_legacy_classes" filter changes this.
+* Update: The Blocks and Demos pages of the dashboard list only the block and the themes of this plugin.
 * Update: The Pricing page of the dashboard has a check mark instead of a padlock.
 * Update: The links on the "Our Plugins" page use the site's own admin address.
 * Update: The editor styles of the block apply only to its own settings, and more unused code and styles are left out of the build.
+* Update: The style of the line numbers applies only to the block's own code, not to numbered code of a theme or another plugin.
+* Fix: Deleting the plugin also removes its entry in the shared option of the old Freemius Lite SDK; the entries of other plugins stay. Snippets are kept while the Pro plugin is installed, also when its folder has another name.
 * Update: "External Services" names the help links of the dashboard.
 * Update: The licence texts of the bundled libraries are in licenses.txt, and the readme lists all of them.
-* Update: The names of the blocks, demos, features and plans in the dashboard can be translated.
+* Update: The names of the blocks, themes, features and plans in the dashboard can be translated.
+* Update: Floating UI 1.8.1 and the Babel runtime helpers 7.29.20.
 * Fix: The theme buttons, "Copy Button Type" and "Icon Size" in the block's settings can be translated.
+* Fix: The code field of the block can be emptied, and opening a post with an empty block no longer marks it as changed.
+* Fix: When the browser refuses the clipboard, the copy button uses the older way to copy, or selects the code.
+* Fix: The theme buttons in the block toolbar can be reached with the arrow keys.
 
 = 1.1.10 - 26 December, 2026 =
 * Security: The block's output text is printed as filtered HTML and no longer through a data attribute, where text typed as "&lt;img …&gt;" could turn into a real tag and run a script (stored XSS, Contributor role and above).

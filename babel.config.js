@@ -16,7 +16,7 @@ module.exports = {
 		],
 		// Lets the build drop bpl-tools icons this plugin does not use (see the file for why).
 		'./tools/babel-plugin-pure-icons',
-		// Leaves out three unused parts of bpl-tools (see the file for why).
+		// Leaves out unused parts of bpl-tools and marks this block's popovers (see the file for why).
 		'./tools/babel-plugin-drop-unused-bpl',
 	],
 };

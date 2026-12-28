@@ -1,28 +1,24 @@
-import { Button, Tooltip } from '@wordpress/components';
+import { Button, ToolbarItem } from '@wordpress/components';
 import './style.scss';
 
-/** The theme buttons in the block toolbar. */
+/** The theme buttons in the block toolbar. ToolbarItem makes them reachable with the arrow keys. */
 const ThemeSwitcher = ( {
 	themes = [],
-	isTooltip = false,
 	value = 'default',
 	onChange = () => {},
 } ) => (
 	<div className="csbch-theme-picker" style={ { display: 'flex' } }>
 		{ themes.map( ( theme ) => (
-			<Tooltip
+			<ToolbarItem
 				key={ theme.value }
-				text={ isTooltip ? theme.tooltip : null }
+				as={ Button }
+				className={ `csbch-theme-picker-btn ${
+					value === theme.value ? 'active' : ''
+				}` }
+				onClick={ () => onChange( theme.value ) }
 			>
-				<Button
-					className={ `csbch-theme-picker-btn ${
-						value === theme.value ? 'active' : ''
-					}` }
-					onClick={ () => onChange( theme.value ) }
-				>
-					<span>{ theme.label }</span>
-				</Button>
-			</Tooltip>
+				<span>{ theme.label }</span>
+			</ToolbarItem>
 		) ) }
 	</div>
 );

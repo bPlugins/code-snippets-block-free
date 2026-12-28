@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 // Code is always text; anything else counts as empty.
 $csbch_code = isset( $attributes['code'] ) && is_string( $attributes['code'] ) ? $attributes['code'] : '';
+// In a post of an Author or Contributor, WordPress stored "<" as "&lt;": show what was typed.
+$csbch_code = \CSBCH\SavedCode::get( $csbch_code );
 
 // On a site that used the block before 1.1.11 the old names stay next to the new ones, for custom CSS.
 $csbch_legacy = \CSBCH\Settings::legacy_classes();

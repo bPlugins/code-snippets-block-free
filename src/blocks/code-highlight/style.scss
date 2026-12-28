@@ -1,10 +1,5 @@
 $primaryColor: #4527a4;
 
-// Dashicon (scoped to this block, so the rest of the page is not restyled)
-.wp-block-bch-code-highlight .dashicons {
-	font-family: dashicons !important;
-}
-
 // Block Directory
 .wp-block-bch-code-highlight {
 	* {
@@ -312,7 +307,6 @@ $primaryColor: #4527a4;
 
 				.hljs-built_in,
 				.hljs-doctag,
-				.hljs-keyword.hljs-atrule,
 				.hljs-quote,
 				.hljs-regexp {
 					color: #3e999f
@@ -326,7 +320,6 @@ $primaryColor: #4527a4;
 					color: #4271ae
 				}
 
-				.diff .hljs-meta,
 				.hljs-keyword,
 				.hljs-template-tag,
 				.hljs-type {
@@ -344,8 +337,7 @@ $primaryColor: #4527a4;
 					color: #a3685a
 				}
 
-				.hljs-meta .hljs-keyword,
-				.hljs-meta-keyword {
+				.hljs-meta .hljs-keyword {
 					font-weight: 700
 				}
 			}
@@ -441,7 +433,6 @@ $primaryColor: #4527a4;
 				.hljs-doctag,
 				/* guessing */
 				.hljs-quote,
-				.hljs-keyword.hljs-atrule,
 				.hljs-regexp {
 					color: #2aa198;
 				}
@@ -462,7 +453,6 @@ $primaryColor: #4527a4;
 				/* .hljs-selector-attr, */
 				/* .hljs-selector-pseudo, */
 				.hljs-template-tag,
-				.diff .hljs-meta,
 				.hljs-keyword {
 					color: #6c71c4;
 				}
@@ -483,9 +473,7 @@ $primaryColor: #4527a4;
 					color: #d33682;
 				}
 
-				.hljs-meta .hljs-keyword,
-				/* for v10 compatible themes */
-				.hljs-meta-keyword {
+				.hljs-meta .hljs-keyword {
 					font-weight: bold;
 				}
 			}
@@ -581,7 +569,6 @@ $primaryColor: #4527a4;
 				.hljs-doctag,
 				/* guessing */
 				.hljs-quote,
-				.hljs-keyword.hljs-atrule,
 				.hljs-regexp {
 					color: #afc4db;
 				}
@@ -602,7 +589,6 @@ $primaryColor: #4527a4;
 				/* .hljs-selector-attr, */
 				/* .hljs-selector-pseudo, */
 				.hljs-template-tag,
-				.diff .hljs-meta,
 				.hljs-keyword {
 					color: #9b859d;
 				}
@@ -623,9 +609,7 @@ $primaryColor: #4527a4;
 					color: #9b703f;
 				}
 
-				.hljs-meta .hljs-keyword,
-				/* for v10 compatible themes */
-				.hljs-meta-keyword {
+				.hljs-meta .hljs-keyword {
 					font-weight: bold;
 				}
 			}
@@ -721,7 +705,6 @@ $primaryColor: #4527a4;
 				.hljs-doctag,
 				/* guessing */
 				.hljs-quote,
-				.hljs-keyword.hljs-atrule,
 				.hljs-regexp {
 					color: #64878f;
 				}
@@ -742,7 +725,6 @@ $primaryColor: #4527a4;
 				/* .hljs-selector-attr, */
 				/* .hljs-selector-pseudo, */
 				.hljs-template-tag,
-				.diff .hljs-meta,
 				.hljs-keyword {
 					color: #b74989;
 				}
@@ -763,9 +745,7 @@ $primaryColor: #4527a4;
 					color: #986841;
 				}
 
-				.hljs-meta .hljs-keyword,
-				/* for v10 compatible themes */
-				.hljs-meta-keyword {
+				.hljs-meta .hljs-keyword {
 					font-weight: bold;
 				}
 			}

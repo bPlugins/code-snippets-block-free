@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { Link } from 'react-router-dom';
 
 // Only the stylesheet of bpl-tools' Blocks page is reused, so the list looks
 // the same. Its component is not: it draws an on/off switch on every block, and
@@ -54,9 +53,7 @@ const BlockItem = ( { block } ) => {
 /**
  * The Blocks page.
  *
- * First the block of this plugin. Then, as a separate section, the blocks of
- * the separate Code Snippets Block Pro plugin for information: a name, an icon
- * and a demo link, with no switch, lock or badge, and one link to Pricing.
+ * Lists the block of this plugin: a name, an icon and a demo link, with no switch.
  *
  * @param {Object}   props
  * @param {Object[]} props.allBlocks utils/blocks.js.
@@ -68,109 +65,65 @@ export const BlocksPage = ( { allBlocks = [] } ) => {
 	const found = allBlocks.filter( ( b ) =>
 		b.title.toLowerCase().includes( term )
 	);
-	const ownBlocks = found.filter( ( b ) => ! b.pro );
-	const proBlocks = found.filter( ( b ) => b.pro );
 
 	return (
-		<>
-			<div className="bPlDashboardBlocks">
-				<div className="blocksTop">
-					<h2>{ __( 'All Blocks', 'code-snippets-block' ) }</h2>
+		<div className="bPlDashboardBlocks">
+			<div className="blocksTop">
+				<h2>{ __( 'All Blocks', 'code-snippets-block' ) }</h2>
 
-					<div className="blocksSearch">
-						{ searchIcon }
+				<div className="blocksSearch">
+					{ searchIcon }
 
-						<input
-							type="text"
-							placeholder={ __(
-								'Search…',
-								'code-snippets-block'
-							) }
-							aria-label={ __(
-								'Search blocks',
-								'code-snippets-block'
-							) }
-							value={ searchTerm }
-							onChange={ ( e ) =>
-								setSearchTerm( e.target.value )
-							}
-							className="search-input"
-						/>
-
-						{ searchTerm && (
-							<span
-								role="button"
-								tabIndex={ 0 }
-								aria-label={ __(
-									'Clear search',
-									'code-snippets-block'
-								) }
-								onClick={ () => setSearchTerm( '' ) }
-								onKeyDown={ ( e ) =>
-									( 'Enter' === e.key || ' ' === e.key ) &&
-									setSearchTerm( '' )
-								}
-							>
-								{ closeIcon }
-							</span>
-						) }
-					</div>
-				</div>
-
-				{ ! found.length && (
-					<h3 className="noBlocksFound">
-						{ __(
-							'No blocks found matching your search.',
+					<input
+						type="text"
+						placeholder={ __( 'Search…', 'code-snippets-block' ) }
+						aria-label={ __(
+							'Search blocks',
 							'code-snippets-block'
 						) }
-					</h3>
-				) }
+						value={ searchTerm }
+						onChange={ ( e ) => setSearchTerm( e.target.value ) }
+						className="search-input"
+					/>
 
-				{ ownBlocks.length > 0 && (
-					<div className="blocksContent">
-						<div className="dashboardBlocks">
-							{ ownBlocks.map( ( block ) => (
-								<BlockItem key={ block.name } block={ block } />
-							) ) }
-						</div>
-					</div>
-				) }
+					{ searchTerm && (
+						<span
+							role="button"
+							tabIndex={ 0 }
+							aria-label={ __(
+								'Clear search',
+								'code-snippets-block'
+							) }
+							onClick={ () => setSearchTerm( '' ) }
+							onKeyDown={ ( e ) =>
+								( 'Enter' === e.key || ' ' === e.key ) &&
+								setSearchTerm( '' )
+							}
+						>
+							{ closeIcon }
+						</span>
+					) }
+				</div>
 			</div>
 
-			{ proBlocks.length > 0 && (
-				<section
-					className="bPlDashboardBlocks csbchProBlocks"
-					aria-labelledby="csbchProBlocksTitle"
-				>
-					<div className="csbchProBlocksHead">
-						<h2 id="csbchProBlocksTitle">
-							{ __(
-								'Blocks in Code Snippets Block Pro',
-								'code-snippets-block'
-							) }
-						</h2>
+			{ ! found.length && (
+				<h3 className="noBlocksFound">
+					{ __(
+						'No blocks found matching your search.',
+						'code-snippets-block'
+					) }
+				</h3>
+			) }
 
-						<p>
-							{ __(
-								'Code Snippets Block Pro is a separate plugin. These blocks come with it and are not part of this plugin.',
-								'code-snippets-block'
-							) }
-						</p>
-					</div>
-
+			{ found.length > 0 && (
+				<div className="blocksContent">
 					<div className="dashboardBlocks">
-						{ proBlocks.map( ( block ) => (
+						{ found.map( ( block ) => (
 							<BlockItem key={ block.name } block={ block } />
 						) ) }
 					</div>
-
-					<p className="csbchProBlocksFoot">
-						<Link to="/pricing">
-							{ __( 'See Pricing', 'code-snippets-block' ) }
-						</Link>
-					</p>
-				</section>
+				</div>
 			) }
-		</>
+		</div>
 	);
 };

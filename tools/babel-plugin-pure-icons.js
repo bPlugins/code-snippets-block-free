@@ -8,9 +8,12 @@
  * padlock, a crown, …) were in its build. Marking the calls as pure lets the
  * minifier drop the unused ones; icons that are used stay exactly the same.
  *
+ * The same goes for this dashboard's own icons (src/Admin/utils/icons.js), which
+ * keep those of the Pro blocks for later.
+ *
  * bpl-tools itself is not changed, and other files are left alone.
  */
-const ICON_FILES = /[\\/]bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/;
+const ICON_FILES = /[\\/](?:bpl-tools[\\/](?:Admin[\\/])?|src[\\/]Admin[\\/])utils[\\/]icons\.js$/;
 
 module.exports = ( { types: t } ) => {
 	const markPure = ( node ) => {

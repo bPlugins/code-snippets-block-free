@@ -21,6 +21,7 @@ class Plugin {
 		require_once CSBCH_DIR_PATH . 'includes/rootPlugin/BlockCategory.php';
 		require_once CSBCH_DIR_PATH . 'includes/rootPlugin/Duplicate.php';
 		require_once CSBCH_DIR_PATH . 'includes/rootPlugin/Settings.php';
+		require_once CSBCH_DIR_PATH . 'includes/rootPlugin/SavedCode.php';
 
 		new Init();
 		new Enqueue();
@@ -30,6 +31,7 @@ class Plugin {
 		new BlockCategory();
 		new Duplicate();
 		new Settings();
+		new SavedCode();
 
 		add_action( 'admin_init', [ $this, 'clean_legacy_cron' ] );
 	}

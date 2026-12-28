@@ -6,6 +6,10 @@
   // theme button
   &-btn {
     position: relative;
+    // The toolbar makes its buttons 48px high.
+    &.components-button {
+      height: 36px;
+    }
     &.active {
       background: #4527a4;
       color: #fff;

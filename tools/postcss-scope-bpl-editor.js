@@ -14,8 +14,13 @@
  *   the icons of other bPlugins blocks, the calendar of a date picker
  *   (.CalendarDay), and the rules for controls this block does not have.
  * - Editor, scoped: the spacing helpers (.mt10, .mb5, ...) apply only inside this
- *   plugin's settings (.csbchTabPanel) and the popovers its bpl-tools controls
- *   open (.bPlDropdownPopover), which WordPress prints outside the sidebar.
+ *   plugin's settings (.csbchTabPanel) and the popovers its controls open
+ *   (.csbch-popover, added by tools/babel-plugin-drop-unused-bpl.js), which
+ *   WordPress prints outside the sidebar.
+ * - Editor, scoped: every other rule too. Other bPlugins blocks print the same
+ *   class names (.bPlPanelBody, .bPlDropdownPopover, ...), so their settings were
+ *   restyled. The scope is in :where(), which adds no specificity: in this block's
+ *   settings every rule wins or loses exactly as before.
  * - Editor, renamed: the animation of the device switcher, so it cannot clash
  *   with the one of another plugin that bundles bpl-tools.
  * - Dashboard (Admin/): the on/off switches, "Activate All" buttons and save
@@ -78,8 +83,27 @@ const UTILITY_USED = [ '.mt5', '.mt10', '.mt20', '.mb5' ];
 
 const SCOPES = [
 	'.csbchTabPanel',
-	'.bPlDropdownPopover',
+	'.csbch-popover',
 ];
+
+/**
+ * Limits one selector of bpl-tools to this plugin's settings and popovers.
+ *
+ * @param {string} s Selector.
+ * @return {string[]} Selectors.
+ */
+const scopeSelector = ( s ) => {
+	if ( UTILITY.test( s ) ) {
+		return SCOPES.map( ( scope ) => `${ scope } ${ s }` );
+	}
+	// These two classes are on the same element as the scope, not inside it.
+	const own = s.match( /^\.(bPlTabPanel|bPlDropdownPopover)(?![\w-])/ );
+	if ( own ) {
+		const scope = SCOPES[ 'bPlTabPanel' === own[ 1 ] ? 0 : 1 ];
+		return [ `${ own[ 0 ] }:where(${ scope })${ s.slice( own[ 0 ].length ) }` ];
+	}
+	return [ `:where(${ SCOPES.join( ', ' ) }) ${ s }` ];
+};
 
 const DASHBOARD_DROP = new RegExp(
 	`\\.(?:${ [
@@ -106,6 +130,8 @@ const DASHBOARD_DROP = new RegExp(
 		// Billing cycle tabs: every plan is a one-time payment.
 		'pricingCycle(?:Wrap)?',
 		'pricingSave',
+		'fcCycle(?:Wrap)?',
+		'fcSave',
 		'videoBtn',
 		// The play button on the Welcome picture: this dashboard has no video.
 		'playBtn',
@@ -157,14 +183,9 @@ const plugin = () => ( {
 
 			if ( ! selectors.length ) {
 				rule.remove();
-			} else if (
-				! isDashboard &&
-				selectors.some( ( s ) => UTILITY.test( s ) )
-			) {
+			} else if ( ! isDashboard ) {
 				rule.selectors = selectors.flatMap( ( s ) =>
-					UTILITY.test( s )
-						? SCOPES.map( ( scope ) => `${ scope } ${ s }` )
-						: [ s ]
+					scopeSelector( s.trim() )
 				);
 			} else if ( selectors.length !== rule.selectors.length ) {
 				rule.selectors = selectors;

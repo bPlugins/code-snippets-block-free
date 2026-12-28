@@ -1,16 +1,26 @@
-import { useEffect, useRef } from '@wordpress/element';
+import { useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { RichText, useBlockProps } from '@wordpress/block-editor';
 
 // Settings Components
 import { tabController } from '../../../../bpl-tools/utils/functions';
-import { withSelect } from '@wordpress/data';
+import { useRegistry, withSelect } from '@wordpress/data';
 import Settings from './Settings';
 import Style from './Style';
 
 import MainArea from './MainArea';
 import { cls } from './utils/classes';
 import FrontShortCode from '../../shortcode/FrontendShortCode';
+
+// The code a new block starts with.
+const SAMPLE_CODE = `<!DOCTYPE html>
+<html>
+<body>
+  <script>
+    console.log("Hello World!");
+  </script>
+</body>
+</html>`;
 
 const Edit = ( props ) => {
 	const {
@@ -22,33 +32,29 @@ const Edit = ( props ) => {
 		postType,
 		postId,
 	} = props;
-	const { code, headerPart } = attributes;
+	const { code } = attributes;
+	const registry = useRegistry();
 
-	const isFirstLoad = useRef( true );
-
+	// Only a new block starts with the sample code and its header: one that was just added, or the one
+	// in a new code snippet. A saved block without code stays as it is, so opening its post does not mark
+	// the post as changed, and the code field can be emptied.
 	useEffect( () => {
-		// A new block (no code yet) starts with its header. In a saved block, a header that was turned
-		// off stays off.
-		if ( isFirstLoad.current && ! code && headerPart === false ) {
-			setAttributes( { headerPart: true } );
+		const { wasBlockJustInserted } = registry.select( 'core/block-editor' );
+		const isNew =
+			wasBlockJustInserted( clientId ) ||
+			wasBlockJustInserted( clientId, 'inserter_menu' ) ||
+			registry.select( 'core/editor' )?.isEditedPostNew?.();
+
+		if ( isNew && ! code ) {
+			setAttributes( { code: SAMPLE_CODE, headerPart: true } );
 		}
-		isFirstLoad.current = false;
-	}, [ code, headerPart, setAttributes ] );
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- only when the block appears.
+	}, [] );
 
 	// Nothing writes the cId attribute any more: a new value on every load marked each post as
 	// changed. It stays declared in block.json, because saved blocks contain it.
 	useEffect( () => tabController(), [ isSelected ] );
 	const id = `csbch-code-${ clientId }`;
-
-	const codes = `<!DOCTYPE html>
-<html>
-<body>
-  <script>
-    console.log("Hello World!");
-  </script>
-</body>
-</html>
-`;
 
 	return (
 		<>
@@ -67,33 +73,13 @@ const Edit = ( props ) => {
 							shortCode={ `[csb_code id=${ postId }]` }
 						/>
 					) }
-					{ ! code ? (
-						<div
-							className={ cls(
-								'csbch-code',
-								'bhcCodeHighlight'
-							) }
-						>
-							<MainArea
-								attributes={ attributes }
-								setAttributes={ setAttributes }
-								codeContent={ codes }
-							/>
-						</div>
-					) : (
-						<div
-							className={ cls(
-								'csbch-code',
-								'bhcCodeHighlight'
-							) }
-						>
-							<MainArea
-								attributes={ attributes }
-								setAttributes={ setAttributes }
-								codeContent={ code }
-							/>
-						</div>
-					) }
+					<div className={ cls( 'csbch-code', 'bhcCodeHighlight' ) }>
+						<MainArea
+							attributes={ attributes }
+							setAttributes={ setAttributes }
+							codeContent={ code }
+						/>
+					</div>
 					{ attributes?.outputOption && (
 						<div className={ cls( 'csbch-output', 'csb-output' ) }>
 							<h4

@@ -1,16 +1,14 @@
 /**
  * Demos page: the plugin's own copy of bpl-tools/Admin/Demos.
  *
- * Demos marked `pro: true` in demoInfo show the separate Code Snippets Block
- * Pro plugin. They come after this plugin's own demos, under a heading that
- * says so. Markup and stylesheet are otherwise the same as in bpl-tools.
+ * Only demos of this plugin. Markup and stylesheet are the same as in bpl-tools.
  *
  * @param {Object} props          Component props.
  * @param {string} props.name     Plugin name shown in the page heading.
  * @param {Object} props.demoInfo {demos, allInOneLabel?, allInOneLink?} demo data.
  *
- *                                Each card opens its demo on the demo site in a new tab. The dashboard never loads the demo site
- *                                itself (no preview frame), so opening this page sends nothing to another server.
+ *                                Each card opens a preview image that ships with the plugin (build/images) in a new tab, so
+ *                                neither this page nor its cards send anything to another server.
  */
 
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -72,7 +70,6 @@ const Demos = ( { name, demoInfo } ) => {
 				category: demo.title,
 				categoryIcon: demo.icon,
 				accent,
-				pro: !! ( cardData.pro || demo.pro ),
 				_searchTarget: `${ cardData.title.toLowerCase() } ${ demo.title.toLowerCase() }`,
 			} );
 
@@ -163,9 +160,6 @@ const Demos = ( { name, demoInfo } ) => {
 		);
 	} )();
 
-	const freeCards = filtered.filter( ( card ) => ! card.pro );
-	const proCards = filtered.filter( ( card ) => card.pro );
-
 	const renderGrid = ( cards ) => (
 		<div className="grid">
 			{ cards.map( ( card, i ) => (
@@ -185,7 +179,7 @@ const Demos = ( { name, demoInfo } ) => {
 					<span className="cardCat">{ card.category }</span>
 					<h3 className="cardTitle">{ card.title }</h3>
 					<span className="cardAction">
-						{ __( 'Open demo', 'code-snippets-block' ) }
+						{ __( 'Open preview', 'code-snippets-block' ) }
 						{ externalIcon }
 					</span>
 				</a>
@@ -197,7 +191,7 @@ const Demos = ( { name, demoInfo } ) => {
 		<div className="bPlDashboardDemos">
 			<header className="hero">
 				<span className="eyebrow">
-					{ __( 'Live Demos', 'code-snippets-block' ) }
+					{ __( 'Theme Previews', 'code-snippets-block' ) }
 				</span>
 				<h1>
 					{ sprintf(
@@ -208,7 +202,7 @@ const Demos = ( { name, demoInfo } ) => {
 				</h1>
 				<p>
 					{ __(
-						'Browse ready-made demos - click any card to open the live demo in a new tab.',
+						'Browse the themes of this plugin - click any card to open its preview image in a new tab.',
 						'code-snippets-block'
 					) }
 				</p>
@@ -285,27 +279,7 @@ const Demos = ( { name, demoInfo } ) => {
 					</p>
 				</div>
 			) : (
-				<>
-					{ freeCards.length > 0 && renderGrid( freeCards ) }
-
-					{ proCards.length > 0 && (
-						<section className="csbchDemosPro">
-							<h2>
-								{ __(
-									'Demos of Code Snippets Block Pro',
-									'code-snippets-block'
-								) }
-							</h2>
-							<p>
-								{ __(
-									'These demos show themes and blocks of Code Snippets Block Pro, a separate plugin. They are not included in this plugin.',
-									'code-snippets-block'
-								) }
-							</p>
-							{ renderGrid( proCards ) }
-						</section>
-					) }
-				</>
+				renderGrid( filtered )
 			) }
 		</div>
 	);

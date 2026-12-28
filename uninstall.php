@@ -20,15 +20,19 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 /*
  * Code Snippets Block Pro uses the same post type, analytics table, options
- * and user meta. So while Pro is installed none of them is touched.
+ * and user meta. So while another copy of the plugin is installed (Pro, whatever
+ * its folder is called) none of them is touched. Pro has the same text domain.
  */
 if ( ! function_exists( 'get_plugins' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 
 $csbch_pro_installed = false;
-foreach ( array_keys( get_plugins() ) as $csbch_plugin_file ) {
-	if ( 0 === strpos( $csbch_plugin_file, 'code-snippets-block-pro/' ) ) {
+foreach ( get_plugins() as $csbch_plugin_file => $csbch_plugin_data ) {
+	if ( WP_UNINSTALL_PLUGIN === $csbch_plugin_file ) {
+		continue;
+	}
+	if ( 0 === strpos( $csbch_plugin_file, 'code-snippets-block-pro/' ) || 'code-snippets-block' === $csbch_plugin_data['TextDomain'] ) {
 		$csbch_pro_installed = true;
 		break;
 	}
@@ -50,6 +54,32 @@ $csbch_uninstall_site = function () {
 	// Left behind by the removed Freemius Lite SDK (versions up to 1.1.8).
 	foreach ( [ 'code-snippets-block-opt_in', 'code-snippets-block-info-check', 'code-snippets-block-marketing-allowed', 'code-snippets-block-redirect' ] as $csbch_option ) {
 		delete_option( $csbch_option );
+	}
+
+	/*
+	 * The SDK kept one option for all bPlugins plugins, with an entry per plugin. Only this plugin's
+	 * entries go, so the choices of the others stay. The option itself goes when no plugin is left in it.
+	 */
+	$csbch_accounts = get_option( 'fs_lite_accounts' );
+	if ( is_array( $csbch_accounts ) ) {
+		$csbch_changed = false;
+		$csbch_in_use  = false;
+		foreach ( $csbch_accounts as $csbch_key => $csbch_entries ) {
+			// "users" is keyed by user ID and shared by the plugins.
+			if ( 'users' === $csbch_key || ! is_array( $csbch_entries ) ) {
+				continue;
+			}
+			if ( array_key_exists( 'code-snippets-block', $csbch_entries ) ) {
+				unset( $csbch_accounts[ $csbch_key ]['code-snippets-block'] );
+				$csbch_changed = true;
+			}
+			$csbch_in_use = $csbch_in_use || ! empty( $csbch_accounts[ $csbch_key ] );
+		}
+		if ( $csbch_changed && $csbch_in_use ) {
+			update_option( 'fs_lite_accounts', $csbch_accounts );
+		} elseif ( $csbch_changed ) {
+			delete_option( 'fs_lite_accounts' );
+		}
 	}
 
 	// The daily event of the removed analytics. An active plugin clears it itself (includes/plugin.php).

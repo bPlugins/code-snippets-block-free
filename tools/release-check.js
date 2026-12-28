@@ -88,7 +88,8 @@ check(
 		: []
 );
 
-check( 'LIC-3', `the readme names the source tag v${ version }`, sourceTag !== `v${ version }` && `it names ${ sourceTag }` );
+// Tags are the plain version (1.1.11), without a "v", as they are on GitHub since 1.1.10.
+check( 'LIC-3', `the readme names the source tag ${ version }`, sourceTag !== version && `it names ${ sourceTag }` );
 
 const [ , bplTag ] = readme.match( /bPlugins\/bpl-tools – tag `([^`]+)`/ ) || [];
 let bplProblem = '';
@@ -156,6 +157,7 @@ check( 'SEC-3', 'code is printed as it was typed; typed copies and translations 
 const style = read( `${ BLOCK }/Style.js` );
 const settings = read( `${ BLOCK }/Settings.js` );
 check( 'SEC-4', 'values are cleaned before they go into CSS or a color swatch', [
+	! /! value\.includes\( '\\\\' \) &&\s+cssSafe\( value \) === value\.trim\(\)/.test( read( `${ BLOCK }/utils/functions.js` ) ) && 'isColorText() lets a color with a CSS escape through',
 	! style.includes( 'cleanStyleValues( attributes )' ) && 'Style.js reads attributes that are not cleaned',
 	...[ ...style.matchAll( /getTypoCSS\([^,]+, (\w+) \)/g ) ].filter( ( match ) => ! new RegExp( `const ${ match[ 1 ] } = cleanTypo\\(` ).test( style ) ).map( ( match ) => `typography ${ match[ 1 ] } without cleanTypo()` ),
 	...[ ...settings.matchAll( /<ColorsControl\s+value=\{ (\w+)/g ) ].filter( ( match ) => 'safeColors' !== match[ 1 ] ).map( ( match ) => `ColorsControl gets ${ match[ 1 ] } without safeColors()` ),
@@ -185,10 +187,14 @@ const css = ( file ) => {
 const editorCss = css( 'build/blocks/code-highlight/index.css' );
 const viewCss = css( 'build/blocks/code-highlight/view.css' );
 check( 'STD-7', 'the block styles reach only the block and its own settings', [
-	...editorCss.rules.filter( ( rule ) => ! /^(?::where\()?\.(?:csbch|wp-block-bch-code-highlight|bPl)/.test( rule ) ),
+	// Other bPlugins blocks print the .bPl… classes too, so those need this block's scope.
+	...editorCss.rules.filter( ( rule ) => ! /^(?::where\()?\.(?:csbch|wp-block-bch-code-highlight)|^\.bPl\w+:where\(\.csbch/.test( rule ) ),
 	...viewCss.rules.filter( ( rule ) => ! /^(?::where\()?\.wp-block-bch-code-highlight/.test( rule ) ),
 	...[ ...editorCss.keyframes, ...viewCss.keyframes ].filter( ( name ) => ! name.startsWith( 'csbch' ) ).map( ( name ) => `@keyframes ${ name }` ),
 	...inBuild( 'bpl_theme_picker' ),
+	...inBuild( 'contentClassName:"bPlDropdownPopover"' ),
+	...inBuild( '.{0}{border-collapse' ),
+	...inBuild( '.{0} td{padding' ),
 ] );
 
 const OWN = /^(?:csbch|hljs|language-|bPl|components-|dashicon)/;
@@ -218,13 +224,52 @@ check(
 const RUNTIME = /^(?:components-|hljs|dashicon|wp-block-|is-|has-|(?:class|function|constant|inherited|language|variable)_+$)/;
 const COMPUTED = /^(?:csbch-theme-\w+|status-(?:installed|activated)|variant-primary|fcPlan(?:Free|Pro))$/;
 check( 'LIB-4', 'no unused code or styles of bpl-tools in the build', [
-	...[ 'SVGSanitizer', 'sanitizeFile', 'unless you renew', 'prorate', 'youtube.com' ].flatMap( inBuild ),
+	...[ 'SVGSanitizer', 'sanitizeFile', 'unless you renew', 'prorate', 'youtube.com', 'Save %d%%', 'fcCycle', '.dashicons{font-family', 'hljs-atrule', 'hljs-meta-keyword', '.diff ' ].flatMap( inBuild ),
 	...[ 'admin-dashboard', 'shortcode', 'blocks/code-highlight/index', 'blocks/code-highlight/view' ].flatMap( ( name ) => {
 		const code = read( `build/${ name }.js` ) + phpFiles.map( read ).join( '' );
 		return unique( css( `build/${ name }.css` ).rules.flatMap( ( rule ) => [ ...rule.matchAll( /\.(-?[_a-z][\w-]*)/gi ) ].map( ( match ) => match[ 1 ] ) ) )
 			.filter( ( token ) => ! RUNTIME.test( token ) && ! COMPUTED.test( token ) && ! code.includes( token ) )
 			.map( ( token ) => `.${ token } in ${ name }.css` );
 	} ),
+] );
+
+// ---- Rules that passed, so a later change cannot break them unnoticed ----
+
+const header = ( name ) => read( 'code-snippets-block.php' ).match( new RegExp( `\\* ${ name }: (.+)` ) )?.[ 1 ].trim();
+const field = ( name ) => readme.match( new RegExp( `^${ name }: (.+)`, 'm' ) )?.[ 1 ].trim();
+const php = phpFiles.map( ( file ) => [ file, read( file ) ] );
+const inPhp = ( pattern, what ) => php.filter( ( [ , code ] ) => pattern.test( code ) ).map( ( [ file ] ) => `${ what } in ${ file }` );
+
+check( 'STD-3', 'the plugin header and the readme ask for the same versions and licence', [ 'Requires at least', 'Requires PHP', 'License', 'License URI' ].filter( ( name ) => ! header( name ) || header( name ) !== field( name ) ).map( ( name ) => `${ name }: ${ header( name ) } / ${ field( name ) }` ) );
+
+check( 'RDM-6', 'the readme fits the limits of WordPress.org', [
+	readme.split( '\n\n' )[ 1 ].trim().length > 150 && 'the short description is longer than 150 characters',
+	( field( 'Tags' ) || '' ).split( ',' ).length > 5 && 'more than 5 tags',
+	...unique( [ ...readme.split( '== Changelog ==' )[ 0 ].matchAll( /^= (.+) =$/gm ) ].map( ( match ) => match[ 1 ] ).filter( ( title, index, all ) => all.indexOf( title ) !== index ) ).map( ( title ) => `twice: ${ title }` ),
+] );
+
+check( 'REM', 'nothing is embedded or loaded from another server', [
+	...inBuild( '<iframe' ),
+	...inBuild( 'createElement("iframe"' ),
+	...[ 'cdnjs.', 'jsdelivr', 'unpkg.com', 'ajax.googleapis', 'api.bplugins.com', 'api.wordpress.org' ].flatMap( inBuild ),
+	...buildText.filter( ( [ file, code ] ) => file.endsWith( '.css' ) && /(?:url\(\s*["']?|@import\s+["']?)(?:https?:)?\/\//.test( code ) ).map( ( [ file ] ) => `remote file in ${ file }` ),
+	...inPhp( /wp_remote_|curl_init|https?:\/\/(?!www\.gnu\.org|bplugins\.com)/, 'remote address' ),
+] );
+
+check( 'PHP', 'no SDK, redirect on activation, update code, heredoc or risky function', [
+	...inPhp( /fs_dynamic_init|fs_lite_dynamic_init/, 'Freemius SDK' ),
+	...inPhp( /<<<|\beval\s*\(|base64_decode|gzinflate|\bini_set|set_time_limit|error_reporting|\bob_start/, 'risky code' ),
+	...inPhp( /activated_plugin|pre_set_site_transient_update_plugins|plugins_api|WP_Upgrader|remove_all_actions/, 'redirect, update or notice code' ),
+	...inPhp( /wp_ajax_nopriv_|register_rest_route|call_user_func/, 'public entry point' ),
+] );
+
+check( 'BLOCK', 'small problems of the block stay fixed', [
+	/useEffect/.test( settings ) && 'Settings.js puts code back into the code field',
+	! read( `${ BLOCK }/Edit.js` ).includes( 'if ( isNew && ! code )' ) && 'Edit.js changes saved blocks when a post is opened',
+	! style.includes( 'getBoxValue( padding || {} )' ) && 'Style.js stops on a block without attributes',
+	! /\.then\( showCopied, \(\) => copyWithSelection/.test( read( `${ BLOCK }/MainArea.js` ) ) && 'MainArea.js does nothing when the clipboard is refused',
+	! read( `${ BLOCK }/utils/panel/ThemeSwitcher.js` ).includes( '<ToolbarItem' ) && 'ThemeSwitcher.js uses buttons WordPress warns about',
+	! /'rewrite'\s+=> false/.test( read( 'includes/rootPlugin/Init.php' ) ) && 'the post type adds permalink rules',
 ] );
 
 // ---- After the tag was pushed ----

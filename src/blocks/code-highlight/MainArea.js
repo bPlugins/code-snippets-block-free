@@ -40,8 +40,10 @@ const MainArea = ( { attributes, codeContent } ) => {
 	useEffect( () => {
 		if ( codeRef.current ) {
 			hljs.highlightElement( codeRef.current );
-			// Added by the line-number plugin, see utils/hljs.js.
-			hljs.lineNumbersBlock?.( codeRef.current );
+			// Added by the line-number plugin, see utils/hljs.js. It stops with an error on empty code.
+			if ( codeRef.current.textContent ) {
+				hljs.lineNumbersBlock?.( codeRef.current );
+			}
 
 			// Toggle line number visibility
 			const lineNumbersElements =
@@ -57,30 +59,42 @@ const MainArea = ( { attributes, codeContent } ) => {
 		setKey( ( prevKey ) => prevKey + 1 );
 	}, [ code ] );
 
+	function showCopied() {
+		setCopied( true );
+		setTimeout( () => setCopied( false ), 2000 );
+	}
+
+	// For HTTP pages, and when the browser refuses the clipboard (in an iframe, for example).
+	function copyWithSelection( text ) {
+		const textarea = document.createElement( 'textarea' );
+		textarea.value = text;
+		textarea.style.position = 'fixed';
+		textarea.style.left = '-9999px';
+		document.body.appendChild( textarea );
+		textarea.select();
+		const done = document.execCommand( 'copy' );
+		document.body.removeChild( textarea );
+
+		if ( done ) {
+			showCopied();
+		} else if ( codeRef.current ) {
+			// Nothing was copied: select the code, so the reader can copy it with the keyboard.
+			codeRef.current.ownerDocument.defaultView
+				.getSelection()
+				?.selectAllChildren( codeRef.current );
+		}
+	}
+
 	function handleCopy() {
 		// The code itself, not the text on the page: that has line numbers, and its spaces may differ.
 		const text = codeString;
 
-		// Modern clipboard (HTTPS)
 		if ( navigator.clipboard && window.isSecureContext ) {
-			navigator.clipboard.writeText( text ).then( () => {
-				setCopied( true );
-				setTimeout( () => setCopied( false ), 2000 );
-			} );
-		}
-		// Fallback for local / HTTP
-		else {
-			const textarea = document.createElement( 'textarea' );
-			textarea.value = text;
-			textarea.style.position = 'fixed';
-			textarea.style.left = '-9999px';
-			document.body.appendChild( textarea );
-			textarea.select();
-			document.execCommand( 'copy' );
-			document.body.removeChild( textarea );
-
-			setCopied( true );
-			setTimeout( () => setCopied( false ), 2000 );
+			navigator.clipboard
+				.writeText( text )
+				.then( showCopied, () => copyWithSelection( text ) );
+		} else {
+			copyWithSelection( text );
 		}
 	}
 

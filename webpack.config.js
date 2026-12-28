@@ -147,6 +147,11 @@ module.exports = {
 				enforce: 'pre',
 				loader: path.resolve( __dirname, 'tools/svg-lf-loader.js' ),
 			},
+			// The line numbers style only the block's own tables (see the file for why).
+			{
+				test: /[\\/]highlightjs-line-numbers\.js[\\/]src[\\/]highlightjs-line-numbers\.js$/,
+				loader: path.resolve( __dirname, 'tools/line-numbers-loader.js' ),
+			},
 			{
 				// bpl-tools has no "sideEffects" in its package.json, so webpack keeps
 				// every re-export of Components/index.js, even unused ones. That pulled

@@ -141,8 +141,23 @@ export const cssSafe = ( value ) =>
 		? ''
 		: sanitizeCSSValue( String( value ) );
 
+/**
+ * Whether a saved color can go into a swatch as it is.
+ *
+ * The value itself is shown, not its cleaned copy, so both have to be the same. A browser reads CSS
+ * escapes ("u\72 l(…)" is "url(…)"), so a value with a backslash never passes.
+ *
+ * Existing users: every color the pickers save passes (hex, rgb(), hsl(), var(), color names, gradients),
+ * so old blocks show the same swatches. A refused value only leaves the swatch at its default: the saved
+ * post is not changed.
+ *
+ * @param {*} value Saved color.
+ * @return {boolean} True for a color, a gradient or an empty text.
+ */
 const isColorText = ( value ) =>
-	'string' === typeof value && ( ! value || !! cssSafe( value ) );
+	'string' === typeof value &&
+	! value.includes( '\\' ) &&
+	cssSafe( value ) === value.trim();
 
 /**
  * The saved attributes without quotes and backslashes in the values that go into the stylesheet.

@@ -5,10 +5,6 @@ module.exports = {
 		browser: true,
 		es2021: true,
 	},
-	globals: {
-		// Injected via wp_add_inline_script in includes/rootPlugin/Enqueue.php.
-		csbIsPipeChecker: 'readonly',
-	},
 	parserOptions: {
 		requireConfigFile: false,
 		babelOptions: {

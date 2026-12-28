@@ -68,7 +68,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-@babel/runtime 7.28.4 (MIT)
+@babel/runtime 7.29.20 (MIT)
 https://github.com/babel/babel
 ==============================================================================
 
@@ -141,11 +141,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-@floating-ui/core 1.7.5 (MIT)
+@floating-ui/core 1.8.1 (MIT)
 https://github.com/floating-ui/floating-ui
-@floating-ui/dom 1.7.6 (MIT)
+@floating-ui/dom 1.8.1 (MIT)
 https://github.com/floating-ui/floating-ui
-@floating-ui/utils 0.2.11 (MIT)
+@floating-ui/utils 0.2.13 (MIT)
 https://github.com/floating-ui/floating-ui
 ==============================================================================
 

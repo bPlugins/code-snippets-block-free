@@ -11,7 +11,7 @@
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: code-snippets-block
  */
-
+ 
 // ABS PATH
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

@@ -39,6 +39,7 @@ class Shortcode {
 			return '';
 		}
 		$rendering[ $post->ID ] = true;
+		SavedCode::remember( $post->ID );
 
 		$blocks   = parse_blocks( $post->post_content );
 		$output   = '';
